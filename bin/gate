@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# 门禁命令：每次改完代码必须全部通过，才算改完（AI 和工程师都一样）。
+# 依次检查：后端编译、依赖白名单、模块边界、全部测试；前端类型检查、测试、打包。
+# 需要 Docker 在运行（后端测试使用真实的 PostgreSQL）。
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+source "$ROOT/bin/env.sh"
+
+step() { printf '\n\033[1m== %s ==\033[0m\n' "$1"; }
+
+step "后端：编译 + 依赖门禁 + 模块边界 + 测试"
+(cd "$ROOT/backend" && mvn -B -q verify)
+
+step "前端：安装依赖（锁文件不允许变化）"
+(cd "$ROOT/frontend" && pnpm install --frozen-lockfile --silent)
+
+step "前端：类型检查 + 测试 + 打包"
+(cd "$ROOT/frontend" && pnpm typecheck && pnpm test && pnpm build)
+
+printf '\n\033[32m门禁全部通过\033[0m\n'

@@ -1,0 +1,15 @@
+# 开发环境用的数据库。启动：bin/dev-db up；停止：bin/dev-db down
+name: wisdymes-dev
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: wisdymes
+      POSTGRES_USER: wisdymes
+      POSTGRES_PASSWORD: wisdymes
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+volumes:
+  pgdata:

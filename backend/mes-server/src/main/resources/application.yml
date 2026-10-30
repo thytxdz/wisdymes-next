@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: mes-server
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${WISDYMES_DB_URL:jdbc:postgresql://localhost:5432/wisdymes}
+    username: ${WISDYMES_DB_USER:wisdymes}
+    password: ${WISDYMES_DB_PASSWORD:wisdymes}
+  flyway:
+    # 每个模块把迁移脚本放在 db/migration/<模块名>/ 下，文件名用时间戳版本号，避免模块之间撞号
+    locations: classpath:db/migration
+    schemas: platform
+    create-schemas: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

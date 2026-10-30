@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 开发数据库：bin/dev-db up | down | logs
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+case "${1:-up}" in
+  up)   docker compose -f "$ROOT/docker/compose.dev.yml" up -d --wait ;;
+  down) docker compose -f "$ROOT/docker/compose.dev.yml" down ;;
+  logs) docker compose -f "$ROOT/docker/compose.dev.yml" logs -f ;;
+  *)    echo "用法：bin/dev-db up|down|logs"; exit 1 ;;
+esac

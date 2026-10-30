@@ -1,0 +1,6 @@
+# 前端工作区：管理端（admin）和手持端（pda，后续加入）共用一套依赖和公共代码
+packages:
+  - apps/*
+minimumReleaseAgeExclude:
+  - '@vue/language-core@3.3.14'
+  - vue-tsc@3.3.14

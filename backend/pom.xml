@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.2</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.wisdytech.mes</groupId>
+    <artifactId>wisdymes-backend</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>WisdyMES backend</name>
+
+    <!--
+      模块按依赖方向排列：platform ← masterdata ← 业务模块 ← 可运行程序。
+      业务模块是普通 jar；mes-server、eip 是可运行程序，按产品版本挑选要装的模块。
+    -->
+    <modules>
+        <module>platform</module>
+        <module>masterdata</module>
+        <module>mes-server</module>
+    </modules>
+
+    <properties>
+        <java.version>25</java.version>
+        <!-- 版本锁定清单见 docs/architecture 第 8.6 节；Spring Boot 已管理的库不在这里重复写版本 -->
+        <spring-modulith.version>2.1.2</spring-modulith.version>
+        <mybatis-plus.version>3.5.18</mybatis-plus.version>
+        <springdoc.version>3.2.0</springdoc.version>
+        <shedlock.version>7.10.1</shedlock.version>
+        <archunit.version>1.5.1</archunit.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.modulith</groupId>
+                <artifactId>spring-modulith-bom</artifactId>
+                <version>${spring-modulith.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-bom</artifactId>
+                <version>${mybatis-plus.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>net.javacrumbs.shedlock</groupId>
+                <artifactId>shedlock-bom</artifactId>
+                <version>${shedlock.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit-junit5</artifactId>
+                <version>${archunit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wisdytech.mes</groupId>
+                <artifactId>platform</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wisdytech.mes</groupId>
+                <artifactId>masterdata</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!-- 依赖门禁：版本不许冲突、禁止的库不许进来，见 docs/architecture 第 9.3 节 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>dependency-gate</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[25,26)</version>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3.9,)</version>
+                                </requireMavenVersion>
+                                <dependencyConvergence/>
+                                <bannedDependencies>
+                                    <excludes>
+                                        <exclude>com.alibaba:fastjson</exclude>
+                                        <exclude>com.alibaba.fastjson2</exclude>
+                                        <exclude>com.google.code.gson</exclude>
+                                        <exclude>cn.hutool</exclude>
+                                        <exclude>com.alibaba:druid*</exclude>
+                                        <exclude>com.github.pagehelper</exclude>
+                                        <exclude>org.apache.shiro</exclude>
+                                        <exclude>redis.clients</exclude>
+                                        <exclude>io.lettuce</exclude>
+                                        <exclude>org.redisson</exclude>
+                                        <exclude>org.apache.dubbo</exclude>
+                                        <exclude>com.alibaba.nacos</exclude>
+                                        <exclude>io.seata</exclude>
+                                        <exclude>org.springframework.cloud</exclude>
+                                        <exclude>com.xuxueli</exclude>
+                                        <exclude>com.alibaba:easyexcel*</exclude>
+                                        <exclude>log4j:log4j</exclude>
+                                        <exclude>joda-time</exclude>
+                                        <exclude>mysql</exclude>
+                                        <exclude>com.mysql</exclude>
+                                        <exclude>com.oracle.database.jdbc</exclude>
+                                        <exclude>com.microsoft.sqlserver</exclude>
+                                    </excludes>
+                                    <message>这个库不在依赖白名单里（见 docs/architecture 第 9 节）。确实需要的话，先找研发负责人审批。</message>
+                                </bannedDependencies>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
