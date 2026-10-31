@@ -23,18 +23,30 @@ final class SignedInUser implements UserDetails, CredentialsContainer {
     private final String username;
     private String passwordHash;
     private final boolean enabled;
+    private final boolean mustChangePassword;
     private final Set<String> permissions;
 
-    SignedInUser(long id, String username, String passwordHash, boolean enabled, Set<String> permissions) {
+    SignedInUser(long id, String username, String passwordHash, boolean enabled, boolean mustChangePassword,
+                 Set<String> permissions) {
         this.id = id;
         this.username = username;
         this.passwordHash = passwordHash;
         this.enabled = enabled;
+        this.mustChangePassword = mustChangePassword;
         this.permissions = Set.copyOf(permissions);
     }
 
     long id() {
         return id;
+    }
+
+    boolean mustChangePassword() {
+        return mustChangePassword;
+    }
+
+    /** 改完密码后放回会话里的新身份，权限不变。 */
+    SignedInUser passwordChanged() {
+        return new SignedInUser(id, username, null, enabled, false, permissions);
     }
 
     Set<String> permissions() {

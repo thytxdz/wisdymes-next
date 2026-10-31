@@ -17,6 +17,8 @@ class UserAccount extends AuditableEntity {
     /** 用户自己选的语言，例如 zh-CN；为空时使用工厂默认语言。 */
     private String locale;
     private Boolean enabled;
+    /** 为真时，登录后必须先修改密码才能使用系统（默认管理员、管理员重置过密码的用户）。 */
+    private Boolean mustChangePassword;
     @Version
     private Integer version;
     @TableLogic(value = "false", delval = "true")
@@ -60,6 +62,14 @@ class UserAccount extends AuditableEntity {
 
     void setEnabled(Boolean enabled) {
         this.enabled = enabled;
+    }
+
+    Boolean getMustChangePassword() {
+        return mustChangePassword;
+    }
+
+    void setMustChangePassword(Boolean mustChangePassword) {
+        this.mustChangePassword = mustChangePassword;
     }
 
     Integer getVersion() {

@@ -72,6 +72,27 @@
         "tags" : [ "auth-controller" ]
       }
     },
+    "/api/auth/me/password" : {
+      "put" : {
+        "operationId" : "changePassword",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ChangePasswordRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
     "/api/masterdata/materials" : {
       "get" : {
         "operationId" : "search",
@@ -292,7 +313,7 @@
         "tags" : [ "material-controller" ]
       },
       "get" : {
-        "operationId" : "get",
+        "operationId" : "get_1",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -351,10 +372,99 @@
         },
         "tags" : [ "material-controller" ]
       }
+    },
+    "/api/platform/view-settings/{viewKey}" : {
+      "delete" : {
+        "operationId" : "reset",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "viewKey",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^[a-z0-9._-]{1,128}$"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "view-setting-controller" ]
+      },
+      "get" : {
+        "operationId" : "get",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "viewKey",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^[a-z0-9._-]{1,128}$"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : { }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "view-setting-controller" ]
+      },
+      "put" : {
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "viewKey",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^[a-z0-9._-]{1,128}$"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "additionalProperties" : { }
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "view-setting-controller" ]
+      }
     }
   },
   "components" : {
     "schemas" : {
+      "ChangePasswordRequest" : {
+        "type" : "object",
+        "properties" : {
+          "currentPassword" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "newPassword" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "currentPassword", "newPassword" ]
+      },
       "CreateMaterial" : {
         "type" : "object",
         "properties" : {
@@ -495,6 +605,9 @@
           },
           "locale" : {
             "type" : "string"
+          },
+          "mustChangePassword" : {
+            "type" : "boolean"
           },
           "permissions" : {
             "type" : "array",

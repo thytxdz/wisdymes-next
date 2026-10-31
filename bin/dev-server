@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # 在本机启动 mes-server（先运行 bin/dev-db up）。前端另开一个终端运行：cd frontend && pnpm dev
-# 本机开发库的管理员账号 admin，初始密码见下面的 WISDYMES_ADMIN_PASSWORD（只在第一次启动、库里还没有用户时生效）。
+# 默认管理员账号见 README 的"默认管理员"一节。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/bin/env.sh"
-export WISDYMES_ADMIN_PASSWORD="${WISDYMES_ADMIN_PASSWORD:-dev-admin-2026}"
 cd "$ROOT/backend"
 mvn -B -q install -DskipTests
 exec java -jar mes-server/target/mes-server-*.jar "$@"

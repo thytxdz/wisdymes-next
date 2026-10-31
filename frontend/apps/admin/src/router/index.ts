@@ -27,6 +27,12 @@ export const router = createRouter({
           component: () => import('@/views/masterdata/material/MaterialListView.vue'),
           meta: { title: 'nav.material', permission: 'masterdata.material.read' },
         },
+        {
+          path: 'change-password',
+          name: 'change-password',
+          component: () => import('@/views/ChangePasswordView.vue'),
+          meta: { title: 'password.title' },
+        },
         { path: 'forbidden', name: 'forbidden', component: () => import('@/views/ForbiddenView.vue') },
         { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') },
       ],
@@ -39,6 +45,8 @@ router.beforeEach(async (to) => {
   await session.load()
   if (to.meta.public) return true
   if (!session.me) return { name: 'login', query: { redirect: to.fullPath } }
+  // 用初始密码登录的用户，改密码之前哪里都去不了（后端也会拒绝其他接口）
+  if (session.me.mustChangePassword && to.name !== 'change-password') return { name: 'change-password' }
   if (to.meta.permission && !session.can(to.meta.permission)) return { name: 'forbidden' }
   return true
 })

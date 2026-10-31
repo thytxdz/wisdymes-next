@@ -42,10 +42,15 @@ export const useSessionStore = defineStore('session', () => {
     }
   }
 
+  async function changePassword(currentPassword: string, newPassword: string) {
+    await authApi.changePassword(currentPassword, newPassword)
+    if (me.value) me.value = { ...me.value, mustChangePassword: false }
+  }
+
   /** 是否拥有某个权限，例如 can('masterdata.material.write') */
   function can(permission: string) {
     return permissions.value.has(permission)
   }
 
-  return { me, loaded, load, login, logout, changeLocale, can, apply }
+  return { me, loaded, load, login, logout, changeLocale, changePassword, can, apply }
 })

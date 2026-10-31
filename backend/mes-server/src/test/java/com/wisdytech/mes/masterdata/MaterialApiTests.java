@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static com.wisdytech.mes.TestRequests.xsrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -225,7 +225,7 @@ class MaterialApiTests {
 
     private MockHttpServletResponse call(RequestPostProcessor user, AbstractMockHttpServletRequestBuilder<?> request)
             throws Exception {
-        return mvc.perform(request.with(user).with(csrf())).andReturn().getResponse();
+        return mvc.perform(request.with(user).with(xsrf())).andReturn().getResponse();
     }
 
     private JsonNode body(MockHttpServletResponse response, int expectedStatus) throws Exception {

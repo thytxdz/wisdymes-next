@@ -20,10 +20,11 @@
 | 后端文案 | `masterdata/src/main/resources/i18n/masterdata/messages.properties`、`messages_en.properties` | 错误提示、Excel 表头、类型名称 |
 | 接口测试 | `backend/mes-server/src/test/java/.../masterdata/MaterialApiTests.java` | 见下面"必须测的东西" |
 | 前端接口 | `frontend/apps/admin/src/api/material.ts` | 类型全部来自自动生成的 `schema.d.ts`，不手写 |
-| 列表页 | `frontend/apps/admin/src/views/masterdata/material/MaterialListView.vue` | 查询条件、表格、分页、按钮按权限显示 |
+| 列表页 | `frontend/apps/admin/src/views/masterdata/material/MaterialListView.vue` | 只**声明**查询条件（`SEARCH_FIELDS`）和表格列（`COLUMNS`），查询栏、表格、"设置"弹窗用公共组件；按钮按权限显示 |
+| 列表公共组件 | `frontend/apps/admin/src/components/list/` | `SearchBar`、`ListTable`、`ViewSettingsDialog`、`useViewSettings`。每个用户可以自己调整查询条件（显示、顺序、初始值）和表格列（显示、顺序、列宽），保存在数据库里，只对自己生效。**不要在页面里手写查询表单和表格列** |
 | 编辑弹窗 | `.../MaterialFormDialog.vue` | 新建和编辑共用；后端返回的字段错误显示在输入框下面 |
 | 导入弹窗 | `.../MaterialImportDialog.vue` | 下载模板、上传、逐行显示错误 |
-| 页面测试 | `.../MaterialListView.spec.ts` | 数据显示、按权限隐藏按钮 |
+| 页面测试 | `.../MaterialListView.spec.ts` | 数据显示、按用户设置带初始值和隐藏列、按权限隐藏按钮 |
 | 前端文案 | `frontend/apps/admin/src/locales/zh-CN.ts`、`en-US.ts` | 页面文字 |
 | 路由和菜单 | `frontend/apps/admin/src/router/index.ts`、`layouts/menu.ts` | 加路由（带 `permission`）和菜单项 |
 
@@ -35,7 +36,7 @@
 4. **文案**：后端 `messages.properties` 和 `messages_en.properties` 同时加；前端 `zh-CN.ts` 和 `en-US.ts` 同时加。
 5. **测试**：照着 `MaterialApiTests` 写。
 6. **运行 `bin/gate`**：后端测试会自动更新 `openapi.json`，前端随后重新生成类型并检查。
-7. **前端**：在 `api/` 下加接口文件，在 `views/` 下加页面，再加路由和菜单。
+7. **前端**：在 `api/` 下加接口文件，在 `views/` 下加页面，再加路由和菜单。列表页给一个唯一的页面标识（`模块.对象.list`，例如 `masterdata.customer.list`）传给 `useViewSettings`；查询条件的 `key` 和后端查询参数同名，表格列的 `key` 和后端返回字段同名；默认不显示的列写 `visible: false`。全员的默认样子就是代码里的声明，要调整就改代码。
 8. **再运行 `bin/gate`**，全部通过才算完成。
 
 ## 三、必须测的东西
@@ -61,3 +62,5 @@
 | 导入直接读上传的文件 | 先经过 `FileDecryptor` 端口，客户的加密软件加密过的文件才能读 |
 | 前端手写接口类型 | 用 `schema.d.ts` 里生成的类型，后端改字段时前端才会编译报错 |
 | 页面里直接写中文 | 一律用翻译键，中英文语言包同时加 |
+| 接口测试里用 Spring Security 自带的 `csrf()` | 会把整个应用的防伪令牌存储方式换掉，导致真实登录流程的测试随机失败。用 `TestRequests.xsrf()` |
+| 列表页自己写查询表单和 `el-table-column` | 用 `components/list` 的公共组件，否则用户的"设置"对这个页面不起作用 |

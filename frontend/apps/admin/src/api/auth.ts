@@ -9,4 +9,6 @@ export const authApi = {
   me: () => request<Me>('GET', '/api/auth/me'),
   logout: () => request<void>('POST', '/api/auth/logout'),
   changeLocale: (locale: string) => request<void>('PUT', '/api/auth/me/locale', { body: { locale } }),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    request<void>('PUT', '/api/auth/me/password', { body: { currentPassword, newPassword } }),
 }

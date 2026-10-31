@@ -1,14 +1,54 @@
 <script setup lang="ts">
-// 物料列表页：主数据页面的样板。查询条件 + 表格 + 分页 + 新建/编辑弹窗 + 删除 + 导入导出，
-// 按钮按权限显示。新的主数据页面照着这个文件写。
+// 物料列表页：列表页的样板。
+// 页面只声明"有哪些查询条件、有哪些列"，查询栏、表格和"设置"弹窗由 components/list 里的公共组件生成；
+// 每个用户可以自己调整显示哪些条件和列、顺序、列宽和查询条件的初始值。新的列表页照着这个文件写。
 import { ElMessageBox } from 'element-plus'
 import { onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { MATERIAL_TYPES, materialApi, type MaterialSearch, type MaterialView } from '@/api/material'
+import ListTable from '@/components/list/ListTable.vue'
+import SearchBar from '@/components/list/SearchBar.vue'
+import type { ListColumn, SearchField } from '@/components/list/types'
+import { useViewSettings } from '@/components/list/useViewSettings'
+import ViewSettingsDialog from '@/components/list/ViewSettingsDialog.vue'
 import { useSessionStore } from '@/stores/session'
 import { showError, showSuccess } from '@/utils/feedback'
 import MaterialFormDialog from './MaterialFormDialog.vue'
 import MaterialImportDialog from './MaterialImportDialog.vue'
+
+/** 查询条件。key 和后端接口的查询参数同名。 */
+const SEARCH_FIELDS: SearchField[] = [
+  { key: 'keyword', label: 'material.field.keyword', type: 'text' },
+  {
+    key: 'type',
+    label: 'material.field.type',
+    type: 'select',
+    options: MATERIAL_TYPES.map((type) => ({ value: type, label: `material.type.${type}` })),
+  },
+  {
+    key: 'enabled',
+    label: 'material.field.enabled',
+    type: 'select',
+    width: 100,
+    options: [
+      { value: true, label: 'common.enabled' },
+      { value: false, label: 'common.disabled' },
+    ],
+  },
+]
+
+/** 表格列。key 和后端返回的字段同名；visible: false 表示默认不显示，用户可以在"设置"里打开。 */
+const COLUMNS: ListColumn[] = [
+  { key: 'code', label: 'material.field.code', width: 150 },
+  { key: 'name', label: 'material.field.name', width: 200 },
+  { key: 'spec', label: 'material.field.spec', width: 150 },
+  { key: 'type', label: 'material.field.type', width: 120 },
+  { key: 'unit', label: 'material.field.unit', width: 90 },
+  { key: 'enabled', label: 'material.field.enabled', width: 90 },
+  { key: 'remark', label: 'material.field.remark', width: 200, visible: false },
+  { key: 'updatedBy', label: 'common.updatedBy', width: 110 },
+  { key: 'updatedAt', label: 'common.updatedAt', width: 170 },
+]
 
 const { t, d } = useI18n()
 const session = useSessionStore()
@@ -16,14 +56,22 @@ const canWrite = session.can('masterdata.material.write')
 const canImport = session.can('masterdata.material.import')
 const canExport = session.can('masterdata.material.export')
 
-const query = reactive<MaterialSearch>({ keyword: undefined, type: undefined, enabled: undefined, page: 1, size: 20 })
+const view = useViewSettings('masterdata.material.list', SEARCH_FIELDS, COLUMNS)
+const query = reactive<MaterialSearch & Record<string, unknown>>({ page: 1, size: 20 })
 const rows = ref<MaterialView[]>([])
 const total = ref(0)
 const loading = ref(false)
 
+const settingsVisible = ref(false)
 const formVisible = ref(false)
 const editing = ref<MaterialView | null>(null)
 const importVisible = ref(false)
+
+/** 查询条件回到初始值（用户在"设置"里定的初始值，没有就是空）。 */
+function applyDefaults() {
+  for (const field of SEARCH_FIELDS) query[field.key] = undefined
+  Object.assign(query, view.defaults.value, { page: 1 })
+}
 
 async function load() {
   loading.value = true
@@ -44,7 +92,7 @@ function search() {
 }
 
 function reset() {
-  Object.assign(query, { keyword: undefined, type: undefined, enabled: undefined, page: 1 })
+  applyDefaults()
   load()
 }
 
@@ -83,31 +131,22 @@ async function exportExcel() {
   }
 }
 
-onMounted(load)
+onMounted(async () => {
+  await view.load()
+  applyDefaults()
+  load()
+})
 </script>
 
 <template>
   <el-card>
-    <el-form inline @submit.prevent="search">
-      <el-form-item>
-        <el-input v-model="query.keyword" :placeholder="t('material.keywordPlaceholder')" clearable />
-      </el-form-item>
-      <el-form-item :label="t('material.field.type')">
-        <el-select v-model="query.type" :placeholder="t('common.all')" clearable style="width: 140px">
-          <el-option v-for="type in MATERIAL_TYPES" :key="type" :value="type" :label="t(`material.type.${type}`)" />
-        </el-select>
-      </el-form-item>
-      <el-form-item :label="t('material.field.enabled')">
-        <el-select v-model="query.enabled" :placeholder="t('common.all')" clearable style="width: 100px">
-          <el-option :value="true" :label="t('common.enabled')" />
-          <el-option :value="false" :label="t('common.disabled')" />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" native-type="submit">{{ t('common.search') }}</el-button>
-        <el-button @click="reset">{{ t('common.reset') }}</el-button>
-      </el-form-item>
-    </el-form>
+    <SearchBar
+      v-model="query"
+      :fields="view.searchFields.value"
+      @search="search"
+      @reset="reset"
+      @settings="settingsVisible = true"
+    />
 
     <div class="toolbar">
       <el-button v-if="canWrite" type="primary" data-test="create" @click="openCreate">
@@ -117,32 +156,24 @@ onMounted(load)
       <el-button v-if="canExport" data-test="export" @click="exportExcel">{{ t('common.export') }}</el-button>
     </div>
 
-    <el-table v-loading="loading" :data="rows" border stripe>
-      <el-table-column prop="code" :label="t('material.field.code')" min-width="140" />
-      <el-table-column prop="name" :label="t('material.field.name')" min-width="180" />
-      <el-table-column prop="spec" :label="t('material.field.spec')" min-width="140" />
-      <el-table-column :label="t('material.field.type')" width="120">
-        <template #default="{ row }">{{ row.type ? t(`material.type.${row.type}`) : '' }}</template>
-      </el-table-column>
-      <el-table-column prop="unit" :label="t('material.field.unit')" width="90" />
-      <el-table-column :label="t('material.field.enabled')" width="90">
-        <template #default="{ row }">
-          <el-tag :type="row.enabled ? 'success' : 'info'">
-            {{ row.enabled ? t('common.enabled') : t('common.disabled') }}
-          </el-tag>
-        </template>
-      </el-table-column>
-      <el-table-column prop="updatedBy" :label="t('common.updatedBy')" width="110" />
-      <el-table-column :label="t('common.updatedAt')" width="170">
-        <template #default="{ row }">{{ d(new Date(row.updatedAt), 'long') }}</template>
-      </el-table-column>
-      <el-table-column v-if="canWrite" :label="t('common.actions')" width="140" fixed="right">
-        <template #default="{ row }">
-          <el-button link type="primary" @click="openEdit(row)">{{ t('common.edit') }}</el-button>
-          <el-button link type="danger" @click="remove(row)">{{ t('common.delete') }}</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
+    <ListTable
+      :columns="view.tableColumns.value"
+      :data="rows"
+      :loading="loading"
+      @column-width="view.changeColumnWidth"
+    >
+      <template #cell-type="{ row }">{{ t(`material.type.${row.type}`) }}</template>
+      <template #cell-enabled="{ row }">
+        <el-tag :type="row.enabled ? 'success' : 'info'">
+          {{ row.enabled ? t('common.enabled') : t('common.disabled') }}
+        </el-tag>
+      </template>
+      <template #cell-updatedAt="{ row }">{{ d(new Date(row.updatedAt), 'long') }}</template>
+      <template v-if="canWrite" #actions="{ row }">
+        <el-button link type="primary" @click="openEdit(row)">{{ t('common.edit') }}</el-button>
+        <el-button link type="danger" @click="remove(row)">{{ t('common.delete') }}</el-button>
+      </template>
+    </ListTable>
 
     <el-pagination
       v-model:current-page="query.page"
@@ -154,6 +185,14 @@ onMounted(load)
       @change="load"
     />
 
+    <ViewSettingsDialog
+      v-model="settingsVisible"
+      :fields="view.searchFields.value"
+      :defaults="view.defaults.value"
+      :columns="view.tableColumns.value"
+      :save="view.save"
+      :reset="view.reset"
+    />
     <MaterialFormDialog v-model="formVisible" :material="editing" @saved="load" />
     <MaterialImportDialog v-model="importVisible" @imported="load" />
   </el-card>

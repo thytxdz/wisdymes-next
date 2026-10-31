@@ -6,6 +6,16 @@ import { i18n } from '@/locales'
 import { useSessionStore } from '@/stores/session'
 import MaterialListView from './MaterialListView.vue'
 
+// 用户在"设置"里把物料类型的初始值设成了原材料，并隐藏了"规格型号"列
+vi.mock('@/api/viewSetting', () => ({
+  viewSettingApi: {
+    get: vi.fn().mockResolvedValue({
+      search: { defaults: { type: 'RAW' } },
+      columns: [{ key: 'spec', visible: false }],
+    }),
+  },
+}))
+
 vi.mock('@/api/material', async (original) => ({
   ...(await original<typeof import('@/api/material')>()),
   materialApi: {
@@ -36,7 +46,7 @@ vi.mock('@/api/material', async (original) => ({
 function mountAs(permissions: string[]) {
   const pinia = createPinia()
   setActivePinia(pinia)
-  useSessionStore().me = { username: 'u', displayName: 'U', locale: 'zh-CN', permissions }
+  useSessionStore().me = { username: 'u', displayName: 'U', locale: 'zh-CN', mustChangePassword: false, permissions }
   return mount(MaterialListView, { global: { plugins: [pinia, i18n, ElementPlus] } })
 }
 
@@ -50,6 +60,15 @@ describe('MaterialListView', () => {
     await flushPromises()
     expect(wrapper.text()).toContain('NCM811')
     expect(wrapper.text()).toContain('原材料')
+  })
+
+  it('按用户的设置：查询条件带上初始值，隐藏的列不显示', async () => {
+    const { materialApi } = await import('@/api/material')
+    const wrapper = mountAs(['masterdata.material.read'])
+    await flushPromises()
+    expect(materialApi.search).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'RAW', page: 1 }))
+    expect(wrapper.text()).not.toContain('规格型号')
+    expect(wrapper.text()).toContain('物料名称')
   })
 
   it('只有查看权限时不显示新建、导入、导出按钮', async () => {

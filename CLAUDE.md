@@ -51,6 +51,8 @@
 - 后端测试 `OpenApiSpecTests` 会把接口定义写到 `frontend/apps/admin/src/api/openapi.json`，前端类型检查前自动生成 `schema.d.ts`。这两个文件都要提交，不要手改。
 - 查询条件的记录类型用 `@ParameterObject @ModelAttribute` 接收，生成的前端类型才是一个个查询参数。
 - 前端调接口只用 `src/api/http.ts`，它会自动带防伪令牌和语言；页面判断权限用 `useSessionStore().can('权限编码')`。
+- 列表页一律用 `src/components/list/` 的查询栏、表格和"设置"弹窗，页面只声明查询条件和列。用户可以自己调整显示哪些条件和列、顺序、列宽和查询初始值（只对自己生效）。
+- 接口测试带防伪令牌用 `TestRequests.xsrf()`，不要用 Spring Security 自带的 `csrf()`。
 
 ## 必须支持多实例（第 5.1 节 C16）
 

@@ -58,6 +58,7 @@ async function logout() {
             </template>
           </el-dropdown>
           <span class="user">{{ session.me?.displayName }}</span>
+          <el-button text @click="router.push({ name: 'change-password' })">{{ t('nav.changePassword') }}</el-button>
           <el-button text @click="logout">{{ t('nav.logout') }}</el-button>
         </div>
       </el-header>

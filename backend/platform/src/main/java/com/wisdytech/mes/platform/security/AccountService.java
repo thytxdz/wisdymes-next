@@ -36,7 +36,8 @@ class AccountService implements UserDetailsService {
             throw new UsernameNotFoundException(username);
         }
         return new SignedInUser(account.getId(), account.getUsername(), account.getPasswordHash(),
-                Boolean.TRUE.equals(account.getEnabled()), permissionsOf(account.getId()));
+                Boolean.TRUE.equals(account.getEnabled()), Boolean.TRUE.equals(account.getMustChangePassword()),
+                permissionsOf(account.getId()));
     }
 
     UserAccount findByUsername(String username) {

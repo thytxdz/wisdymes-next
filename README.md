@@ -19,8 +19,17 @@ source bin/env.sh && npm install --prefix .tools --registry=https://registry.npm
 |---|---|
 | `bin/dev-db up` | 启动开发数据库（PostgreSQL 18） |
 | `bin/gate` | 门禁：编译、依赖检查、模块边界、全部测试。改完代码必须通过 |
-| `bin/dev-server` | 启动 MES 主程序（端口 8080）。本机开发库的管理员账号和初始密码写在这个脚本里 |
+| `bin/dev-server` | 启动 MES 主程序（端口 8080） |
 | `source bin/env.sh && cd frontend && pnpm dev` | 启动管理端页面，浏览器打开 http://localhost:5173 |
+
+## 默认管理员
+
+数据库初始化脚本（`V20261031_0001__seed_admin_and_password_change_flag.sql`）会创建管理员账号：
+
+- 用户名：`admin`
+- 默认密码：`WisdyMES@2026`
+
+所有新装系统的默认密码都相同，所以**第一次登录后必须修改密码**，改完才能使用其他功能。
 
 ## 开发新功能
 

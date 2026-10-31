@@ -15,11 +15,11 @@ import java.lang.annotation.Target;
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@SpringBootTest(properties = "wisdymes.bootstrap.admin-password=" + IntegrationTest.ADMIN_PASSWORD)
+@SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 public @interface IntegrationTest {
 
-    /** 测试库里管理员 admin 的初始密码。 */
-    String ADMIN_PASSWORD = "test-admin-pass";
+    /** 数据库初始化脚本创建的管理员 admin 的默认密码（见 README）。 */
+    String ADMIN_PASSWORD = "WisdyMES@2026";
 }

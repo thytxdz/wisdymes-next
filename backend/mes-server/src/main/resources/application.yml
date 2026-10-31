@@ -49,9 +49,6 @@ wisdymes:
   excel:
     max-import-rows: 5000
     max-export-rows: 50000
-  bootstrap:
-    # 全新安装时管理员 admin 的初始密码；留空则随机生成并打印在启动日志里
-    admin-password: ${WISDYMES_ADMIN_PASSWORD:}
 
 management:
   endpoints:

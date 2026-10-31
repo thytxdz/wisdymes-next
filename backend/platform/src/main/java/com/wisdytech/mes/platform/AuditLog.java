@@ -14,6 +14,7 @@ public interface AuditLog {
     String IMPORT = "IMPORT";
     String LOGIN = "LOGIN";
     String LOGIN_FAILED = "LOGIN_FAILED";
+    String CHANGE_PASSWORD = "CHANGE_PASSWORD";
 
     /**
      * @param entityType 数据类型，格式为 {@code 模块.对象}，例如 {@code masterdata.material}

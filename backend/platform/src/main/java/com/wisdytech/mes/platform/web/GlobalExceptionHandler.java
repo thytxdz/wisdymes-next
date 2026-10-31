@@ -10,6 +10,7 @@ import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
@@ -43,6 +44,11 @@ class GlobalExceptionHandler {
                 .toList();
         ApiError base = messages.error("platform.request.invalid");
         return ResponseEntity.badRequest().body(new ApiError(base.code(), base.message(), fields));
+    }
+
+    @ExceptionHandler
+    ResponseEntity<ApiError> invalidParameter(HandlerMethodValidationException e) {
+        return ResponseEntity.badRequest().body(messages.error("platform.request.invalid"));
     }
 
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
