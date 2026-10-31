@@ -4,6 +4,10 @@
 
 架构设计以 `docs/architecture/2026-10-27-WisdyMES新一代架构设计.md` 为准。与它冲突时，先停下来问，不要自行决定。
 
+## 新功能照样板写
+
+主数据类功能一律对照**物料管理**样板逐个文件写，清单、步骤和常见坑见 `docs/golden-sample.md`。
+
 ## 改完代码的标准
 
 运行 `bin/gate`，必须全部通过才算完成。不能为了让门禁通过而删除测试、跳过测试或放宽检查规则。
@@ -18,7 +22,7 @@
 ## 模块铁律（第 5.2 节）
 
 1. 模块只能依赖下层：platform ← masterdata ← 业务模块。同层模块之间只能通过**事件**或**端口**协作。
-2. 每个模块是 `com.wisdytech.mes.<模块名>` 下的一个包，在 `package-info.java` 里声明职责和允许的依赖。只有模块根包里的类是公开接口，子包都是内部实现，其他模块不能引用。
+2. 每个模块是 `com.wisdytech.mes.<模块名>` 下的一个包，在 `package-info.java` 里声明职责和允许的依赖。只有模块根包里的类是公开接口，子包都是内部实现，其他模块不能引用。例外是用 `@NamedInterface` 标注的子包，例如 platform 的 `data`、`excel`，使用方要在 `allowedDependencies` 里写明 `"platform :: data"`。
 3. 一张表只有一个写入模块；每个模块只写自己的 schema；**不跨 schema 做 join**。
 4. 违反以上规则，`ModularityTests` 会失败。
 
@@ -27,6 +31,26 @@
 - 迁移脚本放在 `<模块>/src/main/resources/db/migration/<模块名>/`，文件名格式为 `V<年月日>_<四位序号>__<英文说明>.sql`，例如 `V20261030_0001__create_platform_schema.sql`。已经提交的迁移脚本**永远不要修改**，要改就新增一个脚本。
 - 表名和列名用小写加下划线的英文；数据约定（主键、审计字段、乐观锁、软删除、扩展字段 `ext`）见第 7.7 节。
 - 测试使用 Testcontainers 启动的真实 PostgreSQL，不用内存数据库。
+
+## 平台提供的公共能力（不要重复造）
+
+| 需要 | 用 |
+|---|---|
+| 当前用户名 | `CurrentUser.username()` |
+| 业务错误 | 抛 `BusinessException`，错误码就是翻译键；404 用 `notFound`，409 用 `conflict`，版本冲突用 `staleVersion()` |
+| 分页返回 | `PageResult.of(page, 转换方法)` |
+| 审计日志 | 注入 `AuditLog`，在写操作的同一个事务里调用 `record` |
+| 权限 | 模块声明 `PermissionGroup` Bean；接口上写 `@PreAuthorize("hasAuthority('模块.对象.动作')")` |
+| 审计字段、扩展字段 | 实体继承 `AuditableEntity`；`ext` 用 `JsonbMapTypeHandler` |
+| Excel | `platform.excel.Excel` 的 `write`、`read`，不直接用 POI |
+| 读取上传的文件 | 先经过 `FileDecryptor` 端口 |
+| 后端文案 | `i18n/<模块>/messages.properties`（中文）和 `messages_en.properties`（英文），键必须一致，`MessageBundleTests` 会检查 |
+
+## 接口和前端类型
+
+- 后端测试 `OpenApiSpecTests` 会把接口定义写到 `frontend/apps/admin/src/api/openapi.json`，前端类型检查前自动生成 `schema.d.ts`。这两个文件都要提交，不要手改。
+- 查询条件的记录类型用 `@ParameterObject @ModelAttribute` 接收，生成的前端类型才是一个个查询参数。
+- 前端调接口只用 `src/api/http.ts`，它会自动带防伪令牌和语言；页面判断权限用 `useSessionStore().can('权限编码')`。
 
 ## 必须支持多实例（第 5.1 节 C16）
 

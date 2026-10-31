@@ -6,4 +6,4 @@ import App from './App.vue'
 import { i18n } from './locales'
 import { router } from './router'
 
-createApp(App).use(createPinia()).use(router).use(i18n).use(ElementPlus).mount('#app')
+createApp(App).use(createPinia()).use(i18n).use(router).use(ElementPlus).mount('#app')

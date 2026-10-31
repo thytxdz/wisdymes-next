@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
-    "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run"
+    "build": "vite build",
+    "typecheck": "pnpm gen:api && vue-tsc --noEmit",
+    "test": "vitest run",
+    "gen:api": "openapi-typescript src/api/openapi.json -o src/api/schema.d.ts --properties-required-by-default"
   },
   "dependencies": {
     "element-plus": "2.14.7",
@@ -19,6 +20,7 @@
     "@vitejs/plugin-vue": "6.0.10",
     "@vue/test-utils": "2.5.1",
     "happy-dom": "21.0.4",
+    "openapi-typescript": "7.13.0",
     "typescript": "6.0.3",
     "vite": "8.3.5",
     "vitest": "4.1.12",

@@ -35,6 +35,7 @@
         <springdoc.version>3.2.0</springdoc.version>
         <shedlock.version>7.10.1</shedlock.version>
         <archunit.version>1.5.1</archunit.version>
+        <poi.version>5.5.1</poi.version>
     </properties>
 
     <dependencyManagement>
@@ -69,6 +70,17 @@
                 <groupId>com.tngtech.archunit</groupId>
                 <artifactId>archunit-junit5</artifactId>
                 <version>${archunit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <!-- POI 和它依赖的 commons-compress 各要一个 commons-io 版本，统一取较新的 -->
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>2.21.0</version>
             </dependency>
             <dependency>
                 <groupId>com.wisdytech.mes</groupId>

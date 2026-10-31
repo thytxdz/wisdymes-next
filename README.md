@@ -19,5 +19,9 @@ source bin/env.sh && npm install --prefix .tools --registry=https://registry.npm
 |---|---|
 | `bin/dev-db up` | 启动开发数据库（PostgreSQL 18） |
 | `bin/gate` | 门禁：编译、依赖检查、模块边界、全部测试。改完代码必须通过 |
-| `source bin/env.sh && cd backend && mvn -pl mes-server spring-boot:run` | 启动 MES 主程序（端口 8080） |
-| `source bin/env.sh && cd frontend && pnpm dev` | 启动管理端页面（端口 5173） |
+| `bin/dev-server` | 启动 MES 主程序（端口 8080）。本机开发库的管理员账号和初始密码写在这个脚本里 |
+| `source bin/env.sh && cd frontend && pnpm dev` | 启动管理端页面，浏览器打开 http://localhost:5173 |
+
+## 开发新功能
+
+先读 [CLAUDE.md](CLAUDE.md)，主数据类功能照着 [物料管理样板](docs/golden-sample.md) 写。

@@ -9,10 +9,49 @@ spring:
     username: ${WISDYMES_DB_USER:wisdymes}
     password: ${WISDYMES_DB_PASSWORD:wisdymes}
   flyway:
-    # 每个模块把迁移脚本放在 db/migration/<模块名>/ 下，文件名用时间戳版本号，避免模块之间撞号
+    # 每个模块把迁移脚本放在 db/migration/<模块名>/ 下。版本号全局唯一，Flyway 发现重复会直接报错
     locations: classpath:db/migration
     schemas: platform
     create-schemas: true
+  session:
+    jdbc:
+      # 会话表由 Flyway 建好（platform 模块），不让 Spring Session 自己建
+      initialize-schema: never
+      table-name: platform.spring_session
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+server:
+  servlet:
+    session:
+      # 没有操作多久后需要重新登录，可按工厂班次调整
+      timeout: 8h
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+springdoc:
+  # 接口文档按名称排序，生成的 openapi.json 才稳定，便于比对变化
+  writer-with-order-by-keys: true
+  api-docs:
+    path: /v3/api-docs
+
+wisdymes:
+  i18n:
+    default-locale: zh-CN
+    supported: zh-CN,en-US
+  excel:
+    max-import-rows: 5000
+    max-export-rows: 50000
+  bootstrap:
+    # 全新安装时管理员 admin 的初始密码；留空则随机生成并打印在启动日志里
+    admin-password: ${WISDYMES_ADMIN_PASSWORD:}
 
 management:
   endpoints:
