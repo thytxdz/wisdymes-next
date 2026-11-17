@@ -1,0 +1,227 @@
+/*
+ * 全局主题 "Calm Blue"：参考 Google Gemini 网页版（浅灰蓝底、药丸形菜单和按钮、轻阴影），
+ * 但收敛一些，适合每天长时间使用的业务系统：
+ *   - 只有一个品牌色（蓝），其余都是冷灰色；渐变只出现在首页问候语和品牌标志；
+ *   - 主按钮实心蓝，次要按钮白底描边，层次清楚；
+ *   - 圆角克制：标签 6，输入框、按钮、菜单项 8，卡片、表格、弹窗、主区域面板 12（用户觉得药丸形和大圆角太圆润）。
+ * 只覆盖 Element Plus 的 CSS 变量和少量全局样式，页面本身不用改。
+ * 字体只用系统已安装的字体，不从外网加载（客户服务器一般不能上外网）。
+ */
+:root {
+  /* 品牌色：Google 蓝。Element Plus 的浅色、深色梯度是打包时算好的，换主色要一起覆盖 */
+  --el-color-primary: #0b57d0;
+  --el-color-primary-light-3: #5489de;
+  --el-color-primary-light-5: #85abe8;
+  --el-color-primary-light-7: #b6cdf1;
+  --el-color-primary-light-8: #ceddf6;
+  --el-color-primary-light-9: #e7eefa;
+  --el-color-primary-dark-2: #0946a6;
+
+  /* 自定义的配色，布局和页面也可以用 */
+  --wm-surface-tint: #f0f4f9; /* 侧栏、页面底色 */
+  --wm-surface-tint-strong: #e3e9f2; /* 侧栏菜单悬停 */
+  --wm-tonal-bg: #d3e3fd; /* 浅蓝底：选中的菜单、分段按钮 */
+  --wm-tonal-text: #041e49; /* 浅蓝底上的深蓝字 */
+  --wm-focus-ring: 0 0 0 3px rgba(11, 87, 208, 0.15); /* 输入框聚焦时的外圈 */
+  --wm-gradient-text: linear-gradient(90deg, #0b57d0 0%, #4a7ff0 55%, #7b6ce0 100%);
+  --wm-glow: radial-gradient(60% 55% at 50% 45%, rgba(168, 199, 250, 0.4) 0%, rgba(211, 227, 253, 0.22) 45%, rgba(255, 255, 255, 0) 75%);
+
+  /* 文字和线条：冷灰色，比默认的更柔和 */
+  --el-text-color-primary: #1f1f1f;
+  --el-text-color-regular: #444746;
+  --el-text-color-secondary: #5f6368;
+  --el-text-color-placeholder: #8e918f;
+  --el-border-color: #d3d9e0;
+  --el-border-color-light: #e1e5ea;
+  --el-border-color-lighter: #e9edf1;
+  --el-border-color-extra-light: #f1f3f6;
+  --el-fill-color: #e9eef6;
+  --el-fill-color-light: #f0f4f9;
+  --el-fill-color-lighter: #f8fafd;
+  --el-fill-color-blank: #ffffff;
+
+  /* 圆角 */
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-border-radius-round: 999px;
+  --el-popper-border-radius: 12px;
+  --el-card-border-radius: 12px;
+  --el-dialog-border-radius: 12px;
+  --el-messagebox-border-radius: 12px;
+
+  /* 阴影：很轻 */
+  --el-box-shadow: 0 8px 28px rgba(31, 41, 55, 0.1), 0 1px 3px rgba(31, 41, 55, 0.06);
+  --el-box-shadow-light: 0 2px 8px rgba(31, 41, 55, 0.08), 0 1px 2px rgba(31, 41, 55, 0.05);
+  --el-box-shadow-lighter: 0 1px 2px rgba(31, 41, 55, 0.05);
+
+  /* 弹窗遮罩：默认的半透明黑太重，换成带一点蓝灰的浅色 */
+  --el-overlay-color-lighter: rgba(31, 41, 55, 0.32);
+
+  /* 字体：先找 Google Sans / Inter（装了就用），没有就用各系统自带的无衬线字体和中文字体 */
+  --el-font-family: 'Google Sans', 'Google Sans Text', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --el-font-weight-primary: 500;
+
+  /* 主区域内边距：配置页的固定保存栏按这个值计算位置，必须是单个长度 */
+  --el-main-padding: 24px;
+}
+
+body {
+  font-family: var(--el-font-family);
+  color: var(--el-text-color-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 按钮：圆角 8，左右留宽一点；主按钮实心蓝，其他保持 Element Plus 的配色 */
+.el-button {
+  font-weight: 500;
+}
+.el-button:not(.is-link):not(.is-text):not(.is-circle) {
+  padding-inline: 18px;
+}
+.el-button--small:not(.is-link):not(.is-text):not(.is-circle) {
+  padding-inline: 12px;
+}
+
+/* 输入框：聚焦时加一圈浅蓝光 */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  transition: box-shadow 0.15s ease;
+}
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--el-color-primary) inset, var(--wm-focus-ring);
+}
+
+/* 标签、分页 */
+/* 标签：Element Plus 默认的浅色标签文字太浅，在白底上看不清。
+ * 这里把文字加深（和底色的对比度都在 4.5:1 以上，符合 WCAG AA），底色和边框保持浅色，字重稍重 */
+.el-tag {
+  --el-tag-border-radius: 6px;
+  font-weight: 500;
+}
+.el-tag.el-tag--light.el-tag--primary {
+  --el-tag-text-color: #0b57d0;
+  --el-tag-bg-color: #e8f0fe;
+  --el-tag-border-color: #c2d7fb;
+  --el-tag-hover-color: #0b57d0;
+}
+.el-tag.el-tag--plain.el-tag--primary {
+  --el-tag-text-color: #0b57d0;
+  --el-tag-border-color: #85abe8;
+  --el-tag-hover-color: #0b57d0;
+}
+.el-tag.el-tag--light.el-tag--success {
+  --el-tag-text-color: #146c2e;
+  --el-tag-bg-color: #e6f4ea;
+  --el-tag-border-color: #b7dfc1;
+  --el-tag-hover-color: #146c2e;
+}
+.el-tag.el-tag--plain.el-tag--success {
+  --el-tag-text-color: #146c2e;
+  --el-tag-border-color: #6fbf85;
+  --el-tag-hover-color: #146c2e;
+}
+.el-tag.el-tag--light.el-tag--info {
+  --el-tag-text-color: #3c4043;
+  --el-tag-bg-color: #eef0f3;
+  --el-tag-border-color: #d3d7dc;
+  --el-tag-hover-color: #3c4043;
+}
+.el-tag.el-tag--plain.el-tag--info {
+  --el-tag-text-color: #3c4043;
+  --el-tag-border-color: #9aa0a6;
+  --el-tag-hover-color: #3c4043;
+}
+.el-tag.el-tag--light.el-tag--warning {
+  --el-tag-text-color: #8a4b00;
+  --el-tag-bg-color: #fef3e0;
+  --el-tag-border-color: #f6d7a7;
+  --el-tag-hover-color: #8a4b00;
+}
+.el-tag.el-tag--plain.el-tag--warning {
+  --el-tag-text-color: #8a4b00;
+  --el-tag-border-color: #e0a346;
+  --el-tag-hover-color: #8a4b00;
+}
+.el-tag.el-tag--light.el-tag--danger {
+  --el-tag-text-color: #b3261e;
+  --el-tag-bg-color: #fce8e6;
+  --el-tag-border-color: #f4c7c3;
+  --el-tag-hover-color: #b3261e;
+}
+.el-tag.el-tag--plain.el-tag--danger {
+  --el-tag-text-color: #b3261e;
+  --el-tag-border-color: #e57368;
+  --el-tag-hover-color: #b3261e;
+}
+.el-pagination {
+  --el-pagination-border-radius: 8px;
+}
+
+/* 卡片 */
+.el-card {
+  --el-card-border-color: var(--el-border-color-lighter);
+}
+
+/* 弹窗：标题稍大，底部按钮和内容之间留空 */
+.el-dialog {
+  --el-dialog-padding-primary: 24px;
+}
+.el-dialog__title,
+.el-message-box__title {
+  font-size: 18px;
+  font-weight: 500;
+}
+.el-dialog__footer {
+  padding-block-start: 16px;
+}
+
+/* 表格：外框圆角；竖线很淡、横线清楚；表头浅底；斑马纹很淡；行悬停浅蓝灰 */
+.el-table {
+  --el-table-border-color: var(--el-border-color-lighter);
+  --el-table-header-bg-color: var(--el-fill-color-lighter);
+  --el-table-header-text-color: var(--el-text-color-secondary);
+  --el-table-row-hover-bg-color: var(--wm-surface-tint);
+  --el-table-current-row-bg-color: var(--el-color-primary-light-9);
+  border-radius: 12px;
+}
+.el-table th.el-table__cell {
+  font-weight: 500;
+}
+.el-table .el-table__cell {
+  padding-block: 10px;
+}
+.el-table--border .el-table__cell {
+  border-inline-end-color: var(--el-border-color-extra-light);
+}
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #fafbfd;
+}
+
+/* 单选按钮组（分段按钮）：选中项浅蓝底深蓝字 */
+.el-radio-group .el-radio-button {
+  --el-radio-button-checked-bg-color: var(--wm-tonal-bg);
+  --el-radio-button-checked-border-color: var(--wm-tonal-bg);
+  --el-radio-button-checked-text-color: var(--wm-tonal-text);
+}
+
+/* 树：节点圆角，选中项浅蓝底 */
+.el-tree-node__content {
+  border-radius: 8px;
+}
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background-color: var(--wm-tonal-bg);
+  color: var(--wm-tonal-text);
+}
+
+/* 下拉菜单：项也是圆角 */
+.el-dropdown-menu {
+  padding: 6px;
+}
+.el-dropdown-menu__item {
+  border-radius: 8px;
+}

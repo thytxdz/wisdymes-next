@@ -45,10 +45,16 @@ async function submit() {
 
 <template>
   <div class="page">
-    <el-card class="card">
-      <h2>{{ t('login.title') }}</h2>
+    <div class="glow" aria-hidden="true" />
+    <div class="card">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>{{ t('app.title') }}</span>
+      </div>
+      <h1 class="title">{{ t('login.title') }}</h1>
+      <p class="subtitle">{{ t('login.subtitle') }}</p>
       <el-alert v-if="reason" class="reason" type="warning" :closable="false" :title="reason" />
-      <el-form label-position="top" @submit.prevent="submit">
+      <el-form label-position="top" size="large" @submit.prevent="submit">
         <el-form-item :label="t('login.username')">
           <el-input v-model="form.username" autocomplete="username" autofocus />
         </el-form-item>
@@ -64,26 +70,68 @@ async function submit() {
           <el-radio-button v-for="l in LOCALES" :key="l.value" :value="l.value">{{ l.label }}</el-radio-button>
         </el-radio-group>
       </div>
-    </el-card>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .page {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
-  background: var(--el-fill-color-light);
+  overflow: hidden;
+  background: var(--el-fill-color-lighter);
+}
+/* 淡蓝色光晕，参考 Gemini 首页 */
+.glow {
+  position: absolute;
+  inset: -20%;
+  background: var(--wm-glow);
+  pointer-events: none;
 }
 .card {
-  width: 360px;
+  position: relative;
+  width: 400px;
+  padding: 40px 40px 28px;
+  border-radius: 12px;
+  background: var(--el-bg-color);
+  box-shadow: var(--el-box-shadow);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--wm-gradient-text);
+  color: #fff;
+  font-weight: 600;
+}
+.title {
+  margin: 28px 0 6px;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  margin: 0 0 24px;
+  color: var(--el-text-color-secondary);
 }
 .submit {
   width: 100%;
+  margin-block-start: 8px;
 }
 .locales {
-  margin-block-start: 16px;
+  margin-block-start: 20px;
   text-align: center;
 }
 .reason {

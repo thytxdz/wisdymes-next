@@ -3,6 +3,19 @@ export default {
   app: {
     title: 'WisdyMES',
     welcome: '欢迎使用 WisdyMES',
+    customerLogo: '客户标志',
+  },
+  home: {
+    greeting: {
+      morning: '早上好，{name}',
+      afternoon: '下午好，{name}',
+      evening: '晚上好，{name}',
+    },
+    greetingNoName: {
+      morning: '早上好',
+      afternoon: '下午好',
+      evening: '晚上好',
+    },
   },
   common: {
     search: '查询',
@@ -69,6 +82,10 @@ export default {
     site: '工厂信息',
     org: '组织架构',
     language: '语言',
+    searchPlaceholder: '搜索页面',
+    searchEmpty: '没有找到页面',
+    collapseMenu: '收起目录',
+    expandMenu: '展开目录',
     logout: '退出登录',
     changePassword: '修改密码',
     user: '用户管理',
@@ -102,6 +119,7 @@ export default {
   },
   login: {
     title: '登录 WisdyMES',
+    subtitle: '锂电池制造执行系统',
     username: '用户名',
     password: '密码',
     submit: '登录',

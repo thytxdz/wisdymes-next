@@ -5,6 +5,19 @@ const enUS: typeof zhCN = {
   app: {
     title: 'WisdyMES',
     welcome: 'Welcome to WisdyMES',
+    customerLogo: 'Customer logo',
+  },
+  home: {
+    greeting: {
+      morning: 'Good morning, {name}',
+      afternoon: 'Good afternoon, {name}',
+      evening: 'Good evening, {name}',
+    },
+    greetingNoName: {
+      morning: 'Good morning',
+      afternoon: 'Good afternoon',
+      evening: 'Good evening',
+    },
   },
   common: {
     search: 'Search',
@@ -73,6 +86,10 @@ const enUS: typeof zhCN = {
     site: 'Factory',
     org: 'Organization',
     language: 'Language',
+    searchPlaceholder: 'Search pages',
+    searchEmpty: 'No matching pages',
+    collapseMenu: 'Collapse menu',
+    expandMenu: 'Expand menu',
     logout: 'Sign out',
     changePassword: 'Change password',
     user: 'Users',
@@ -106,6 +123,7 @@ const enUS: typeof zhCN = {
   },
   login: {
     title: 'Sign in to WisdyMES',
+    subtitle: 'Manufacturing execution for battery production',
     username: 'Username',
     password: 'Password',
     submit: 'Sign in',
