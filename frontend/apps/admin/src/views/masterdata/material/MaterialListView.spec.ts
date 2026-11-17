@@ -28,7 +28,7 @@ vi.mock('@/api/material', async (original) => ({
           spec: '',
           type: 'RAW',
           unit: 'kg',
-          enabled: true,
+          status: 'DRAFT',
           remark: '',
           ext: {},
           version: 0,
@@ -46,13 +46,23 @@ vi.mock('@/api/material', async (original) => ({
 function mountAs(permissions: string[]) {
   const pinia = createPinia()
   setActivePinia(pinia)
-  useSessionStore().me = { username: 'u', displayName: 'U', locale: 'zh-CN', mustChangePassword: false, permissions }
+  useSessionStore().me = {
+    username: 'u',
+    displayName: 'U',
+    locale: 'zh-CN',
+    mustChangePassword: false,
+    permissions,
+    passwordNotice: null,
+    passwordExpiresInDays: null,
+  }
   return mount(MaterialListView, { global: { plugins: [pinia, i18n, ElementPlus] } })
 }
 
 describe('MaterialListView', () => {
   beforeEach(() => {
     i18n.global.locale.value = 'zh-CN'
+    // 字典名称平时登录后从后端读取，这里直接放进去
+    i18n.global.mergeLocaleMessage('zh-CN', { dict: { masterdata: { materialType: { RAW: '原材料' } } } })
   })
 
   it('显示查询结果，物料类型显示为当前语言的名称', async () => {
@@ -79,9 +89,22 @@ describe('MaterialListView', () => {
     expect(wrapper.find('[data-test=export]').exists()).toBe(false)
   })
 
-  it('有编辑权限时显示新建按钮', async () => {
-    const wrapper = mountAs(['masterdata.material.read', 'masterdata.material.write'])
+  it('有新增权限时显示新建按钮', async () => {
+    const wrapper = mountAs(['masterdata.material.read', 'masterdata.material.create'])
     await flushPromises()
     expect(wrapper.find('[data-test=create]').exists()).toBe(true)
+  })
+
+  it('草稿显示启用和删除，没有停用；没有删除权限时不显示删除', async () => {
+    const full = mountAs(['masterdata.material.read', 'masterdata.material.edit', 'masterdata.material.delete'])
+    await flushPromises()
+    expect(full.text()).toContain('草稿')
+    expect(full.find('[data-test=activate]').exists()).toBe(true)
+    expect(full.find('[data-test=deactivate]').exists()).toBe(false)
+    expect(full.find('[data-test=delete]').exists()).toBe(true)
+
+    const noDelete = mountAs(['masterdata.material.read', 'masterdata.material.edit'])
+    await flushPromises()
+    expect(noDelete.find('[data-test=delete]').exists()).toBe(false)
   })
 })

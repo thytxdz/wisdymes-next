@@ -12,7 +12,8 @@ import java.util.Set;
 /**
  * 登录后存进会话的用户信息。会话保存在数据库里（第 5.1 节 C16），所以这个类必须能序列化。
  * <p>
- * 权限在登录时确定；改了角色的权限，用户重新登录后生效。
+ * 会话里存的是登录时的权限；每个请求开始时由 {@link PermissionRefreshFilter} 按数据库最新情况替换，
+ * 所以改了角色的权限立即生效，不用重新登录。
  */
 final class SignedInUser implements UserDetails, CredentialsContainer {
 

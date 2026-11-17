@@ -1,18 +1,90 @@
-// 左侧菜单。没有权限的菜单项自动隐藏；一个分组下的项全部隐藏时，分组也隐藏。
+// 左侧菜单。最多三级：一级模块 → 二级模块 → 页面；二级模块不是必须的，一级模块下可以直接放页面。
+// 没有权限的菜单项自动隐藏；一个模块下的内容全部隐藏时，模块也隐藏。
+// key 是菜单的固定编码：菜单定制（客户改名、隐藏、排序、换模块）和页面使用统计都靠它，定了以后不要改。
+// 路由的 meta.key 要和这里的 key 一致。
 export interface MenuItem {
+  kind: 'item'
+  key: string
   title: string
   path: string
   permission?: string
 }
 
 export interface MenuGroup {
+  kind: 'group'
+  key: string
   title: string
-  items: MenuItem[]
+  /** 一级模块下可以放二级模块和页面；二级模块下只能放页面 */
+  children: MenuNode[]
 }
 
+export type MenuNode = MenuGroup | MenuItem
+
+/** 菜单定制页面自己的编码：它不能被隐藏 */
+export const MENU_CUSTOMIZATION_KEY = 'platform.menu'
+
+const item = (key: string, title: string, path: string, permission?: string): MenuItem => ({
+  kind: 'item',
+  key,
+  title,
+  path,
+  permission,
+})
+const group = (key: string, title: string, children: MenuNode[]): MenuGroup => ({ kind: 'group', key, title, children })
+
 export const MENU: MenuGroup[] = [
-  {
-    title: 'nav.masterdata',
-    items: [{ title: 'nav.material', path: '/masterdata/materials', permission: 'masterdata.material.read' }],
-  },
+  group('masterdata', 'nav.masterdata', [
+    item('masterdata.material', 'nav.material', '/masterdata/materials', 'masterdata.material.read'),
+  ]),
+  group('system', 'nav.system', [
+    group('system.access', 'nav.access', [
+      item('platform.org', 'nav.org', '/platform/org-units', 'platform.org.read'),
+      item('platform.user', 'nav.user', '/platform/users', 'platform.user.read'),
+      item('platform.role', 'nav.role', '/platform/roles', 'platform.role.read'),
+    ]),
+    group('system.settings', 'nav.settings', [
+      item('platform.site', 'nav.site', '/platform/site', 'platform.site.edit'),
+      // 各模块的配置按模块授权（<模块>.config.read），有任何一个模块的查看权限就显示
+      item('platform.config', 'nav.config', '/platform/config', '*.config.read'),
+      item('platform.security', 'nav.security', '/platform/security', 'platform.security.read'),
+      // 字典按模块授权（<模块>.dict.read）
+      item('platform.dict', 'nav.dict', '/platform/dicts', '*.dict.read'),
+      // 编码规则按模块授权（<模块>.codeRule.read）
+      item('platform.codeRule', 'nav.codeRule', '/platform/code-rules', '*.codeRule.read'),
+      item(MENU_CUSTOMIZATION_KEY, 'nav.menu', '/platform/menu', 'platform.menu.read'),
+    ]),
+    // 编码 ops 是它还是一级模块时定的，菜单编码定了就不能改
+    group('ops', 'nav.ops', [
+      item('platform.session', 'nav.session', '/platform/sessions', 'platform.session.read'),
+      item('platform.loginLog', 'nav.loginLog', '/platform/login-logs', 'platform.loginLog.read'),
+      item('platform.pageUsage', 'nav.pageUsage', '/platform/page-usage', 'platform.pageUsage.read'),
+    ]),
+  ]),
 ]
+
+export interface MenuEntry {
+  node: MenuNode
+  /** 代码里的上级模块（一级模块为 null） */
+  parent: MenuGroup | null
+  /** 第几级：一级模块是 1 */
+  depth: number
+  /** 在上级里的位置（从 0 开始），用来算默认顺序 */
+  index: number
+}
+
+/** 把菜单树按先序展开成一张表，带上上级、层级和位置。 */
+export function walkMenu(menu: MenuGroup[]): MenuEntry[] {
+  const result: MenuEntry[] = []
+  const visit = (nodes: MenuNode[], parent: MenuGroup | null, depth: number) =>
+    nodes.forEach((node, index) => {
+      result.push({ node, parent, depth, index })
+      if (node.kind === 'group') visit(node.children, node, depth + 1)
+    })
+  visit(menu, null, 1)
+  return result
+}
+
+/** 全部菜单项（平铺），页面使用统计用它找出"从来没人打开过的页面"。 */
+export const ALL_MENU_ITEMS: MenuItem[] = walkMenu(MENU)
+  .map((e) => e.node)
+  .filter((n): n is MenuItem => n.kind === 'item')

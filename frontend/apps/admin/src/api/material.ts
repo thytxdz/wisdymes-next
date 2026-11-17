@@ -21,11 +21,13 @@ export const materialApi = {
   create: (body: CreateMaterial) => request<MaterialView>('POST', BASE, { body }),
   update: (id: number, body: UpdateMaterial) => request<MaterialView>('PUT', `${BASE}/${id}`, { body }),
   remove: (id: number) => request<void>('DELETE', `${BASE}/${id}`),
+  activate: (ids: number[]) => request<void>('POST', `${BASE}/activate`, { body: { ids } }),
+  deactivate: (ids: number[]) => request<void>('POST', `${BASE}/deactivate`, { body: { ids } }),
   exportExcel: (query: MaterialSearch) => download(`${BASE}/export`, query),
   downloadTemplate: () => download(`${BASE}/import-template`),
-  importExcel: (file: File) => {
+  importExcel: (file: File, activate: boolean) => {
     const form = new FormData()
     form.append('file', file)
-    return request<ImportResult>('POST', `${BASE}/import`, { body: form })
+    return request<ImportResult>('POST', `${BASE}/import`, { body: form, query: { activate } })
   },
 }

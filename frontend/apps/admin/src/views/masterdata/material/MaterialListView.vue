@@ -10,7 +10,16 @@ import ListTable from '@/components/list/ListTable.vue'
 import SearchBar from '@/components/list/SearchBar.vue'
 import type { ListColumn, SearchField } from '@/components/list/types'
 import { useViewSettings } from '@/components/list/useViewSettings'
+import DataStatusTag from '@/components/status/DataStatusTag.vue'
+import {
+  canActivate,
+  canDeactivate,
+  canDelete,
+  statusSearchField,
+  useDataStatusActions,
+} from '@/components/status/dataStatus'
 import ViewSettingsDialog from '@/components/list/ViewSettingsDialog.vue'
+import { dictKey } from '@/stores/dict'
 import { useSessionStore } from '@/stores/session'
 import { showError, showSuccess } from '@/utils/feedback'
 import MaterialFormDialog from './MaterialFormDialog.vue'
@@ -23,18 +32,10 @@ const SEARCH_FIELDS: SearchField[] = [
     key: 'type',
     label: 'material.field.type',
     type: 'select',
-    options: MATERIAL_TYPES.map((type) => ({ value: type, label: `material.type.${type}` })),
+    // 物料类型是系统字典：名称取自字典配置（客户可以改）
+    options: MATERIAL_TYPES.map((type) => ({ value: type, label: dictKey('masterdata.materialType', type) })),
   },
-  {
-    key: 'enabled',
-    label: 'material.field.enabled',
-    type: 'select',
-    width: 100,
-    options: [
-      { value: true, label: 'common.enabled' },
-      { value: false, label: 'common.disabled' },
-    ],
-  },
+  statusSearchField(),
 ]
 
 /** 表格列。key 和后端返回的字段同名；visible: false 表示默认不显示，用户可以在"设置"里打开。 */
@@ -44,7 +45,7 @@ const COLUMNS: ListColumn[] = [
   { key: 'spec', label: 'material.field.spec', width: 150 },
   { key: 'type', label: 'material.field.type', width: 120 },
   { key: 'unit', label: 'material.field.unit', width: 90 },
-  { key: 'enabled', label: 'material.field.enabled', width: 90 },
+  { key: 'status', label: 'common.status', width: 90 },
   { key: 'remark', label: 'material.field.remark', width: 200, visible: false },
   { key: 'updatedBy', label: 'common.updatedBy', width: 110 },
   { key: 'updatedAt', label: 'common.updatedAt', width: 170 },
@@ -52,7 +53,9 @@ const COLUMNS: ListColumn[] = [
 
 const { t, d } = useI18n()
 const session = useSessionStore()
-const canWrite = session.can('masterdata.material.write')
+const canCreate = session.can('masterdata.material.create')
+const canEdit = session.can('masterdata.material.edit')
+const canDeleteAny = session.can('masterdata.material.delete')
 const canImport = session.can('masterdata.material.import')
 const canExport = session.can('masterdata.material.export')
 
@@ -66,6 +69,8 @@ const settingsVisible = ref(false)
 const formVisible = ref(false)
 const editing = ref<MaterialView | null>(null)
 const importVisible = ref(false)
+const selected = ref<MaterialView[]>([])
+const status = useDataStatusActions(materialApi, () => load())
 
 /** 查询条件回到初始值（用户在"设置"里定的初始值，没有就是空）。 */
 function applyDefaults() {
@@ -149,9 +154,25 @@ onMounted(async () => {
     />
 
     <div class="toolbar">
-      <el-button v-if="canWrite" type="primary" data-test="create" @click="openCreate">
+      <el-button v-if="canCreate" type="primary" data-test="create" @click="openCreate">
         {{ t('common.create') }}
       </el-button>
+      <template v-if="canEdit">
+        <el-button
+          data-test="batch-activate"
+          :disabled="selected.length === 0"
+          @click="status.activate(selected.map((m) => m.id))"
+        >
+          {{ t('common.batchActivate') }}
+        </el-button>
+        <el-button
+          data-test="batch-deactivate"
+          :disabled="selected.length === 0"
+          @click="status.deactivate(selected.map((m) => m.id))"
+        >
+          {{ t('common.batchDeactivate') }}
+        </el-button>
+      </template>
       <el-button v-if="canImport" data-test="import" @click="importVisible = true">{{ t('common.import') }}</el-button>
       <el-button v-if="canExport" data-test="export" @click="exportExcel">{{ t('common.export') }}</el-button>
     </div>
@@ -160,18 +181,37 @@ onMounted(async () => {
       :columns="view.tableColumns.value"
       :data="rows"
       :loading="loading"
+      :selectable="canEdit"
+      :actions-width="200"
       @column-width="view.changeColumnWidth"
+      @selection="(rows) => (selected = rows)"
     >
-      <template #cell-type="{ row }">{{ t(`material.type.${row.type}`) }}</template>
-      <template #cell-enabled="{ row }">
-        <el-tag :type="row.enabled ? 'success' : 'info'">
-          {{ row.enabled ? t('common.enabled') : t('common.disabled') }}
-        </el-tag>
-      </template>
+      <template #cell-type="{ row }">{{ t(dictKey('masterdata.materialType', row.type)) }}</template>
+      <template #cell-status="{ row }"><DataStatusTag :status="row.status" /></template>
       <template #cell-updatedAt="{ row }">{{ d(new Date(row.updatedAt), 'long') }}</template>
-      <template v-if="canWrite" #actions="{ row }">
-        <el-button link type="primary" @click="openEdit(row)">{{ t('common.edit') }}</el-button>
-        <el-button link type="danger" @click="remove(row)">{{ t('common.delete') }}</el-button>
+      <template v-if="canEdit || canDeleteAny" #actions="{ row }">
+        <el-button v-if="canEdit" link type="primary" @click="openEdit(row)">{{ t('common.edit') }}</el-button>
+        <el-button
+          v-if="canEdit && canActivate(row.status)"
+          link
+          type="success"
+          data-test="activate"
+          @click="status.activate([row.id])"
+        >
+          {{ t('common.activate') }}
+        </el-button>
+        <el-button
+          v-if="canEdit && canDeactivate(row.status)"
+          link
+          type="warning"
+          data-test="deactivate"
+          @click="status.deactivate([row.id])"
+        >
+          {{ t('common.deactivate') }}
+        </el-button>
+        <el-button v-if="canDeleteAny && canDelete(row.status)" link type="danger" data-test="delete" @click="remove(row)">
+          {{ t('common.delete') }}
+        </el-button>
       </template>
     </ListTable>
 

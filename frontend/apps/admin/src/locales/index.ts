@@ -20,8 +20,14 @@ export const i18n = createI18n({
   messages: { 'zh-CN': zhCN, 'en-US': enUS },
   // 日期时间的显示格式，页面里用 d(日期, 'long')
   datetimeFormats: {
-    'zh-CN': { long: { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false } },
-    'en-US': { long: { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false } },
+    'zh-CN': {
+      long: { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false },
+      short: { year: 'numeric', month: '2-digit', day: '2-digit' },
+    },
+    'en-US': {
+      long: { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false },
+      short: { year: 'numeric', month: '2-digit', day: '2-digit' },
+    },
   },
 })
 

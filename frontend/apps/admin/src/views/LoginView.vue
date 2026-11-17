@@ -17,6 +17,12 @@ const router = useRouter()
 const session = useSessionStore()
 
 const form = reactive({ username: '', password: '' })
+/** 为什么要重新登录：replaced 在别处登录被挤下线、terminated 被强制下线、expired 长时间没操作 */
+const reason = computed(() =>
+  typeof route.query.reason === 'string' && ['replaced', 'terminated', 'expired'].includes(route.query.reason)
+    ? t(`login.reason.${route.query.reason}`)
+    : '',
+)
 const submitting = ref(false)
 
 async function submit() {
@@ -41,6 +47,7 @@ async function submit() {
   <div class="page">
     <el-card class="card">
       <h2>{{ t('login.title') }}</h2>
+      <el-alert v-if="reason" class="reason" type="warning" :closable="false" :title="reason" />
       <el-form label-position="top" @submit.prevent="submit">
         <el-form-item :label="t('login.username')">
           <el-input v-model="form.username" autocomplete="username" autofocus />
@@ -78,5 +85,8 @@ async function submit() {
 .locales {
   margin-block-start: 16px;
   text-align: center;
+}
+.reason {
+  margin-block-end: 16px;
 }
 </style>

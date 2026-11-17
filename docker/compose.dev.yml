@@ -8,7 +8,8 @@ services:
       POSTGRES_USER: wisdymes
       POSTGRES_PASSWORD: wisdymes
     ports:
-      - "5432:5432"
+      # 只允许本机连接：开发库用的是固定密码，不能让同一网络里的其他电脑连上来
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql
 volumes:

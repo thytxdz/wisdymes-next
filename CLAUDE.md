@@ -40,7 +40,12 @@
 | 业务错误 | 抛 `BusinessException`，错误码就是翻译键；404 用 `notFound`，409 用 `conflict`，版本冲突用 `staleVersion()` |
 | 分页返回 | `PageResult.of(page, 转换方法)` |
 | 审计日志 | 注入 `AuditLog`，在写操作的同一个事务里调用 `record` |
-| 权限 | 模块声明 `PermissionGroup` Bean；接口上写 `@PreAuthorize("hasAuthority('模块.对象.动作')")` |
+| 权限 | 模块声明 `PermissionGroup` Bean（标准动作用 `PermissionGroup.READ/CREATE/EDIT/DELETE/EXPORT/IMPORT`，特殊动作自己起名）；接口上写 `@PreAuthorize("hasAuthority('模块.对象.动作')")`；名称写 `permission.*` 翻译键 |
+| 主数据的状态 | 用 `platform.data.DataStatus`（草稿、启用、停用）：只有草稿能删除、能改编码；其他模块引用前检查 `isReferenceable()` |
+| 系统配置 | 模块声明 `ConfigGroup` Bean，读取用 `SystemConfig`；名称写 `config.*` 翻译键 |
+| 字典 | 模块声明 `Dictionary` Bean（系统字典 / 业务字典），读取用 `Dictionaries`；前端显示用 `t(dictKey(字典, 值))` |
+| 自动编号 | 模块声明 `CodeRule` Bean，取号用 `CodeGenerator.next(规则)`，不要自己拼流水号 |
+| 定时任务 | `@Scheduled` 加 `@SchedulerLock`（ShedLock），多实例只执行一次 |
 | 审计字段、扩展字段 | 实体继承 `AuditableEntity`；`ext` 用 `JsonbMapTypeHandler` |
 | Excel | `platform.excel.Excel` 的 `write`、`read`，不直接用 POI |
 | 读取上传的文件 | 先经过 `FileDecryptor` 端口 |

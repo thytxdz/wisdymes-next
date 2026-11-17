@@ -1,7 +1,8 @@
 package com.wisdytech.mes.masterdata.material;
 
 /**
- * 物料类型。界面上的名称用翻译键 {@code masterdata.material.type.<编码>}。
+ * 物料类型。是系统字典 {@code masterdata.materialType}：界面上的名称取自字典（客户可以在"字典配置"里改），
+ * 默认名称的翻译键是 {@code dict.value.masterdata.materialType.<编码>}。
  */
 public enum MaterialType {
     /** 原材料 */

@@ -1,8 +1,10 @@
 <script setup lang="ts">
-// 修改密码。用初始密码登录的用户会被强制带到这里，改完才能使用系统。
-import { reactive, ref } from 'vue'
+// 修改密码。用初始密码登录、密码过期、或密码不符合当前规则（设置为强制修改时）的用户会被带到这里，改完才能使用系统。
+// 密码规则来自"登录与安全设置"。
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { authApi, type PasswordRules } from '@/api/auth'
 import { useSessionStore } from '@/stores/session'
 import { showError, showSuccess } from '@/utils/feedback'
 
@@ -12,6 +14,18 @@ const session = useSessionStore()
 
 const form = reactive({ current: '', next: '', confirm: '' })
 const saving = ref(false)
+const rules = ref<PasswordRules | null>(null)
+/** 为什么要改：已过期、不符合当前规则、初始密码 */
+const reason = computed(() => {
+  const notice = session.me?.passwordNotice
+  if (notice === 'EXPIRED') return t('password.expired')
+  if (notice === 'WEAK') return t('password.weak')
+  return session.me?.mustChangePassword ? t('password.mustChange') : ''
+})
+
+onMounted(async () => {
+  rules.value = await authApi.passwordRules().catch(() => null)
+})
 
 async function submit() {
   if (!form.current || !form.next || !form.confirm) return showError(new Error(t('password.required')))
@@ -31,14 +45,14 @@ async function submit() {
 
 <template>
   <el-card class="card">
-    <el-alert v-if="session.me?.mustChangePassword" type="warning" :closable="false" :title="t('password.mustChange')" />
+    <el-alert v-if="reason" type="warning" :closable="false" :title="reason" />
     <el-form label-position="top" class="form" @submit.prevent="submit">
       <el-form-item :label="t('password.current')">
         <el-input v-model="form.current" type="password" autocomplete="current-password" show-password />
       </el-form-item>
       <el-form-item :label="t('password.new')">
         <el-input v-model="form.next" type="password" autocomplete="new-password" show-password />
-        <div class="hint">{{ t('password.rule') }}</div>
+        <div v-if="rules" class="hint">{{ t('password.rule', { min: rules.minLength, classes: rules.minCharClasses }) }}</div>
       </el-form-item>
       <el-form-item :label="t('password.confirm')">
         <el-input v-model="form.confirm" type="password" autocomplete="new-password" show-password />

@@ -12,6 +12,8 @@ const { t } = useI18n()
 const fileInput = ref<HTMLInputElement>()
 const uploading = ref(false)
 const result = ref<ImportResult | null>(null)
+/** 新物料导入后直接启用；不勾选就是草稿，检查无误后再启用 */
+const activateNew = ref(false)
 
 watch(visible, (open) => {
   if (open) result.value = null
@@ -32,7 +34,7 @@ async function upload(event: Event) {
   if (!file) return
   uploading.value = true
   try {
-    result.value = await materialApi.importExcel(file)
+    result.value = await materialApi.importExcel(file, activateNew.value)
     if (result.value.errors.length === 0) {
       showSuccess(t('material.import.done', { created: result.value.created, updated: result.value.updated }))
       emit('imported')
@@ -54,6 +56,9 @@ async function upload(event: Event) {
       </li>
       <li>{{ t('material.import.step2') }}</li>
     </ol>
+    <el-checkbox v-model="activateNew" class="activate" data-test="activate-new">
+      {{ t('material.import.activateNew') }}
+    </el-checkbox>
     <input ref="fileInput" type="file" accept=".xlsx" hidden @change="upload" />
     <el-button type="primary" :loading="uploading" @click="fileInput?.click()">
       {{ t('material.import.choose') }}
@@ -85,6 +90,10 @@ async function upload(event: Event) {
 }
 .result {
   margin-block-start: 16px;
+}
+.activate {
+  display: flex;
+  margin-block-end: 12px;
 }
 .errors {
   max-height: 240px;

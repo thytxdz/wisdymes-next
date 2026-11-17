@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.Version;
 import com.wisdytech.mes.platform.data.AuditableEntity;
+import com.wisdytech.mes.platform.data.DataStatus;
 import com.wisdytech.mes.platform.data.JsonbMapTypeHandler;
 
 import java.util.Map;
@@ -19,7 +20,7 @@ import java.util.Map;
 @TableName(value = "masterdata.material", autoResultMap = true)
 class Material extends AuditableEntity {
 
-    /** 物料编码，创建后不能修改，其他模块靠它引用物料。 */
+    /** 物料编码，启用后不能修改（草稿时可以改），其他模块靠它引用物料。 */
     private String code;
     private String name;
     /**
@@ -31,7 +32,8 @@ class Material extends AuditableEntity {
     private MaterialType materialType;
     /** 计量单位，例如 kg、pcs */
     private String unit;
-    private Boolean enabled;
+    /** 数据状态：草稿、启用、停用（见 {@link DataStatus}） */
+    private DataStatus status;
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String remark;
     /** 扩展字段：实施顾问在界面上加的字段都存在这里（第 7.6 节） */
@@ -82,12 +84,12 @@ class Material extends AuditableEntity {
         this.unit = unit;
     }
 
-    Boolean getEnabled() {
-        return enabled;
+    DataStatus getStatus() {
+        return status;
     }
 
-    void setEnabled(Boolean enabled) {
-        this.enabled = enabled;
+    void setStatus(DataStatus status) {
+        this.status = status;
     }
 
     String getRemark() {

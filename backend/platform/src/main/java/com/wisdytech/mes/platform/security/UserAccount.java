@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.Version;
 import com.wisdytech.mes.platform.data.AuditableEntity;
 
+import java.time.OffsetDateTime;
+
 /**
  * 用户账号。用户名一律小写，创建后不能修改，其他模块的审计字段里记录的就是用户名。
  */
@@ -19,6 +21,11 @@ class UserAccount extends AuditableEntity {
     private Boolean enabled;
     /** 为真时，登录后必须先修改密码才能使用系统（默认管理员、管理员重置过密码的用户）。 */
     private Boolean mustChangePassword;
+    /** 连续输错密码的次数 */
+    private Integer failedAttempts;
+    /** 被锁定到什么时候，为空表示没有锁定 */
+    private OffsetDateTime lockedUntil;
+    private OffsetDateTime passwordChangedAt;
     @Version
     private Integer version;
     @TableLogic(value = "false", delval = "true")
@@ -70,6 +77,18 @@ class UserAccount extends AuditableEntity {
 
     void setMustChangePassword(Boolean mustChangePassword) {
         this.mustChangePassword = mustChangePassword;
+    }
+
+    Integer getFailedAttempts() {
+        return failedAttempts;
+    }
+
+    OffsetDateTime getLockedUntil() {
+        return lockedUntil;
+    }
+
+    OffsetDateTime getPasswordChangedAt() {
+        return passwordChangedAt;
     }
 
     Integer getVersion() {

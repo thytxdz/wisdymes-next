@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.material;
 
+import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -26,12 +27,12 @@ final class MaterialDtos {
     }
 
     record MaterialView(long id, String code, String name, String spec, MaterialType type, String unit,
-                        boolean enabled, String remark, Map<String, Object> ext, int version,
+                        DataStatus status, String remark, Map<String, Object> ext, int version,
                         String updatedBy, OffsetDateTime updatedAt) {
 
         static MaterialView of(Material m) {
             return new MaterialView(m.getId(), m.getCode(), m.getName(), m.getSpec(), m.getMaterialType(),
-                    m.getUnit(), Boolean.TRUE.equals(m.getEnabled()), m.getRemark(), m.getExt(),
+                    m.getUnit(), m.getStatus(), m.getRemark(), m.getExt(),
                     m.getVersion(), m.getUpdatedBy(), m.getUpdatedAt());
         }
     }
@@ -40,7 +41,7 @@ final class MaterialDtos {
      * @param keyword 按编码或名称模糊查找
      * @param page    页码，从 1 开始
      */
-    record MaterialSearch(String keyword, MaterialType type, Boolean enabled,
+    record MaterialSearch(String keyword, MaterialType type, DataStatus status,
                           @Min(1) Integer page, @Min(1) @Max(500) Integer size) {
 
         MaterialSearch {
@@ -49,26 +50,30 @@ final class MaterialDtos {
         }
     }
 
+    /**
+     * @param activate 为真时"保存并启用"，否则保存为草稿
+     */
     record CreateMaterial(
             @NotBlank @Size(max = 64) @Pattern(regexp = CODE_PATTERN, message = "{masterdata.material.codeInvalid}") String code,
             @NotBlank @Size(max = 200) String name,
             @Size(max = 200) String spec,
             @NotNull MaterialType type,
             @NotBlank @Size(max = 16) String unit,
-            Boolean enabled,
             @Size(max = 500) String remark,
-            Map<String, Object> ext) {
+            Map<String, Object> ext,
+            Boolean activate) {
     }
 
     /**
+     * @param code    只有草稿状态能改编码；启用后传原来的编码
      * @param version 打开编辑时读到的版本号。保存时如果别人已经改过，会提示刷新，而不是悄悄覆盖别人的修改
      */
     record UpdateMaterial(
+            @NotBlank @Size(max = 64) @Pattern(regexp = CODE_PATTERN, message = "{masterdata.material.codeInvalid}") String code,
             @NotBlank @Size(max = 200) String name,
             @Size(max = 200) String spec,
             @NotNull MaterialType type,
             @NotBlank @Size(max = 16) String unit,
-            @NotNull Boolean enabled,
             @Size(max = 500) String remark,
             Map<String, Object> ext,
             @NotNull Integer version) {

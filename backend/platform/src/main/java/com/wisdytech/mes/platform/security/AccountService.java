@@ -1,32 +1,26 @@
 package com.wisdytech.mes.platform.security;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.wisdytech.mes.platform.PermissionGroup;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.TreeSet;
 
 /**
- * 读取用户和权限，供登录使用。
+ * 读取用户和权限，供登录和每次请求刷新权限使用。
  */
 @Service
 class AccountService implements UserDetailsService {
 
-    /** 拥有这个权限的角色，自动获得系统里所有模块声明的全部权限。 */
-    static final String ALL_PERMISSIONS = "*";
-
     private final UserAccountMapper users;
-    private final List<PermissionGroup> permissionGroups;
+    private final PermissionCatalog catalog;
 
-    AccountService(UserAccountMapper users, List<PermissionGroup> permissionGroups) {
+    AccountService(UserAccountMapper users, PermissionCatalog catalog) {
         this.users = users;
-        this.permissionGroups = permissionGroups;
+        this.catalog = catalog;
     }
 
     @Override
@@ -35,9 +29,20 @@ class AccountService implements UserDetailsService {
         if (account == null) {
             throw new UsernameNotFoundException(username);
         }
-        return new SignedInUser(account.getId(), account.getUsername(), account.getPasswordHash(),
-                Boolean.TRUE.equals(account.getEnabled()), Boolean.TRUE.equals(account.getMustChangePassword()),
-                permissionsOf(account.getId()));
+        return signedIn(account, account.getPasswordHash());
+    }
+
+    /**
+     * 每次请求都按数据库里的最新情况重新确定用户的权限（权限修改立即生效，多个实例之间也一致）。
+     *
+     * @return 用户已删除或已停用时返回 null
+     */
+    SignedInUser reload(long userId) {
+        UserAccount account = findById(userId);
+        if (account == null || !Boolean.TRUE.equals(account.getEnabled())) {
+            return null;
+        }
+        return signedIn(account, null);
     }
 
     UserAccount findByUsername(String username) {
@@ -54,18 +59,19 @@ class AccountService implements UserDetailsService {
         return users.selectById(id);
     }
 
-    /** 系统里所有模块声明的权限编码，按字母排序。 */
-    Set<String> allPermissions() {
-        Set<String> all = new TreeSet<>();
-        permissionGroups.forEach(group -> all.addAll(group.permissions()));
-        return all;
+    private SignedInUser signedIn(UserAccount account, String passwordHash) {
+        return new SignedInUser(account.getId(), account.getUsername(), passwordHash,
+                Boolean.TRUE.equals(account.getEnabled()), Boolean.TRUE.equals(account.getMustChangePassword()),
+                permissionsOf(account.getId()));
     }
 
     private Set<String> permissionsOf(long userId) {
         Set<String> granted = new HashSet<>(users.selectPermissions(userId));
-        if (granted.remove(ALL_PERMISSIONS)) {
-            granted.addAll(allPermissions());
+        if (granted.remove(PermissionCatalog.ALL)) {
+            granted.addAll(catalog.all());
         }
+        // 角色里可能残留已经不存在的权限（例如卸载了某个模块），只保留系统里声明过的
+        granted.retainAll(catalog.all());
         return granted;
     }
 }

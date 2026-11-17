@@ -18,9 +18,9 @@ export class ApiError extends Error {
   }
 }
 
-/** 未登录（401）时调用，由路由模块注册为"跳到登录页"。 */
-let onUnauthenticated: () => void = () => {}
-export function setUnauthenticatedHandler(handler: () => void) {
+/** 未登录（401）时调用，由路由模块注册为"跳到登录页"。code 说明原因，例如 platform.auth.sessionReplaced */
+let onUnauthenticated: (code: string) => void = () => {}
+export function setUnauthenticatedHandler(handler: (code: string) => void) {
   onUnauthenticated = handler
 }
 
@@ -64,7 +64,7 @@ async function send(method: string, path: string, options: RequestOptions = {}):
   if (response.ok) return response
 
   const error = await response.json().catch(() => ({}))
-  if (response.status === 401 && !path.startsWith('/api/auth/login')) onUnauthenticated()
+  if (response.status === 401 && !path.startsWith('/api/auth/login')) onUnauthenticated(error.code ?? '')
   throw new ApiError(
     response.status,
     error.code ?? 'http.' + response.status,

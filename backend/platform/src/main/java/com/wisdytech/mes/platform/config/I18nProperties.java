@@ -8,7 +8,8 @@ import java.util.Locale;
 /**
  * 语言设置（第 7.8 节）。
  *
- * @param defaultLocale 工厂默认语言，用户没有单独设置时使用
+ * @param defaultLocale 还不知道是谁时（例如登录失败的提示）使用的语言。登录后用户没有自己选语言时，
+ *                      用工厂信息里的默认语言（{@code platform.site}），不用这个
  * @param supported     系统提供的语言
  */
 @ConfigurationProperties("wisdymes.i18n")

@@ -47,7 +47,7 @@ class AuthApiTests {
         Integer sessions = jdbc.sql("select count(*) from platform.spring_session where principal_name = 'admin'")
                 .query(Integer.class).single();
         assertThat(sessions).isPositive();
-        Integer logins = jdbc.sql("select count(*) from platform.audit_log where action = 'LOGIN' and username = 'admin'")
+        Integer logins = jdbc.sql("select count(*) from platform.login_log where event = 'LOGIN' and username = 'admin'")
                 .query(Integer.class).single();
         assertThat(logins).isPositive();
     }
@@ -57,7 +57,7 @@ class AuthApiTests {
         MockHttpServletResponse login = new Browser(mvc).login("admin", "wrong-password");
         assertThat(login.getStatus()).isEqualTo(401);
         assertThat(login.getContentAsString()).contains("platform.auth.badCredentials");
-        Integer failures = jdbc.sql("select count(*) from platform.audit_log where action = 'LOGIN_FAILED'")
+        Integer failures = jdbc.sql("select count(*) from platform.login_log where event = 'LOGIN_FAILED'")
                 .query(Integer.class).single();
         assertThat(failures).isPositive();
     }

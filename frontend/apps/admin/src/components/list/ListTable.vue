@@ -1,11 +1,18 @@
 <script setup lang="ts" generic="Row extends object">
 // 列表页的表格：按用户设置显示哪些列、什么顺序、多宽。拖动表头边线调整列宽会自动保存。
 // 单元格默认显示 row[key]；特殊显示用插槽 #cell-<key>，操作列用插槽 #actions。
+// selectable 为真时第一列是勾选框，勾选变化时发出 selection 事件（批量启用、停用用）。
 import { useI18n } from 'vue-i18n'
 import type { ResolvedColumn } from './types'
 
-defineProps<{ columns: ResolvedColumn[]; data: Row[]; loading?: boolean; actionsWidth?: number }>()
-const emit = defineEmits<{ columnWidth: [key: string, width: number] }>()
+defineProps<{
+  columns: ResolvedColumn[]
+  data: Row[]
+  loading?: boolean
+  actionsWidth?: number
+  selectable?: boolean
+}>()
+const emit = defineEmits<{ columnWidth: [key: string, width: number]; selection: [rows: Row[]] }>()
 const { t } = useI18n()
 
 function onDragEnd(width: number, _old: number, column: { property?: string }) {
@@ -14,7 +21,15 @@ function onDragEnd(width: number, _old: number, column: { property?: string }) {
 </script>
 
 <template>
-  <el-table v-loading="loading" :data="data" border stripe @header-dragend="onDragEnd">
+  <el-table
+    v-loading="loading"
+    :data="data"
+    border
+    stripe
+    @header-dragend="onDragEnd"
+    @selection-change="(rows: Row[]) => emit('selection', rows)"
+  >
+    <el-table-column v-if="selectable" type="selection" width="44" fixed="left" />
     <template v-for="column in columns" :key="column.key">
       <el-table-column
         v-if="column.visible"

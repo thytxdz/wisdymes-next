@@ -6,6 +6,7 @@ import com.wisdytech.mes.masterdata.material.MaterialDtos.MaterialSearch;
 import com.wisdytech.mes.masterdata.material.MaterialDtos.MaterialView;
 import com.wisdytech.mes.masterdata.material.MaterialDtos.UpdateMaterial;
 import com.wisdytech.mes.platform.PageResult;
+import com.wisdytech.mes.platform.data.IdsRequest;
 import jakarta.validation.Valid;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ContentDisposition;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -36,7 +38,9 @@ import java.util.List;
 import static com.wisdytech.mes.masterdata.material.MaterialPermissions.EXPORT;
 import static com.wisdytech.mes.masterdata.material.MaterialPermissions.IMPORT;
 import static com.wisdytech.mes.masterdata.material.MaterialPermissions.READ;
-import static com.wisdytech.mes.masterdata.material.MaterialPermissions.WRITE;
+import static com.wisdytech.mes.masterdata.material.MaterialPermissions.CREATE;
+import static com.wisdytech.mes.masterdata.material.MaterialPermissions.DELETE;
+import static com.wisdytech.mes.masterdata.material.MaterialPermissions.EDIT;
 
 /**
  * 物料管理接口。这里只做参数接收和权限声明，业务规则都在 {@link MaterialService}。
@@ -70,22 +74,38 @@ class MaterialController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAuthority('" + WRITE + "')")
+    @PreAuthorize("hasAuthority('" + CREATE + "')")
     MaterialView create(@Valid @RequestBody CreateMaterial request) {
         return service.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('" + WRITE + "')")
+    @PreAuthorize("hasAuthority('" + EDIT + "')")
     MaterialView update(@PathVariable long id, @Valid @RequestBody UpdateMaterial request) {
         return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAuthority('" + WRITE + "')")
+    @PreAuthorize("hasAuthority('" + DELETE + "')")
     void delete(@PathVariable long id) {
         service.delete(id);
+    }
+
+    /** 启用（草稿或停用 → 启用）。单条、批量都用这个接口。 */
+    @PostMapping("/activate")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasAuthority('" + EDIT + "')")
+    void activate(@Valid @RequestBody IdsRequest request) {
+        service.activate(request.ids());
+    }
+
+    /** 停用（启用 → 停用）。 */
+    @PostMapping("/deactivate")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasAuthority('" + EDIT + "')")
+    void deactivate(@Valid @RequestBody IdsRequest request) {
+        service.deactivate(request.ids());
     }
 
     /** 按当前查询条件导出全部结果（不分页）。 */
@@ -104,9 +124,10 @@ class MaterialController {
 
     @PostMapping(value = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasAuthority('" + IMPORT + "')")
-    ImportResult importFile(@RequestPart("file") MultipartFile file) throws IOException {
+    ImportResult importFile(@RequestPart("file") MultipartFile file,
+                            @RequestParam(defaultValue = "false") boolean activate) throws IOException {
         try (InputStream content = file.getInputStream()) {
-            return excel.importFile(file.getOriginalFilename(), content);
+            return excel.importFile(file.getOriginalFilename(), content, activate);
         }
     }
 

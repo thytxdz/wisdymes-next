@@ -5,16 +5,18 @@ import { useRouter } from 'vue-router'
 import { LOCALES, type AppLocale } from '@/locales'
 import { useSessionStore } from '@/stores/session'
 import { showError } from '@/utils/feedback'
+import { useMenuStore } from '@/stores/menu'
 import { MENU } from './menu'
+import { groupKeys, resolveMenu } from './resolveMenu'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const router = useRouter()
 const session = useSessionStore()
 
+const menuStore = useMenuStore()
+// 代码里声明的菜单 + 客户的菜单定制（改名、隐藏、排序、换模块），再按权限过滤。最多三级：一级模块 → 二级模块 → 页面
 const menu = computed(() =>
-  MENU.map((group) => ({ ...group, items: group.items.filter((i) => !i.permission || session.can(i.permission)) })).filter(
-    (group) => group.items.length > 0,
-  ),
+  resolveMenu(MENU, menuStore.overrides, locale.value, (key) => t(key), (p) => session.can(p)),
 )
 
 async function changeLocale(locale: AppLocale) {
@@ -35,19 +37,25 @@ async function logout() {
   <el-container class="layout">
     <el-aside width="220px" class="aside">
       <router-link to="/" class="brand">{{ t('app.title') }}</router-link>
-      <el-menu router :default-active="$route.path" :default-openeds="menu.map((g) => g.title)">
+      <el-menu router :default-active="$route.path" :default-openeds="groupKeys(menu)">
         <el-menu-item index="/">{{ t('nav.home') }}</el-menu-item>
-        <el-sub-menu v-for="group in menu" :key="group.title" :index="group.title">
-          <template #title>{{ t(group.title) }}</template>
-          <el-menu-item v-for="item in group.items" :key="item.path" :index="item.path">
-            {{ t(item.title) }}
-          </el-menu-item>
+        <el-sub-menu v-for="group in menu" :key="group.key" :index="group.key">
+          <template #title>{{ group.title }}</template>
+          <template v-for="child in group.children" :key="child.key">
+            <el-sub-menu v-if="child.kind === 'group'" :index="child.key">
+              <template #title>{{ child.title }}</template>
+              <template v-for="leaf in child.children" :key="leaf.key">
+                <el-menu-item v-if="leaf.kind === 'item'" :index="leaf.path">{{ leaf.title }}</el-menu-item>
+              </template>
+            </el-sub-menu>
+            <el-menu-item v-else :index="child.path">{{ child.title }}</el-menu-item>
+          </template>
         </el-sub-menu>
       </el-menu>
     </el-aside>
     <el-container>
       <el-header class="header">
-        <span class="page-title">{{ $route.meta.title ? t($route.meta.title) : '' }}</span>
+        <span class="page-title">{{ $route.meta.title ? menuStore.titleOf($route.meta.key, $route.meta.title) : '' }}</span>
         <div class="header-right">
           <el-dropdown @command="changeLocale">
             <el-button text>{{ t('nav.language') }}</el-button>

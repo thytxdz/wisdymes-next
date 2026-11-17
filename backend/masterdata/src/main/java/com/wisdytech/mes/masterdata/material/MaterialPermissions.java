@@ -14,12 +14,14 @@ class MaterialPermissions {
 
     static final String GROUP = "masterdata.material";
     static final String READ = GROUP + ".read";
-    static final String WRITE = GROUP + ".write";
-    static final String IMPORT = GROUP + ".import";
+    static final String CREATE = GROUP + ".create";
+    static final String EDIT = GROUP + ".edit";
+    static final String DELETE = GROUP + ".delete";
     static final String EXPORT = GROUP + ".export";
+    static final String IMPORT = GROUP + ".import";
 
     @Bean
     PermissionGroup materialPermissionGroup() {
-        return new PermissionGroup(GROUP, List.of("read", "write", "import", "export"));
+        return new PermissionGroup(GROUP, PermissionGroup.STANDARD_ACTIONS);
     }
 }
