@@ -3,14 +3,15 @@ import ElementPlus from 'element-plus'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { i18n } from '@/locales'
+import { materialApi } from '@/api/material'
 import { useSessionStore } from '@/stores/session'
 import MaterialListView from './MaterialListView.vue'
 
-// 用户在"设置"里把物料类型的初始值设成了原材料，并隐藏了"规格型号"列
+// 用户在"设置"里把物料类型的初始值设成了"物料"，并隐藏了"规格型号"列
 vi.mock('@/api/viewSetting', () => ({
   viewSettingApi: {
     get: vi.fn().mockResolvedValue({
-      search: { defaults: { type: 'RAW' } },
+      search: { defaults: { type: 'PURCHASED' } },
       columns: [{ key: 'spec', visible: false }],
     }),
   },
@@ -26,7 +27,10 @@ vi.mock('@/api/material', async (original) => ({
           code: 'NCM811',
           name: '正极材料',
           spec: '',
-          type: 'RAW',
+          groupId: '1',
+          groupCode: 'RAW',
+          groupName: '原材料',
+          type: 'PURCHASED',
           unit: 'kg',
           status: 'DRAFT',
           remark: '',
@@ -43,7 +47,7 @@ vi.mock('@/api/material', async (original) => ({
   },
 }))
 
-function mountAs(permissions: string[]) {
+function mountAs(permissions: string[], scope?: 'product' | 'material') {
   const pinia = createPinia()
   setActivePinia(pinia)
   useSessionStore().me = {
@@ -55,17 +59,17 @@ function mountAs(permissions: string[]) {
     passwordNotice: null,
     passwordExpiresInDays: null,
   }
-  return mount(MaterialListView, { global: { plugins: [pinia, i18n, ElementPlus] } })
+  return mount(MaterialListView, { props: { scope }, global: { plugins: [pinia, i18n, ElementPlus] } })
 }
 
 describe('MaterialListView', () => {
   beforeEach(() => {
     i18n.global.locale.value = 'zh-CN'
     // 字典名称平时登录后从后端读取，这里直接放进去
-    i18n.global.mergeLocaleMessage('zh-CN', { dict: { masterdata: { materialType: { RAW: '原材料' } } } })
+    i18n.global.mergeLocaleMessage('zh-CN', { dict: { masterdata: { materialType: { PURCHASED: '物料' } } } })
   })
 
-  it('显示查询结果，物料类型显示为当前语言的名称', async () => {
+  it('显示查询结果和物料组名称', async () => {
     const wrapper = mountAs(['masterdata.material.read'])
     await flushPromises()
     expect(wrapper.text()).toContain('NCM811')
@@ -76,7 +80,7 @@ describe('MaterialListView', () => {
     const { materialApi } = await import('@/api/material')
     const wrapper = mountAs(['masterdata.material.read'])
     await flushPromises()
-    expect(materialApi.search).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'RAW', page: 1 }))
+    expect(materialApi.search).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'PURCHASED', page: 1 }))
     expect(wrapper.text()).not.toContain('规格型号')
     expect(wrapper.text()).toContain('物料名称')
   })
@@ -106,5 +110,18 @@ describe('MaterialListView', () => {
     const noDelete = mountAs(['masterdata.material.read', 'masterdata.material.edit'])
     await flushPromises()
     expect(noDelete.find('[data-test=delete]').exists()).toBe(false)
+  })
+
+  it('产品页面只查产品，文字用"产品"；物料页面查物料和工装备件', async () => {
+    const search = vi.mocked(materialApi.search)
+    search.mockClear()
+    const product = mountAs(['masterdata.material.read', 'masterdata.material.create'], 'product')
+    await flushPromises()
+    expect(search.mock.calls.at(-1)?.[0].types).toEqual(['PRODUCT'])
+    expect(product.text()).toContain('产品编码')
+
+    mountAs(['masterdata.material.read'])
+    await flushPromises()
+    expect(search.mock.calls.at(-1)?.[0].types).toEqual(['PURCHASED', 'TOOLING_SPARE'])
   })
 })

@@ -33,8 +33,27 @@ const item = (key: string, title: string, path: string, permission?: string): Me
 const group = (key: string, title: string, children: MenuNode[]): MenuGroup => ({ kind: 'group', key, title, children })
 
 export const MENU: MenuGroup[] = [
+  // 基础数据：六个二级模块（2026-11-17 决策）——工厂模型、产品与物料、工艺、设备、人员与班组、业务伙伴，陆续加入
   group('masterdata', 'nav.masterdata', [
-    item('masterdata.material', 'nav.material', '/masterdata/materials', 'masterdata.material.read'),
+    group('masterdata.factory', 'nav.factoryModel', [
+      item('masterdata.plant', 'nav.plant', '/masterdata/plant', 'masterdata.plant.read'),
+      item('masterdata.envZone', 'nav.envZone', '/masterdata/env-zones', 'masterdata.envZone.read'),
+    ]),
+    // 产品和物料是同一张物料表，页面分两个入口（产品：成品、半成品；物料：采购件），权限共用物料的
+    group('masterdata.productMaterial', 'nav.productMaterial', [
+      item('masterdata.product', 'nav.product', '/masterdata/products', 'masterdata.material.read'),
+      item('masterdata.material', 'nav.material', '/masterdata/materials', 'masterdata.material.read'),
+      item('masterdata.materialGroup', 'nav.materialGroup', '/masterdata/material-groups', 'masterdata.materialGroup.read'),
+      item('masterdata.uom', 'nav.uom', '/masterdata/uoms', 'masterdata.uom.read'),
+    ]),
+    group('masterdata.process', 'nav.process', [
+      item('masterdata.operation', 'nav.operation', '/masterdata/operations', 'masterdata.operation.read'),
+      item('masterdata.route', 'nav.route', '/masterdata/routes', 'masterdata.route.read'),
+    ]),
+    group('masterdata.partner', 'nav.partner', [
+      item('masterdata.customer', 'nav.customer', '/masterdata/customers', 'masterdata.customer.read'),
+      item('masterdata.supplier', 'nav.supplier', '/masterdata/suppliers', 'masterdata.supplier.read'),
+    ]),
   ]),
   group('system', 'nav.system', [
     group('system.access', 'nav.access', [

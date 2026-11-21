@@ -25,7 +25,7 @@ final class RoleDtos {
      * @param userCount 有多少个用户拥有这个角色（不含已删除的用户）
      */
     record RoleView(long id, String code, String name, boolean enabled, boolean builtIn, String remark,
-                    Map<String, Object> ext, long userCount, int version, String updatedBy,
+                    Map<String, Object> ext, int userCount, int version, String updatedBy,
                     OffsetDateTime updatedAt) {
     }
 

@@ -62,7 +62,7 @@ async function search() {
   try {
     const page = await userApi.search({
       keyword: keyword.value || undefined,
-      orgUnitId: typeof org.value === 'number' ? org.value : undefined,
+      orgUnitId: org.value && org.value !== 'unassigned' ? org.value : undefined,
       unassigned: org.value === 'unassigned' ? true : undefined,
       enabled: true,
       page: 1,

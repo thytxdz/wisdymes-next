@@ -4,3 +4,6 @@ packages:
 minimumReleaseAgeExclude:
   - '@vue/language-core@3.3.14'
   - vue-tsc@3.3.14
+# vue-demi（Vue Flow 的依赖）的安装脚本只用来切换 Vue 2/3，默认就是 Vue 3，不需要运行
+allowBuilds:
+  vue-demi: false

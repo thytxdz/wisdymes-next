@@ -6,6 +6,7 @@ import com.wisdytech.mes.platform.BusinessException;
 import com.wisdytech.mes.platform.Dictionaries;
 import com.wisdytech.mes.platform.Dictionary;
 import com.wisdytech.mes.platform.config.I18nProperties;
+import com.wisdytech.mes.platform.data.Completeness;
 import com.wisdytech.mes.platform.data.DataStatus;
 import com.wisdytech.mes.platform.dict.DictDtos.BusinessValueView;
 import com.wisdytech.mes.platform.dict.DictDtos.CreateBusinessValue;
@@ -206,10 +207,11 @@ class DictService implements Dictionaries {
         DictValue value = new DictValue();
         value.setDictCode(dictCode);
         value.setCode(request.code());
-        value.setNames(new LinkedHashMap<>(requiredNames(request.names())));
+        value.setNames(new LinkedHashMap<>(cleanNames(request.names())));
         value.setSortOrder(request.sortOrder() == null ? 0 : request.sortOrder());
         value.setRemark(StringUtils.hasText(request.remark()) ? request.remark().strip() : null);
         value.setStatus(DataStatus.initial(request.activate()));
+        completeness(value).requireIfNotDraft(value.getStatus());
         try {
             values.insert(value);
         } catch (DuplicateKeyException e) {
@@ -236,9 +238,10 @@ class DictService implements Dictionaries {
             }
             value.setCode(request.code());
         }
-        value.setNames(new LinkedHashMap<>(requiredNames(request.names())));
+        value.setNames(new LinkedHashMap<>(cleanNames(request.names())));
         value.setSortOrder(request.sortOrder());
         value.setRemark(StringUtils.hasText(request.remark()) ? request.remark().strip() : null);
+        completeness(value).requireIfNotDraft(value.getStatus());
         try {
             if (values.updateById(value) == 0) {
                 throw BusinessException.staleVersion();
@@ -263,9 +266,22 @@ class DictService implements Dictionaries {
                 Map.of("before", view(value)));
     }
 
+    /** 批量启用：有一个值还没填名称，整批都不启用。 */
     @Transactional
     void activate(String dictCode, List<Long> ids) {
+        editable(dictCode, Dictionary.Kind.BUSINESS);
+        Completeness.Batch batch = Completeness.batch();
+        for (Long id : ids.stream().distinct().toList()) {
+            DictValue value = load(dictCode, id);
+            batch.add(value.getCode(), completeness(value));
+        }
+        batch.orThrow();
         changeStatus(dictCode, ids, DataStatus::activate);
+    }
+
+    /** 启用前必填（2026-11-17 决策）：至少一种语言的名称。草稿可以先不填。 */
+    private static Completeness completeness(DictValue v) {
+        return Completeness.check().require("names", "platform.dict.field.names", v.getNames());
     }
 
     @Transactional
@@ -359,14 +375,6 @@ class DictService implements Dictionaries {
         return clean;
     }
 
-    private Map<String, String> requiredNames(Map<String, String> names) {
-        Map<String, String> clean = cleanNames(names);
-        if (clean.isEmpty()) {
-            throw new BusinessException("platform.dict.nameRequired");
-        }
-        return clean;
-    }
-
     private Dictionary dict(String code) {
         Dictionary dict = dictionaries.get(code);
         if (dict == null) {
@@ -412,6 +420,6 @@ class DictService implements Dictionaries {
 
     private static BusinessValueView view(DictValue v) {
         return new BusinessValueView(v.getId(), v.getCode(), strings(v.getNames()), v.getSortOrder(), v.getStatus(),
-                v.getRemark(), v.getVersion(), v.getUpdatedBy(), v.getUpdatedAt());
+                completeness(v).missingFields(), v.getRemark(), v.getVersion(), v.getUpdatedBy(), v.getUpdatedAt());
     }
 }

@@ -21,6 +21,8 @@ export interface EditableMenuRow {
   parentKey: string | null
   version: number | null
   children?: EditableMenuRow[]
+  /** 按查询条件筛选后显示的下级（表格按它显示树）；没有查询条件时就是 children */
+  shown?: EditableMenuRow[]
 }
 
 export function buildRows(menu: MenuGroup[], overrides: Map<string, MenuOverride>): EditableMenuRow[] {
@@ -75,4 +77,31 @@ export function isDirty(row: EditableMenuRow, original: EditableMenuRow | undefi
 export function isCustomized(row: EditableMenuRow): boolean {
   const p = toPayload(row)
   return Object.keys(p.titles).length > 0 || p.hidden || p.sortOrder !== null || p.parentKey !== null
+}
+
+/**
+ * 按条件筛选树：符合条件的行显示出来，它的上级模块也显示（并展开），方便看到它在哪里；
+ * 模块本身符合条件时，下面的内容全部显示。结果写在每行的 shown 上（行对象不复制，编辑照常生效）。
+ * 返回要显示的一级模块和要展开的模块。没有条件（match 为 null）时全部显示、不展开。
+ */
+export function filterRows(
+  rows: EditableMenuRow[],
+  match: ((row: EditableMenuRow) => boolean) | null,
+): { roots: EditableMenuRow[]; expand: Set<string> } {
+  const expand = new Set<string>()
+  const showAll = (row: EditableMenuRow) => {
+    row.shown = row.children
+    row.children?.forEach(showAll)
+  }
+  const visit = (row: EditableMenuRow): boolean => {
+    if (!match || match(row)) {
+      showAll(row)
+      return true
+    }
+    const visible = (row.children ?? []).filter(visit)
+    row.shown = row.children ? visible : undefined
+    if (visible.length > 0) expand.add(row.key)
+    return visible.length > 0
+  }
+  return { roots: rows.filter(visit), expand }
 }

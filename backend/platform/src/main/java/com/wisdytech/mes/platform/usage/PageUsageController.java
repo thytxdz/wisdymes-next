@@ -52,7 +52,7 @@ class PageUsageController {
      * @param views    统计期间被打开的总次数
      * @param lastDay  最近一次被打开的日期
      */
-    record PageUsage(String pageKey, long views, LocalDate lastDay) {
+    record PageUsage(String pageKey, int views, LocalDate lastDay) {
     }
 
     /** 每次打开页面时前端调用一次。任何登录用户都可以调用，不记录是谁。 */
@@ -76,7 +76,7 @@ class PageUsageController {
                         from platform.page_view_daily where day >= :from
                         group by page_key order by views desc, page_key""")
                 .param("from", from)
-                .query((rs, n) -> new PageUsage(rs.getString("page_key"), rs.getLong("views"),
+                .query((rs, n) -> new PageUsage(rs.getString("page_key"), rs.getInt("views"),
                         rs.getObject("last_day", LocalDate.class)))
                 .list();
     }

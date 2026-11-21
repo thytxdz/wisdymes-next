@@ -22,6 +22,7 @@ class Material extends AuditableEntity {
 
     /** 物料编码，启用后不能修改（草稿时可以改），其他模块靠它引用物料。 */
     private String code;
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String name;
     /**
      * 规格型号。可以清空的字段要加 {@code updateStrategy = ALWAYS}：MyBatis-Plus 默认修改时跳过空值，
@@ -29,9 +30,20 @@ class Material extends AuditableEntity {
      */
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String spec;
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private MaterialType materialType;
+    /** 物料组；物料类型由它（顶层组）带出 */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private Long groupId;
     /** 计量单位，例如 kg、pcs */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String unit;
+    /** 库存默认单位（为空表示用基本单位） */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private String stockUnit;
+    /** BOM 默认单位（为空表示用基本单位） */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private String bomUnit;
     /** 数据状态：草稿、启用、停用（见 {@link DataStatus}） */
     private DataStatus status;
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
@@ -68,12 +80,36 @@ class Material extends AuditableEntity {
         this.spec = spec;
     }
 
+    Long getGroupId() {
+        return groupId;
+    }
+
+    void setGroupId(Long groupId) {
+        this.groupId = groupId;
+    }
+
     MaterialType getMaterialType() {
         return materialType;
     }
 
     void setMaterialType(MaterialType materialType) {
         this.materialType = materialType;
+    }
+
+    String getStockUnit() {
+        return stockUnit;
+    }
+
+    void setStockUnit(String stockUnit) {
+        this.stockUnit = stockUnit;
+    }
+
+    String getBomUnit() {
+        return bomUnit;
+    }
+
+    void setBomUnit(String bomUnit) {
+        this.bomUnit = bomUnit;
     }
 
     String getUnit() {

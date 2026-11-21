@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import java.time.OffsetDateTime;
 
 /**
- * 业务表实体的基类：数据库生成的主键，加上四个审计字段。审计字段由框架自动填写，业务代码不要手动赋值。
+ * 业务表实体的基类：数据库生成的主键（TSID，见 platform.next_id()），加上四个审计字段。审计字段由框架自动填写，业务代码不要手动赋值。
  */
 public abstract class AuditableEntity {
 

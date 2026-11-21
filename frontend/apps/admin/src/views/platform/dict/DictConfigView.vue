@@ -2,7 +2,8 @@
 // 字典配置：一个页面两个 Tab（2026-11-16 用户决定）。
 // - 系统字典：值由程序决定，不能增删、不能改编码，只能改各语言的显示名称（行内编辑），留空就恢复默认；
 // - 业务字典：值由客户维护，有数据状态（草稿 → 启用 → 停用），只有草稿能删除。
-// 左边是字典列表（按模块分组），右边是选中字典的值。只显示有查看权限的模块的字典。
+// 左边是字典列表（按模块分组，上面的搜索框按字典名称、编码或模块即时筛选），右边是选中字典的值（有自己的查询栏）。
+// 只显示有查看权限的模块的字典。
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { dictApi, type DictKind, type DictView } from '@/api/dict'
@@ -14,10 +15,15 @@ const kind = ref<DictKind>('SYSTEM')
 const dicts = ref<DictView[]>([])
 const current = ref<DictView | null>(null)
 const loading = ref(false)
+const dictKeyword = ref('')
 
 const byModule = computed(() => {
   const groups = new Map<string, DictView[]>()
-  for (const d of dicts.value) groups.set(d.moduleName, [...(groups.get(d.moduleName) ?? []), d])
+  const keyword = dictKeyword.value.trim().toLowerCase()
+  const list = keyword
+    ? dicts.value.filter((d) => [d.name, d.code, d.moduleName].some((s) => s.toLowerCase().includes(keyword)))
+    : dicts.value
+  for (const d of list) groups.set(d.moduleName, [...(groups.get(d.moduleName) ?? []), d])
   return [...groups.entries()]
 })
 
@@ -33,6 +39,7 @@ async function load() {
 
 watch(kind, () => {
   current.value = null
+  dictKeyword.value = ''
   load()
 })
 onMounted(load)
@@ -52,7 +59,12 @@ onMounted(load)
     />
     <div v-loading="loading" class="layout">
       <aside class="dicts">
-        <el-empty v-if="!loading && dicts.length === 0" :description="t('dictConfig.empty')" :image-size="60" />
+        <el-input v-model="dictKeyword" :placeholder="t('dictConfig.searchDict')" clearable data-test="dict-search" />
+        <el-empty
+          v-if="!loading && byModule.length === 0"
+          :description="dicts.length === 0 ? t('dictConfig.empty') : t('dictConfig.noMatch')"
+          :image-size="60"
+        />
         <div v-for="[module, list] in byModule" :key="module" class="module">
           <div class="module-name">{{ module }}</div>
           <div

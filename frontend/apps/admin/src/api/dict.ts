@@ -21,16 +21,18 @@ const BASE = '/api/platform/dicts'
 export const dictApi = {
   list: (kind: DictKind) => request<DictView[]>('GET', BASE, { query: { kind } }),
   labels: () => request<Record<string, Record<string, string>>>('GET', `${BASE}/labels`),
+  /** 可以选的值（下拉框用）：系统字典全部值、业务字典启用的值，按显示顺序 */
+  options: (code: string) => request<{ value: string; label: string }[]>('GET', `${BASE}/${code}/options`),
   systemValues: (code: string) => request<SystemValueView[]>('GET', `${BASE}/${code}/system-values`),
   saveSystemLabels: (code: string, rows: SystemLabelRow[]) =>
     request<SystemValueView[]>('PUT', `${BASE}/${code}/system-values`, { body: { rows } }),
   values: (code: string) => request<BusinessValueView[]>('GET', `${BASE}/${code}/values`),
   create: (code: string, body: CreateBusinessValue) =>
     request<BusinessValueView>('POST', `${BASE}/${code}/values`, { body }),
-  update: (code: string, id: number, body: UpdateBusinessValue) =>
+  update: (code: string, id: string, body: UpdateBusinessValue) =>
     request<BusinessValueView>('PUT', `${BASE}/${code}/values/${id}`, { body }),
-  remove: (code: string, id: number) => request<void>('DELETE', `${BASE}/${code}/values/${id}`),
-  activate: (code: string, ids: number[]) => request<void>('POST', `${BASE}/${code}/values/activate`, { body: { ids } }),
-  deactivate: (code: string, ids: number[]) =>
+  remove: (code: string, id: string) => request<void>('DELETE', `${BASE}/${code}/values/${id}`),
+  activate: (code: string, ids: string[]) => request<void>('POST', `${BASE}/${code}/values/activate`, { body: { ids } }),
+  deactivate: (code: string, ids: string[]) =>
     request<void>('POST', `${BASE}/${code}/values/deactivate`, { body: { ids } }),
 }

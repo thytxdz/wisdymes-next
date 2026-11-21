@@ -27,10 +27,77 @@ export const router = createRouter({
       children: [
         { path: '', name: 'home', component: () => import('@/views/HomeView.vue'), meta: { title: 'nav.home' } },
         {
+          // 产品和物料共用一个页面组件，按 scope 区分管理哪几种物料类型
+          path: 'masterdata/products',
+          name: 'product',
+          component: () => import('@/views/masterdata/material/MaterialListView.vue'),
+          props: { scope: 'product' },
+          meta: { title: 'nav.product', permission: 'masterdata.material.read', key: 'masterdata.product' },
+        },
+        {
           path: 'masterdata/materials',
           name: 'material',
           component: () => import('@/views/masterdata/material/MaterialListView.vue'),
+          props: { scope: 'material' },
           meta: { title: 'nav.material', permission: 'masterdata.material.read', key: 'masterdata.material' },
+        },
+        {
+          path: 'masterdata/material-groups',
+          name: 'material-group',
+          component: () => import('@/views/masterdata/materialgroup/MaterialGroupListView.vue'),
+          meta: { title: 'nav.materialGroup', permission: 'masterdata.materialGroup.read', key: 'masterdata.materialGroup' },
+        },
+        {
+          // 客户和供应商共用一个页面组件，按 kind 区分
+          path: 'masterdata/customers',
+          name: 'customer',
+          component: () => import('@/views/masterdata/partner/PartnerListView.vue'),
+          props: { kind: 'customer' },
+          meta: { title: 'nav.customer', permission: 'masterdata.customer.read', key: 'masterdata.customer' },
+        },
+        {
+          path: 'masterdata/suppliers',
+          name: 'supplier',
+          component: () => import('@/views/masterdata/partner/PartnerListView.vue'),
+          props: { kind: 'supplier' },
+          meta: { title: 'nav.supplier', permission: 'masterdata.supplier.read', key: 'masterdata.supplier' },
+        },
+        {
+          path: 'masterdata/operations',
+          name: 'operation',
+          component: () => import('@/views/masterdata/operation/OperationListView.vue'),
+          meta: { title: 'nav.operation', permission: 'masterdata.operation.read', key: 'masterdata.operation' },
+        },
+        {
+          path: 'masterdata/routes',
+          name: 'route',
+          component: () => import('@/views/masterdata/route/RouteListView.vue'),
+          meta: { title: 'nav.route', permission: 'masterdata.route.read', key: 'masterdata.route' },
+        },
+        {
+          // 编辑页（new 是新建）；菜单编码和列表相同，在"菜单定制"里隐藏列表时编辑页也打不开
+          path: 'masterdata/routes/:id',
+          name: 'route-edit',
+          component: () => import('@/views/masterdata/route/RouteEditView.vue'),
+          meta: { title: 'nav.routeEdit', permission: 'masterdata.route.read', key: 'masterdata.route' },
+        },
+        {
+          path: 'masterdata/uoms',
+          name: 'uom',
+          component: () => import('@/views/masterdata/uom/UomListView.vue'),
+          meta: { title: 'nav.uom', permission: 'masterdata.uom.read', key: 'masterdata.uom' },
+        },
+        {
+          path: 'masterdata/plant',
+          name: 'plant',
+          component: () => import('@/views/masterdata/plant/PlantStructureView.vue'),
+          meta: { title: 'nav.plant', permission: 'masterdata.plant.read', key: 'masterdata.plant' },
+        },
+        {
+          path: 'masterdata/env-zones',
+          name: 'env-zone',
+          component: () => import('@/views/masterdata/envzone/EnvZoneListView.vue'),
+          meta: { title: 'nav.envZone', permission: 'masterdata.envZone.read', key: 'masterdata.envZone' },
         },
         {
           path: 'platform/site',

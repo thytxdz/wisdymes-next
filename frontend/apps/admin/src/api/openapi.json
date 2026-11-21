@@ -111,9 +111,753 @@
         "tags" : [ "auth-controller" ]
       }
     },
+    "/api/masterdata/customers" : {
+      "get" : {
+        "operationId" : "search_3",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 500,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultCustomerView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "customer-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_12",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateCustomer"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomerView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "customer-controller" ]
+      }
+    },
+    "/api/masterdata/customers/activate" : {
+      "post" : {
+        "operationId" : "activate_10",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "customer-controller" ]
+      }
+    },
+    "/api/masterdata/customers/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_10",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "customer-controller" ]
+      }
+    },
+    "/api/masterdata/customers/{id}" : {
+      "delete" : {
+        "operationId" : "delete_12",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "customer-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_15",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomerView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "customer-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_14",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateCustomer"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomerView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "customer-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones" : {
+      "get" : {
+        "operationId" : "list_8",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/EnvZoneView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_11",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateEnvZone"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EnvZoneView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones/activate" : {
+      "post" : {
+        "operationId" : "activate_9",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_9",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones/sites" : {
+      "get" : {
+        "operationId" : "sites",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ChoiceView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones/{id}" : {
+      "delete" : {
+        "operationId" : "delete_11",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_14",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EnvZoneView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_13",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateEnvZone"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EnvZoneView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones/{id}/station-options" : {
+      "get" : {
+        "operationId" : "stationOptions",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ChoiceView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones/{id}/stations" : {
+      "get" : {
+        "operationId" : "stations",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CoverageView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      },
+      "post" : {
+        "operationId" : "addStations",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AddStations"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CoverageView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones/{id}/stations/{coverageId}" : {
+      "delete" : {
+        "operationId" : "deleteCoverage",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "path",
+          "name" : "coverageId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CoverageView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/env-zones/{id}/stations/{coverageId}/end" : {
+      "post" : {
+        "operationId" : "endCoverage",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "path",
+          "name" : "coverageId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EndCoverage"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CoverageView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "env-zone-controller" ]
+      }
+    },
+    "/api/masterdata/material-groups" : {
+      "get" : {
+        "operationId" : "list_7",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/MaterialGroupView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "material-group-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_10",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateMaterialGroup"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MaterialGroupView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "material-group-controller" ]
+      }
+    },
+    "/api/masterdata/material-groups/activate" : {
+      "post" : {
+        "operationId" : "activate_8",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "material-group-controller" ]
+      }
+    },
+    "/api/masterdata/material-groups/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_8",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "material-group-controller" ]
+      }
+    },
+    "/api/masterdata/material-groups/{id}" : {
+      "delete" : {
+        "operationId" : "delete_10",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "material-group-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_13",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MaterialGroupView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "material-group-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_12",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateMaterialGroup"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MaterialGroupView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "material-group-controller" ]
+      }
+    },
     "/api/masterdata/materials" : {
       "get" : {
-        "operationId" : "search_1",
+        "operationId" : "search_2",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -127,7 +871,26 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "RAW", "SEMI_FINISHED", "FINISHED", "AUXILIARY", "PACKAGING" ]
+            "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "types",
+          "required" : false,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
+            }
+          }
+        }, {
+          "in" : "query",
+          "name" : "groupId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
           }
         }, {
           "in" : "query",
@@ -172,7 +935,7 @@
         "tags" : [ "material-controller" ]
       },
       "post" : {
-        "operationId" : "create_4",
+        "operationId" : "create_9",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -200,7 +963,7 @@
     },
     "/api/masterdata/materials/activate" : {
       "post" : {
-        "operationId" : "activate_2",
+        "operationId" : "activate_7",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -221,7 +984,7 @@
     },
     "/api/masterdata/materials/deactivate" : {
       "post" : {
-        "operationId" : "deactivate_2",
+        "operationId" : "deactivate_7",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -242,7 +1005,7 @@
     },
     "/api/masterdata/materials/export" : {
       "get" : {
-        "operationId" : "export_1",
+        "operationId" : "export_2",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -256,7 +1019,26 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "RAW", "SEMI_FINISHED", "FINISHED", "AUXILIARY", "PACKAGING" ]
+            "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "types",
+          "required" : false,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
+            }
+          }
+        }, {
+          "in" : "query",
+          "name" : "groupId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
           }
         }, {
           "in" : "query",
@@ -304,7 +1086,7 @@
     },
     "/api/masterdata/materials/import" : {
       "post" : {
-        "operationId" : "importFile_1",
+        "operationId" : "importFile_2",
         "parameters" : [ {
           "in" : "query",
           "name" : "activate",
@@ -347,7 +1129,7 @@
     },
     "/api/masterdata/materials/import-template" : {
       "get" : {
-        "operationId" : "importTemplate",
+        "operationId" : "importTemplate_1",
         "responses" : {
           "200" : {
             "content" : {
@@ -366,13 +1148,13 @@
     },
     "/api/masterdata/materials/{id}" : {
       "delete" : {
-        "operationId" : "delete_4",
+        "operationId" : "delete_9",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -384,13 +1166,13 @@
         "tags" : [ "material-controller" ]
       },
       "get" : {
-        "operationId" : "get_7",
+        "operationId" : "get_12",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -409,13 +1191,13 @@
         "tags" : [ "material-controller" ]
       },
       "put" : {
-        "operationId" : "update_6",
+        "operationId" : "update_11",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -444,9 +1226,1216 @@
         "tags" : [ "material-controller" ]
       }
     },
-    "/api/platform/code-rules" : {
+    "/api/masterdata/operations" : {
       "get" : {
         "operationId" : "list_6",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OperationView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_8",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateOperation"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OperationView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/activate" : {
+      "post" : {
+        "operationId" : "activate_6",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/area-options" : {
+      "get" : {
+        "operationId" : "areaOptions",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AreaOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_6",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/export" : {
+      "get" : {
+        "operationId" : "export_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/import" : {
+      "post" : {
+        "operationId" : "importFile_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "activate",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean",
+            "default" : false
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                },
+                "required" : [ "file" ]
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImportResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/import-template" : {
+      "get" : {
+        "operationId" : "importTemplate",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/options" : {
+      "get" : {
+        "operationId" : "options_3",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OperationOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/params/export" : {
+      "get" : {
+        "operationId" : "exportParams",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/params/import" : {
+      "post" : {
+        "operationId" : "importParams",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                },
+                "required" : [ "file" ]
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImportResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/params/import-template" : {
+      "get" : {
+        "operationId" : "paramImportTemplate",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/operations/{id}" : {
+      "delete" : {
+        "operationId" : "delete_8",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_11",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OperationView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_10",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateOperation"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OperationView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "operation-controller" ]
+      }
+    },
+    "/api/masterdata/plant-units" : {
+      "get" : {
+        "operationId" : "list_5",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/PlantUnitView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "plant-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_7",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreatePlantUnit"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlantUnitView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "plant-controller" ]
+      }
+    },
+    "/api/masterdata/plant-units/activate" : {
+      "post" : {
+        "operationId" : "activate_5",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "plant-controller" ]
+      }
+    },
+    "/api/masterdata/plant-units/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_5",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "plant-controller" ]
+      }
+    },
+    "/api/masterdata/plant-units/{id}" : {
+      "delete" : {
+        "operationId" : "delete_7",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "plant-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_10",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlantUnitView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "plant-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_9",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdatePlantUnit"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlantUnitView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "plant-controller" ]
+      }
+    },
+    "/api/masterdata/routes" : {
+      "get" : {
+        "operationId" : "list_4",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RouteView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_6",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateRoute"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RouteView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      }
+    },
+    "/api/masterdata/routes/activate" : {
+      "post" : {
+        "operationId" : "activate_4",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      }
+    },
+    "/api/masterdata/routes/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_4",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      }
+    },
+    "/api/masterdata/routes/form-options" : {
+      "get" : {
+        "operationId" : "formOptions",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FormOptions"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      }
+    },
+    "/api/masterdata/routes/{id}" : {
+      "delete" : {
+        "operationId" : "delete_6",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_9",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RouteView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_8",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateRoute"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RouteView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      }
+    },
+    "/api/masterdata/routes/{id}/copy" : {
+      "post" : {
+        "operationId" : "copy_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CopyRoute"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RouteView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "route-controller" ]
+      }
+    },
+    "/api/masterdata/suppliers" : {
+      "get" : {
+        "operationId" : "search_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "supplierType",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "MATERIAL", "EQUIPMENT", "TOOLING_SPARE" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 500,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultSupplierView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_5",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateSupplier"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SupplierView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      }
+    },
+    "/api/masterdata/suppliers/activate" : {
+      "post" : {
+        "operationId" : "activate_3",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      }
+    },
+    "/api/masterdata/suppliers/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_3",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      }
+    },
+    "/api/masterdata/suppliers/options" : {
+      "get" : {
+        "operationId" : "options_2",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "type",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "MATERIAL", "EQUIPMENT", "TOOLING_SPARE" ]
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SupplierOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      }
+    },
+    "/api/masterdata/suppliers/types" : {
+      "get" : {
+        "operationId" : "types",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Option"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      }
+    },
+    "/api/masterdata/suppliers/{id}" : {
+      "delete" : {
+        "operationId" : "delete_5",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_8",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SupplierView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_7",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateSupplier"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SupplierView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "supplier-controller" ]
+      }
+    },
+    "/api/masterdata/uoms" : {
+      "get" : {
+        "operationId" : "list_3",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/UomView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "uom-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_4",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateUom"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UomView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "uom-controller" ]
+      }
+    },
+    "/api/masterdata/uoms/activate" : {
+      "post" : {
+        "operationId" : "activate_2",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "uom-controller" ]
+      }
+    },
+    "/api/masterdata/uoms/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_2",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "uom-controller" ]
+      }
+    },
+    "/api/masterdata/uoms/options" : {
+      "get" : {
+        "operationId" : "options_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/UomOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "uom-controller" ]
+      }
+    },
+    "/api/masterdata/uoms/{id}" : {
+      "delete" : {
+        "operationId" : "delete_4",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "uom-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_7",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UomView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "uom-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_6",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateUom"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UomView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "uom-controller" ]
+      }
+    },
+    "/api/platform/code-rules" : {
+      "get" : {
+        "operationId" : "list_12",
         "responses" : {
           "200" : {
             "content" : {
@@ -589,7 +2578,7 @@
     },
     "/api/platform/config" : {
       "get" : {
-        "operationId" : "list_5",
+        "operationId" : "list_11",
         "parameters" : [ {
           "in" : "query",
           "name" : "standalone",
@@ -715,7 +2704,7 @@
     },
     "/api/platform/dicts" : {
       "get" : {
-        "operationId" : "list_4",
+        "operationId" : "list_10",
         "parameters" : [ {
           "in" : "query",
           "name" : "kind",
@@ -998,7 +2987,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1023,7 +3012,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1054,7 +3043,7 @@
     },
     "/api/platform/login-logs" : {
       "get" : {
-        "operationId" : "search_2",
+        "operationId" : "search_4",
         "parameters" : [ {
           "in" : "query",
           "name" : "username",
@@ -1354,7 +3343,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1372,7 +3361,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1397,7 +3386,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1556,7 +3545,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1574,7 +3563,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1599,7 +3588,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1636,7 +3625,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1673,7 +3662,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1698,7 +3687,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1735,7 +3724,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1763,7 +3752,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1793,7 +3782,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         }, {
@@ -1801,7 +3790,7 @@
           "name" : "userId",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -1815,7 +3804,7 @@
     },
     "/api/platform/sessions" : {
       "get" : {
-        "operationId" : "list_3",
+        "operationId" : "list_9",
         "responses" : {
           "200" : {
             "content" : {
@@ -1912,7 +3901,7 @@
           "name" : "orgUnitId",
           "required" : false,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         }, {
@@ -1934,7 +3923,7 @@
           "name" : "roleId",
           "required" : false,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         }, {
@@ -2006,7 +3995,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -2024,7 +4013,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -2049,7 +4038,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -2086,7 +4075,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -2116,7 +4105,7 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           }
         } ],
@@ -2226,7 +4215,7 @@
           "userIds" : {
             "type" : "array",
             "items" : {
-              "type" : "integer",
+              "type" : "string",
               "format" : "int64"
             },
             "maxItems" : 1000,
@@ -2235,6 +4224,147 @@
         },
         "required" : [ "userIds" ]
       },
+      "AddStations" : {
+        "type" : "object",
+        "properties" : {
+          "stationIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "maxItems" : 500,
+            "minItems" : 0
+          },
+          "validFrom" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "stationIds" ]
+      },
+      "AreaOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }
+      },
+      "BranchInput" : {
+        "type" : "object",
+        "properties" : {
+          "endType" : {
+            "type" : "string",
+            "enum" : [ "RETURN", "HOLD" ]
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "SEGMENT", "NG" ]
+          },
+          "lineIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "maxItems" : 100,
+            "minItems" : 0
+          },
+          "next" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 0
+          },
+          "outputMaterialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "returnOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "steps" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StepInput"
+            },
+            "maxItems" : 300,
+            "minItems" : 0
+          },
+          "targetOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "kind", "steps" ]
+      },
+      "BranchView" : {
+        "type" : "object",
+        "properties" : {
+          "endType" : {
+            "type" : "string",
+            "enum" : [ "RETURN", "HOLD" ]
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "SEGMENT", "NG" ]
+          },
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LineRef"
+            }
+          },
+          "next" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "outputMaterialCode" : {
+            "type" : "string"
+          },
+          "outputMaterialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "outputMaterialName" : {
+            "type" : "string"
+          },
+          "returnOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "steps" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StepView"
+            }
+          },
+          "targetOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }
+      },
       "BusinessValueView" : {
         "type" : "object",
         "properties" : {
@@ -2242,8 +4372,14 @@
             "type" : "string"
           },
           "id" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
           },
           "names" : {
             "type" : "object",
@@ -2303,6 +4439,24 @@
           }
         },
         "required" : [ "key" ]
+      },
+      "ChoiceView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
       },
       "CodeFormat" : {
         "type" : "object",
@@ -2452,6 +4606,21 @@
           }
         }
       },
+      "Conversion" : {
+        "type" : "object",
+        "properties" : {
+          "factor" : {
+            "type" : "number",
+            "exclusiveMinimum" : 0
+          },
+          "unit" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "factor", "unit" ]
+      },
       "CopyRole" : {
         "type" : "object",
         "properties" : {
@@ -2468,6 +4637,77 @@
           }
         },
         "required" : [ "code", "name" ]
+      },
+      "CopyRoute" : {
+        "type" : "object",
+        "properties" : {
+          "revision" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          }
+        },
+        "required" : [ "revision" ]
+      },
+      "CoverageGap" : {
+        "type" : "object",
+        "properties" : {
+          "lineCode" : {
+            "type" : "string"
+          },
+          "lineId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }
+      },
+      "CoverageView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lineCode" : {
+            "type" : "string"
+          },
+          "lineName" : {
+            "type" : "string"
+          },
+          "stationCode" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "stationName" : {
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "validFrom" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "validTo" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
       },
       "CreateBusinessValue" : {
         "type" : "object",
@@ -2501,7 +4741,66 @@
         },
         "required" : [ "code", "names" ]
       },
-      "CreateMaterial" : {
+      "CreateCustomer" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "address" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "contactEmail" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "contactName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "contactPhone" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0
+          },
+          "country" : {
+            "type" : "string",
+            "pattern" : "^([A-Z]{2})?$"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "shortName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "code" ]
+      },
+      "CreateEnvZone" : {
         "type" : "object",
         "properties" : {
           "activate" : {
@@ -2516,6 +4815,59 @@
           "ext" : {
             "type" : "object",
             "additionalProperties" : { }
+          },
+          "limits" : {
+            "$ref" : "#/components/schemas/Limits"
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "siteId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "code", "limits", "siteId" ]
+      },
+      "CreateMaterial" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "bomUnit" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "conversions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Conversion"
+            },
+            "maxItems" : 50,
+            "minItems" : 0
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "groupId" : {
+            "type" : "string",
+            "format" : "int64"
           },
           "name" : {
             "type" : "string",
@@ -2532,9 +4884,19 @@
             "maxLength" : 200,
             "minLength" : 0
           },
-          "type" : {
+          "stockUnit" : {
             "type" : "string",
-            "enum" : [ "RAW", "SEMI_FINISHED", "FINISHED", "AUXILIARY", "PACKAGING" ]
+            "maxLength" : 16,
+            "minLength" : 0
+          },
+          "supplierIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "maxItems" : 50,
+            "minItems" : 0
           },
           "unit" : {
             "type" : "string",
@@ -2542,7 +4904,108 @@
             "minLength" : 0
           }
         },
-        "required" : [ "code", "name", "type", "unit" ]
+        "required" : [ "code" ]
+      },
+      "CreateMaterialGroup" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "materialType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "parentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 99999,
+            "minimum" : 0
+          }
+        },
+        "required" : [ "code" ]
+      },
+      "CreateOperation" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "areaId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "codingPoint" : {
+            "type" : "boolean"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "params" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ParamInput"
+            },
+            "maxItems" : 500,
+            "minItems" : 0
+          },
+          "polarity" : {
+            "type" : "string",
+            "enum" : [ "CATHODE", "ANODE", "NONE" ]
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "reportPoint" : {
+            "type" : "boolean"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 99999,
+            "minimum" : 0
+          }
+        },
+        "required" : [ "code", "names" ]
       },
       "CreateOrgUnit" : {
         "type" : "object",
@@ -2566,7 +5029,7 @@
             "minLength" : 0
           },
           "parentId" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "remark" : {
@@ -2581,7 +5044,67 @@
             "minimum" : 0
           }
         },
-        "required" : [ "code", "name" ]
+        "required" : [ "code" ]
+      },
+      "CreatePlantUnit" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "address" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "SITE", "AREA", "WORKSHOP", "LINE", "STATION" ]
+          },
+          "lineType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCTION", "TRIAL" ]
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "parentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 99999,
+            "minimum" : 0
+          },
+          "workshopId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "code", "kind" ]
       },
       "CreateRole" : {
         "type" : "object",
@@ -2609,6 +5132,171 @@
         },
         "required" : [ "code", "name" ]
       },
+      "CreateRoute" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "branches" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BranchInput"
+            },
+            "maxItems" : 50,
+            "minItems" : 1
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "productId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "revision" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "timeLimits" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimeLimitInput"
+            },
+            "maxItems" : 50,
+            "minItems" : 0
+          }
+        },
+        "required" : [ "branches", "names", "productId", "revision" ]
+      },
+      "CreateSupplier" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "address" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "contactEmail" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "contactName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "contactPhone" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0
+          },
+          "country" : {
+            "type" : "string",
+            "pattern" : "^([A-Z]{2})?$"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "shortName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "supplierTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MATERIAL", "EQUIPMENT", "TOOLING_SPARE" ]
+            }
+          }
+        },
+        "required" : [ "code" ]
+      },
+      "CreateUom" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "category" : {
+            "type" : "string",
+            "enum" : [ "MASS", "LENGTH", "AREA", "VOLUME", "COUNT", "TIME", "PACKAGE" ]
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "decimals" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 6,
+            "minimum" : 0
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "factor" : {
+            "type" : "number",
+            "exclusiveMinimum" : 0
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "standardCode" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "code", "names" ]
+      },
       "CreateUser" : {
         "type" : "object",
         "properties" : {
@@ -2628,7 +5316,7 @@
             "additionalProperties" : { }
           },
           "orgUnitId" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "password" : {
@@ -2649,7 +5337,7 @@
           "roleIds" : {
             "type" : "array",
             "items" : {
-              "type" : "integer",
+              "type" : "string",
               "format" : "int64"
             }
           },
@@ -2660,6 +5348,67 @@
           }
         },
         "required" : [ "displayName", "password", "username" ]
+      },
+      "CustomerView" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
+            "type" : "string"
+          },
+          "country" : {
+            "type" : "string"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "shortName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
       },
       "DictView" : {
         "type" : "object",
@@ -2692,6 +5441,101 @@
           }
         }
       },
+      "EndCoverage" : {
+        "type" : "object",
+        "properties" : {
+          "validTo" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "EnvZoneView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "limits" : {
+            "$ref" : "#/components/schemas/Limits"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "siteId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "siteName" : {
+            "type" : "string"
+          },
+          "stationCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "FormOptions" : {
+        "type" : "object",
+        "properties" : {
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LineRef"
+            }
+          },
+          "operations" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OperationChoice"
+            }
+          },
+          "products" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProductOption"
+            }
+          },
+          "units" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/UnitOption"
+            }
+          }
+        }
+      },
       "GroupNode" : {
         "type" : "object",
         "properties" : {
@@ -2715,7 +5559,7 @@
           "ids" : {
             "type" : "array",
             "items" : {
-              "type" : "integer",
+              "type" : "string",
               "format" : "int64"
             },
             "maxItems" : 1000,
@@ -2743,6 +5587,60 @@
           }
         }
       },
+      "Limits" : {
+        "type" : "object",
+        "properties" : {
+          "dewPointMax" : {
+            "type" : "number",
+            "maximum" : 100,
+            "minimum" : -100
+          },
+          "dewPointMin" : {
+            "type" : "number",
+            "maximum" : 100,
+            "minimum" : -100
+          },
+          "humidityMax" : {
+            "type" : "number",
+            "maximum" : 100,
+            "minimum" : 0
+          },
+          "humidityMin" : {
+            "type" : "number",
+            "maximum" : 100,
+            "minimum" : 0
+          },
+          "temperatureMax" : {
+            "type" : "number",
+            "maximum" : 200,
+            "minimum" : -100
+          },
+          "temperatureMin" : {
+            "type" : "number",
+            "maximum" : 200,
+            "minimum" : -100
+          }
+        }
+      },
+      "LineRef" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }
+      },
       "LocaleRequest" : {
         "type" : "object",
         "properties" : {
@@ -2763,7 +5661,7 @@
             "type" : "string"
           },
           "id" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "ip" : {
@@ -2795,19 +5693,103 @@
         },
         "required" : [ "password", "username" ]
       },
-      "MaterialView" : {
+      "MaterialGroupView" : {
         "type" : "object",
         "properties" : {
           "code" : {
             "type" : "string"
+          },
+          "effectiveMaterialType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
           },
           "ext" : {
             "type" : "object",
             "additionalProperties" : { }
           },
           "id" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
+          },
+          "materialType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "parentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "MaterialView" : {
+        "type" : "object",
+        "properties" : {
+          "bomUnit" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "conversions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Conversion"
+            }
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "groupCode" : {
+            "type" : "string"
+          },
+          "groupId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "groupName" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
           },
           "name" : {
             "type" : "string"
@@ -2822,9 +5804,18 @@
             "type" : "string",
             "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
           },
+          "stockUnit" : {
+            "type" : "string"
+          },
+          "suppliers" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SupplierRef"
+            }
+          },
           "type" : {
             "type" : "string",
-            "enum" : [ "RAW", "SEMI_FINISHED", "FINISHED", "AUXILIARY", "PACKAGING" ]
+            "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
           },
           "unit" : {
             "type" : "string"
@@ -3008,6 +5999,156 @@
           }
         }
       },
+      "OperationChoice" : {
+        "type" : "object",
+        "properties" : {
+          "areaName" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "judgeable" : {
+            "type" : "boolean"
+          },
+          "lineIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            }
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "polarity" : {
+            "type" : "string",
+            "enum" : [ "CATHODE", "ANODE", "NONE" ]
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }
+      },
+      "OperationOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "polarity" : {
+            "type" : "string",
+            "enum" : [ "CATHODE", "ANODE", "NONE" ]
+          }
+        }
+      },
+      "OperationView" : {
+        "type" : "object",
+        "properties" : {
+          "areaCode" : {
+            "type" : "string"
+          },
+          "areaId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "areaName" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "codingPoint" : {
+            "type" : "boolean"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "paramCounts" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
+          },
+          "params" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ParamView"
+            }
+          },
+          "polarity" : {
+            "type" : "string",
+            "enum" : [ "CATHODE", "ANODE", "NONE" ]
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "reportPoint" : {
+            "type" : "boolean"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "stations" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StationRef"
+            }
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
       "Option" : {
         "type" : "object",
         "properties" : {
@@ -3041,14 +6182,20 @@
             "additionalProperties" : { }
           },
           "id" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
           },
           "name" : {
             "type" : "string"
           },
           "parentId" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "remark" : {
@@ -3075,6 +6222,29 @@
           }
         }
       },
+      "PageResultCustomerView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CustomerView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
       "PageResultLoginLogView" : {
         "type" : "object",
         "properties" : {
@@ -3086,15 +6256,15 @@
           },
           "page" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           },
           "size" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           },
           "total" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           }
         }
       },
@@ -3109,15 +6279,38 @@
           },
           "page" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           },
           "size" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           },
           "total" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
+          }
+        }
+      },
+      "PageResultSupplierView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SupplierView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
@@ -3132,15 +6325,15 @@
           },
           "page" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           },
           "size" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           },
           "total" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           }
         }
       },
@@ -3156,7 +6349,7 @@
           },
           "views" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           }
         }
       },
@@ -3170,6 +6363,134 @@
           }
         },
         "required" : [ "pageKey" ]
+      },
+      "ParamInput" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "collectMode" : {
+            "type" : "string",
+            "enum" : [ "PER_UNIT", "SAMPLED" ]
+          },
+          "dataType" : {
+            "type" : "string",
+            "enum" : [ "NUMBER", "TEXT", "BOOLEAN" ]
+          },
+          "decimals" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 6,
+            "minimum" : 0
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "judge" : {
+            "type" : "boolean"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "paramType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCT_RESULT", "PRODUCT_PROCESS", "EQUIPMENT_PROCESS", "EQUIPMENT_SETTING" ]
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "required" : {
+            "type" : "boolean"
+          },
+          "settingCode" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "MANUAL" ]
+          },
+          "spc" : {
+            "type" : "boolean"
+          },
+          "unit" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "code", "dataType", "names", "paramType" ]
+      },
+      "ParamView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "collectMode" : {
+            "type" : "string",
+            "enum" : [ "PER_UNIT", "SAMPLED" ]
+          },
+          "dataType" : {
+            "type" : "string",
+            "enum" : [ "NUMBER", "TEXT", "BOOLEAN" ]
+          },
+          "decimals" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "judge" : {
+            "type" : "boolean"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "paramType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCT_RESULT", "PRODUCT_PROCESS", "EQUIPMENT_PROCESS", "EQUIPMENT_SETTING" ]
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "required" : {
+            "type" : "boolean"
+          },
+          "settingCode" : {
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "MANUAL" ]
+          },
+          "spc" : {
+            "type" : "boolean"
+          },
+          "unit" : {
+            "type" : "string"
+          }
+        }
       },
       "PasswordRules" : {
         "type" : "object",
@@ -3185,6 +6506,76 @@
           "minLength" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "PlantUnitView" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "SITE", "AREA", "WORKSHOP", "LINE", "STATION" ]
+          },
+          "lineType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCTION", "TRIAL" ]
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "parentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "workshopId" : {
+            "type" : "string",
+            "format" : "int64"
           }
         }
       },
@@ -3208,6 +6599,28 @@
           },
           "next" : {
             "type" : "string"
+          }
+        }
+      },
+      "ProductOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "spec" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
           }
         }
       },
@@ -3274,7 +6687,7 @@
             "type" : "string"
           },
           "id" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "name" : {
@@ -3295,7 +6708,7 @@
             "type" : "string"
           },
           "userId" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "username" : {
@@ -3320,7 +6733,7 @@
             "additionalProperties" : { }
           },
           "id" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "name" : {
@@ -3338,7 +6751,91 @@
           },
           "userCount" : {
             "type" : "integer",
+            "format" : "int32"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "RouteView" : {
+        "type" : "object",
+        "properties" : {
+          "branches" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BranchView"
+            }
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "gaps" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CoverageGap"
+            }
+          },
+          "id" : {
+            "type" : "string",
             "format" : "int64"
+          },
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LineRef"
+            }
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "productCode" : {
+            "type" : "string"
+          },
+          "productId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "productName" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "revision" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "stepCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "timeLimits" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimeLimitView"
+            }
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
           },
           "version" : {
             "type" : "integer",
@@ -3406,7 +6903,7 @@
           },
           "start" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           },
           "text" : {
             "type" : "string"
@@ -3450,6 +6947,286 @@
           },
           "timeZone" : {
             "type" : "string"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "StationRef" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lineCode" : {
+            "type" : "string"
+          },
+          "lineName" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }
+      },
+      "StepInput" : {
+        "type" : "object",
+        "properties" : {
+          "cycleSeconds" : {
+            "type" : "number",
+            "minimum" : 0
+          },
+          "finishedFactor" : {
+            "type" : "number",
+            "exclusiveMinimum" : 0
+          },
+          "finishedUnit" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0
+          },
+          "maxProcessSeconds" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 31536000,
+            "minimum" : 0
+          },
+          "maxRefeeds" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 99,
+            "minimum" : 0
+          },
+          "minProcessSeconds" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 31536000,
+            "minimum" : 0
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "safeTransferMinutes" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 525600,
+            "minimum" : 0
+          },
+          "semiFactor" : {
+            "type" : "number",
+            "exclusiveMinimum" : 0
+          },
+          "semiUnit" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0
+          },
+          "wipUnit" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0
+          },
+          "yieldPercent" : {
+            "type" : "number",
+            "maximum" : 100,
+            "minimum" : 0
+          }
+        },
+        "required" : [ "operationId" ]
+      },
+      "StepView" : {
+        "type" : "object",
+        "properties" : {
+          "cycleSeconds" : {
+            "type" : "number"
+          },
+          "finishedFactor" : {
+            "type" : "number"
+          },
+          "finishedUnit" : {
+            "type" : "string"
+          },
+          "judgeable" : {
+            "type" : "boolean"
+          },
+          "maxProcessSeconds" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "maxRefeeds" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "minProcessSeconds" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "operationNames" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "operationPolarity" : {
+            "type" : "string",
+            "enum" : [ "CATHODE", "ANODE", "NONE" ]
+          },
+          "operationStatus" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "safeTransferMinutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "semiFactor" : {
+            "type" : "number"
+          },
+          "semiUnit" : {
+            "type" : "string"
+          },
+          "seq" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "wipUnit" : {
+            "type" : "string"
+          },
+          "yieldPercent" : {
+            "type" : "number"
+          }
+        }
+      },
+      "SupplierOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "shortName" : {
+            "type" : "string"
+          },
+          "supplierTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MATERIAL", "EQUIPMENT", "TOOLING_SPARE" ]
+            }
+          }
+        }
+      },
+      "SupplierRef" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SupplierView" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
+            "type" : "string"
+          },
+          "country" : {
+            "type" : "string"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "shortName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "supplierTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MATERIAL", "EQUIPMENT", "TOOLING_SPARE" ]
+            }
           },
           "updatedAt" : {
             "type" : "string",
@@ -3508,6 +7285,167 @@
           }
         }
       },
+      "TimeLimitInput" : {
+        "type" : "object",
+        "properties" : {
+          "fromOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "maxMinutes" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 525600,
+            "minimum" : 0
+          },
+          "minMinutes" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 525600,
+            "minimum" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "toOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "fromOperationId", "toOperationId" ]
+      },
+      "TimeLimitView" : {
+        "type" : "object",
+        "properties" : {
+          "fromOperationCode" : {
+            "type" : "string"
+          },
+          "fromOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "maxMinutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "minMinutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "toOperationCode" : {
+            "type" : "string"
+          },
+          "toOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }
+      },
+      "UnitOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }
+      },
+      "UomOption" : {
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "enum" : [ "MASS", "LENGTH", "AREA", "VOLUME", "COUNT", "TIME", "PACKAGE" ]
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "decimals" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "UomView" : {
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "enum" : [ "MASS", "LENGTH", "AREA", "VOLUME", "COUNT", "TIME", "PACKAGE" ]
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "decimals" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "factor" : {
+            "type" : "number"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "standardCode" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
       "UpdateBusinessValue" : {
         "type" : "object",
         "properties" : {
@@ -3554,7 +7492,67 @@
         },
         "required" : [ "items" ]
       },
-      "UpdateMaterial" : {
+      "UpdateCustomer" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "contactEmail" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "contactName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "contactPhone" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0
+          },
+          "country" : {
+            "type" : "string",
+            "pattern" : "^([A-Z]{2})?$"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "shortName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "version" ]
+      },
+      "UpdateEnvZone" : {
         "type" : "object",
         "properties" : {
           "code" : {
@@ -3566,6 +7564,60 @@
           "ext" : {
             "type" : "object",
             "additionalProperties" : { }
+          },
+          "limits" : {
+            "$ref" : "#/components/schemas/Limits"
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "siteId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "limits", "siteId", "version" ]
+      },
+      "UpdateMaterial" : {
+        "type" : "object",
+        "properties" : {
+          "bomUnit" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "conversions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Conversion"
+            },
+            "maxItems" : 50,
+            "minItems" : 0
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "groupId" : {
+            "type" : "string",
+            "format" : "int64"
           },
           "name" : {
             "type" : "string",
@@ -3582,9 +7634,19 @@
             "maxLength" : 200,
             "minLength" : 0
           },
-          "type" : {
+          "stockUnit" : {
             "type" : "string",
-            "enum" : [ "RAW", "SEMI_FINISHED", "FINISHED", "AUXILIARY", "PACKAGING" ]
+            "maxLength" : 16,
+            "minLength" : 0
+          },
+          "supplierIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "maxItems" : 50,
+            "minItems" : 0
           },
           "unit" : {
             "type" : "string",
@@ -3596,7 +7658,110 @@
             "format" : "int32"
           }
         },
-        "required" : [ "code", "name", "type", "unit", "version" ]
+        "required" : [ "code", "version" ]
+      },
+      "UpdateMaterialGroup" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "materialType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCT", "PURCHASED", "TOOLING_SPARE" ]
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "parentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 99999,
+            "minimum" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "sortOrder", "version" ]
+      },
+      "UpdateOperation" : {
+        "type" : "object",
+        "properties" : {
+          "areaId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "codingPoint" : {
+            "type" : "boolean"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "params" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ParamInput"
+            },
+            "maxItems" : 500,
+            "minItems" : 0
+          },
+          "polarity" : {
+            "type" : "string",
+            "enum" : [ "CATHODE", "ANODE", "NONE" ]
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "reportPoint" : {
+            "type" : "boolean"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 99999,
+            "minimum" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "names", "sortOrder", "version" ]
       },
       "UpdateOrgUnit" : {
         "type" : "object",
@@ -3617,7 +7782,7 @@
             "minLength" : 0
           },
           "parentId" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "remark" : {
@@ -3636,7 +7801,64 @@
             "format" : "int32"
           }
         },
-        "required" : [ "code", "name", "sortOrder", "version" ]
+        "required" : [ "code", "sortOrder", "version" ]
+      },
+      "UpdatePlantUnit" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "lineType" : {
+            "type" : "string",
+            "enum" : [ "PRODUCTION", "TRIAL" ]
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "parentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 99999,
+            "minimum" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "workshopId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "code", "sortOrder", "version" ]
       },
       "UpdateRole" : {
         "type" : "object",
@@ -3681,6 +7903,57 @@
           }
         },
         "required" : [ "permissions", "version" ]
+      },
+      "UpdateRoute" : {
+        "type" : "object",
+        "properties" : {
+          "branches" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BranchInput"
+            },
+            "maxItems" : 50,
+            "minItems" : 1
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "productId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "revision" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "timeLimits" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimeLimitInput"
+            },
+            "maxItems" : 50,
+            "minItems" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "branches", "names", "productId", "revision", "version" ]
       },
       "UpdateSite" : {
         "type" : "object",
@@ -3731,6 +8004,123 @@
         },
         "required" : [ "code", "defaultLocale", "name", "timeZone", "version" ]
       },
+      "UpdateSupplier" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "contactEmail" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "contactName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "contactPhone" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0
+          },
+          "country" : {
+            "type" : "string",
+            "pattern" : "^([A-Z]{2})?$"
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "shortName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "supplierTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MATERIAL", "EQUIPMENT", "TOOLING_SPARE" ]
+            }
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "version" ]
+      },
+      "UpdateUom" : {
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "enum" : [ "MASS", "LENGTH", "AREA", "VOLUME", "COUNT", "TIME", "PACKAGE" ]
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "decimals" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 6,
+            "minimum" : 0
+          },
+          "ext" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "factor" : {
+            "type" : "number",
+            "exclusiveMinimum" : 0
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "standardCode" : {
+            "type" : "string",
+            "maxLength" : 16,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "decimals", "names", "version" ]
+      },
       "UpdateUser" : {
         "type" : "object",
         "properties" : {
@@ -3753,7 +8143,7 @@
             "additionalProperties" : { }
           },
           "orgUnitId" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "phone" : {
@@ -3769,7 +8159,7 @@
           "roleIds" : {
             "type" : "array",
             "items" : {
-              "type" : "integer",
+              "type" : "string",
               "format" : "int64"
             }
           },
@@ -3797,7 +8187,7 @@
             "additionalProperties" : { }
           },
           "id" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "lockedUntil" : {
@@ -3808,7 +8198,7 @@
             "type" : "boolean"
           },
           "orgUnitId" : {
-            "type" : "integer",
+            "type" : "string",
             "format" : "int64"
           },
           "orgUnitName" : {

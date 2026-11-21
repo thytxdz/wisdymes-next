@@ -1,14 +1,30 @@
 <script setup lang="ts">
 // 业务字典的值：新增、编辑（弹窗）、启用、停用、删除草稿。只有启用的值能在业务页面里被选到。
+// 查询栏按编码或名称、按状态筛选（值不多，全部取回后在浏览器里筛）。
 import { ElMessageBox } from 'element-plus'
-import { reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { dictApi, type BusinessValueView, type DictView } from '@/api/dict'
 import DataStatusTag from '@/components/status/DataStatusTag.vue'
-import { canActivate, canDeactivate, canDelete, codeEditable, useDataStatusActions } from '@/components/status/dataStatus'
+import SearchBar from '@/components/list/SearchBar.vue'
+import type { ResolvedField } from '@/components/list/types'
+import {
+  canActivate,
+  canDeactivate,
+  canDelete,
+  codeEditable,
+  statusSearchField,
+  useDataStatusActions,
+  type DataStatus,
+} from '@/components/status/dataStatus'
 import { LOCALES, type AppLocale } from '@/locales'
 import { useDictStore } from '@/stores/dict'
 import { fieldErrorsOf, showError, showSuccess } from '@/utils/feedback'
+
+const SEARCH_FIELDS: ResolvedField[] = [
+  { key: 'keyword', label: 'dictConfig.keyword', type: 'text', visible: true },
+  { ...statusSearchField(), visible: true },
+]
 
 const props = defineProps<{ dict: DictView }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -16,6 +32,22 @@ const { t, locale } = useI18n()
 const dictStore = useDictStore()
 
 const rows = ref<BusinessValueView[]>([])
+const query = reactive<{ keyword?: string; status?: DataStatus }>({})
+const applied = ref<{ keyword?: string; status?: DataStatus }>({})
+const shown = computed(() => {
+  const keyword = applied.value.keyword?.trim().toLowerCase()
+  const status = applied.value.status
+  return rows.value.filter(
+    (r) =>
+      (!keyword || [r.code, ...Object.values(r.names)].some((s) => s.toLowerCase().includes(keyword))) &&
+      (!status || r.status === status),
+  )
+})
+function resetSearch() {
+  query.keyword = undefined
+  query.status = undefined
+  applied.value = {}
+}
 const selected = ref<BusinessValueView[]>([])
 const dialog = ref(false)
 const editing = ref<BusinessValueView | null>(null)
@@ -93,11 +125,25 @@ async function remove(row: BusinessValueView) {
 const nameOf = (row: BusinessValueView) =>
   row.names[locale.value as AppLocale] || Object.values(row.names).find((n) => n) || row.code
 
-watch(() => props.dict.code, load, { immediate: true })
+watch(
+  () => props.dict.code,
+  () => {
+    resetSearch()
+    load()
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
   <div>
+    <SearchBar
+      v-model="query"
+      :fields="SEARCH_FIELDS"
+      :settings="false"
+      @search="applied = { ...query }"
+      @reset="resetSearch"
+    />
     <div v-if="dict.canEdit" class="toolbar">
       <el-button type="primary" data-test="create" @click="open(null)">{{ t('common.create') }}</el-button>
       <el-button :disabled="selected.length === 0" @click="status.activate(selected.map((r) => r.id))">
@@ -107,7 +153,7 @@ watch(() => props.dict.code, load, { immediate: true })
         {{ t('common.batchDeactivate') }}
       </el-button>
     </div>
-    <el-table :data="rows" border @selection-change="(list: BusinessValueView[]) => (selected = list)">
+    <el-table :data="shown" border @selection-change="(list: BusinessValueView[]) => (selected = list)">
       <el-table-column v-if="dict.canEdit" type="selection" width="44" />
       <el-table-column prop="code" :label="t('dictConfig.code')" width="140" />
       <el-table-column :label="t('dictConfig.name')" min-width="160">
@@ -115,7 +161,7 @@ watch(() => props.dict.code, load, { immediate: true })
       </el-table-column>
       <el-table-column prop="sortOrder" :label="t('dictConfig.sortOrder')" width="90" />
       <el-table-column :label="t('common.status')" width="90">
-        <template #default="{ row }"><DataStatusTag :status="row.status" /></template>
+        <template #default="{ row }"><DataStatusTag :status="row.status" :missing="row.missing" /></template>
       </el-table-column>
       <el-table-column prop="remark" :label="t('dictConfig.remark')" show-overflow-tooltip />
       <el-table-column v-if="dict.canEdit" :label="t('common.actions')" width="200">

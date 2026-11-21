@@ -54,19 +54,19 @@ class DictionaryApiTests {
     @Test
     void 系统字典只能改显示名称_所有地方跟着变_名称留空就恢复默认() throws Exception {
         JsonNode values = body(call(VIEWER, get(MATERIAL_TYPE + "/system-values")), 200);
-        assertThat(values.findValuesAsString("value")).contains("RAW", "FINISHED");
-        assertThat(values.get(0).get("defaultNames").get("zh-CN").asString()).isEqualTo("原材料");
+        assertThat(values.findValuesAsString("value")).contains("PURCHASED", "PRODUCT");
+        assertThat(values.get(0).get("defaultNames").get("zh-CN").asString()).isEqualTo("产品");
 
         JsonNode saved = body(call(MANAGER, put(MATERIAL_TYPE + "/system-values").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"rows\":[{\"value\":\"FINISHED\",\"names\":{\"zh-CN\":\"产成品\"},\"version\":null}]}")), 200);
-        JsonNode finished = saved.valueStream().filter(v -> v.get("value").asString().equals("FINISHED")).findFirst()
+                .content("{\"rows\":[{\"value\":\"PRODUCT\",\"names\":{\"zh-CN\":\"产成品\"},\"version\":null}]}")), 200);
+        JsonNode finished = saved.valueStream().filter(v -> v.get("value").asString().equals("PRODUCT")).findFirst()
                 .orElseThrow();
         assertThat(finished.get("names").get("zh-CN").asString()).isEqualTo("产成品");
 
         JsonNode labels = body(call(VIEWER, get("/api/platform/dicts/labels")), 200);
-        assertThat(labels.get("masterdata.materialType").get("FINISHED").asString()).isEqualTo("产成品");
+        assertThat(labels.get("masterdata.materialType").get("PRODUCT").asString()).isEqualTo("产成品");
         JsonNode english = body(call(VIEWER, get("/api/platform/dicts/labels").header("Accept-Language", "en-US")), 200);
-        assertThat(english.get("masterdata.materialType").get("FINISHED").asString()).isEqualTo("Finished goods");
+        assertThat(english.get("masterdata.materialType").get("PRODUCT").asString()).isEqualTo("Product");
 
         // 不能新增值；没有编辑权限不能改
         assertThat(call(MANAGER, put(MATERIAL_TYPE + "/system-values").contentType(MediaType.APPLICATION_JSON)
@@ -77,9 +77,9 @@ class DictionaryApiTests {
 
         int version = finished.get("version").asInt();
         body(call(MANAGER, put(MATERIAL_TYPE + "/system-values").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"rows\":[{\"value\":\"FINISHED\",\"names\":{\"zh-CN\":\"\"},\"version\":" + version + "}]}")), 200);
+                .content("{\"rows\":[{\"value\":\"PRODUCT\",\"names\":{\"zh-CN\":\"\"},\"version\":" + version + "}]}")), 200);
         assertThat(body(call(VIEWER, get("/api/platform/dicts/labels")), 200).get("masterdata.materialType")
-                .get("FINISHED").asString()).isEqualTo("成品");
+                .get("PRODUCT").asString()).isEqualTo("产品");
     }
 
     @Test
@@ -107,10 +107,17 @@ class DictionaryApiTests {
     }
 
     @Test
-    void 名称至少填一种语言_编码不能重复() throws Exception {
+    void 名称启用前至少填一种语言_草稿可以先不填_编码不能重复() throws Exception {
         assertThat(body(call(MANAGER, post(REASON + "/values").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"code\":\"X1\",\"names\":{\"zh-CN\":\" \"}}")), 400).get("code").asString())
-                .isEqualTo("platform.dict.nameRequired");
+                .content("{\"code\":\"X1\",\"names\":{\"zh-CN\":\" \"},\"activate\":true}")), 400)
+                .get("fieldErrors").findValuesAsString("field")).containsExactly("names");
+        String draftCode = "D" + UUID.randomUUID().toString().substring(0, 6);
+        JsonNode draft = body(call(MANAGER, post(REASON + "/values").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"code\":\"%s\",\"names\":{}}".formatted(draftCode))), 201);
+        assertThat(draft.get("missing").valueStream().map(JsonNode::asString).toList()).containsExactly("names");
+        assertThat(body(call(MANAGER, post(REASON + "/values/activate").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"ids\":[" + draft.get("id").asLong() + "]}")), 400).get("code").asString())
+                .isEqualTo("platform.data.incompleteBatch");
         String code = "D" + UUID.randomUUID().toString().substring(0, 6);
         body(call(MANAGER, post(REASON + "/values").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"code\":\"%s\",\"names\":{\"zh-CN\":\"a\"}}".formatted(code))), 201);

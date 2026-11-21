@@ -10,7 +10,7 @@ import { userApi, type UserView } from '@/api/user'
 import { fieldErrorsOf, showError, showSuccess } from '@/utils/feedback'
 import { buildOrgTree } from '@/views/platform/org/orgTree'
 
-const props = defineProps<{ user: UserView | null; roles: RoleView[]; defaultOrgUnitId?: number | null }>()
+const props = defineProps<{ user: UserView | null; roles: RoleView[]; defaultOrgUnitId?: string | null }>()
 const visible = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ saved: [] }>()
 
@@ -30,8 +30,8 @@ const form = reactive({
   username: '',
   displayName: '',
   password: '',
-  orgUnitId: null as number | null,
-  roleIds: [] as number[],
+  orgUnitId: null as string | null,
+  roleIds: [] as string[],
   email: '',
   phone: '',
   enabled: true,

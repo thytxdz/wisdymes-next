@@ -10,13 +10,13 @@ vi.mock('@/api/viewSetting', () => ({
   viewSettingApi: { get: vi.fn().mockResolvedValue({}) },
 }))
 
-function org(id: number, code: string, name: string, parentId: number | null) {
+function org(id: string, code: string, name: string, parentId: string | null) {
   return { id, code, name, parentId, sortOrder: 0, status: 'DRAFT' as const, remark: '', ext: {}, version: 0, updatedBy: 'admin', updatedAt: '2026-11-09T08:00:00Z' }
 }
 
 vi.mock('@/api/orgUnit', () => ({
   orgUnitApi: {
-    list: vi.fn().mockResolvedValue([org(1, 'F1', '一号工厂', null), org(2, 'MFG', '制造部', 1)]),
+    list: vi.fn().mockResolvedValue([org('1', 'F1', '一号工厂', null), org('2', 'MFG', '制造部', '1')]),
   },
 }))
 

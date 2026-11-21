@@ -1,5 +1,7 @@
 package com.wisdytech.mes.masterdata;
 
+import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -9,4 +11,16 @@ public interface MaterialCatalog {
 
     /** 按物料编码查找，已删除的物料查不到。草稿和停用的也能查到（用于显示历史数据），引用前要检查状态。 */
     Optional<MaterialInfo> findByCode(String code);
+
+    /**
+     * 这个物料可以用的单位（单据里选单位时用）：基本单位、和基本单位同类别的单位、物料自己换算过的单位。
+     * 物料不存在时返回 404 错误。
+     */
+    List<String> convertibleUnits(String materialCode);
+
+    /**
+     * 把某个单位的数量换算成基本单位的数量（2026-11-17 决策：单据同时保存"填的数量和单位"和"基本单位数量"）。
+     * 换算不了时抛出 400 错误。结果保留足够的精度，显示时再按单位的小数位数四舍五入。
+     */
+    BigDecimal toBaseQuantity(String materialCode, BigDecimal quantity, String unit);
 }

@@ -16,20 +16,20 @@ export interface OrgFilter {
 export function buildOrgTree(list: OrgUnitView[], filter: OrgFilter = {}): OrgNode[] {
   const keyword = filter.keyword?.trim().toLowerCase()
   const matches = (o: OrgUnitView) =>
-    (!keyword || o.code.toLowerCase().includes(keyword) || o.name.toLowerCase().includes(keyword)) &&
+    (!keyword || o.code.toLowerCase().includes(keyword) || (o.name ?? '').toLowerCase().includes(keyword)) &&
     (!filter.status || o.status === filter.status)
 
   const byId = new Map(list.map((o) => [o.id, o]))
-  const keep = new Set<number>()
+  const keep = new Set<string>()
   for (const o of list) {
     if (!matches(o)) continue
     // 自己和所有上级都留下；碰到已经留下的就不用再往上找
-    for (let cur: OrgUnitView | undefined = o; cur && !keep.has(cur.id); cur = byId.get(cur.parentId ?? -1)) {
+    for (let cur: OrgUnitView | undefined = o; cur && !keep.has(cur.id); cur = byId.get(cur.parentId ?? '')) {
       keep.add(cur.id)
     }
   }
 
-  const nodes = new Map<number, OrgNode>()
+  const nodes = new Map<string, OrgNode>()
   for (const o of list) if (keep.has(o.id)) nodes.set(o.id, { ...o })
   const roots: OrgNode[] = []
   for (const node of nodes.values()) {
@@ -41,7 +41,7 @@ export function buildOrgTree(list: OrgUnitView[], filter: OrgFilter = {}): OrgNo
 }
 
 /** 一个组织和它全部下级的 ID。编辑时，这些都不能选作新的上级。 */
-export function subtreeIds(list: OrgUnitView[], rootId: number): Set<number> {
+export function subtreeIds(list: OrgUnitView[], rootId: string): Set<string> {
   const ids = new Set([rootId])
   let added = true
   while (added) {

@@ -58,7 +58,7 @@ const tree = computed(() => buildOrgTree(all.value, applied.value))
 const settingsVisible = ref(false)
 const formVisible = ref(false)
 const editing = ref<OrgUnitView | null>(null)
-const newParentId = ref<number | null>(null)
+const newParentId = ref<string | null>(null)
 const selected = ref<OrgUnitView[]>([])
 const status = useDataStatusActions(orgUnitApi, () => load())
 
@@ -157,7 +157,7 @@ onMounted(async () => {
       @column-width="view.changeColumnWidth"
       @selection="(rows) => (selected = rows)"
     >
-      <template #cell-status="{ row }"><DataStatusTag :status="row.status" /></template>
+      <template #cell-status="{ row }"><DataStatusTag :status="row.status" :missing="row.missing" /></template>
       <template #cell-updatedAt="{ row }">{{ d(new Date(row.updatedAt), 'long') }}</template>
       <template v-if="canCreate || canEdit || canDeleteAny" #actions="{ row }">
         <el-button v-if="canCreate" link type="primary" data-test="create-child" @click="openCreate(row)">

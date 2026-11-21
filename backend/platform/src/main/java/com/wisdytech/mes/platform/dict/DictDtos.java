@@ -51,12 +51,14 @@ final class DictDtos {
                           Integer version) {
     }
 
+    /** @param missing 启用前必填、但还没填的字段（草稿才可能有） */
     record BusinessValueView(long id, String code, Map<String, String> names, int sortOrder, DataStatus status,
-                             String remark, int version, String updatedBy, OffsetDateTime updatedAt) {
+                             List<String> missing, String remark, int version, String updatedBy,
+                             OffsetDateTime updatedAt) {
     }
 
     /**
-     * @param names    各语言的名称，至少要填一种
+     * @param names    各语言的名称；启用前至少要填一种（草稿可以先不填）
      * @param activate 为真时"保存并启用"，否则是草稿
      */
     record CreateBusinessValue(

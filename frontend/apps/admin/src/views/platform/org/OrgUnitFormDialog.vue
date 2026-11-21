@@ -12,7 +12,7 @@ const props = defineProps<{
   /** 正在编辑的组织；新建时为 null */
   org: OrgUnitView | null
   /** 新建下级时预先选好的上级 */
-  parentId: number | null
+  parentId: string | null
   /** 全部组织，用来选上级 */
   all: OrgUnitView[]
 }>()
@@ -28,14 +28,14 @@ const errors = ref<Record<string, string>>({})
 const form = reactive({
   code: '',
   name: '',
-  parentId: null as number | null,
+  parentId: null as string | null,
   sortOrder: 0,
   remark: '',
 })
 
 /** 可选的上级：编辑时去掉自己和自己的下级 */
 const parentOptions = computed<OrgNode[]>(() => {
-  const excluded = props.org ? subtreeIds(props.all, props.org.id) : new Set<number>()
+  const excluded = props.org ? subtreeIds(props.all, props.org.id) : new Set<string>()
   return buildOrgTree(props.all.filter((o) => !excluded.has(o.id)))
 })
 

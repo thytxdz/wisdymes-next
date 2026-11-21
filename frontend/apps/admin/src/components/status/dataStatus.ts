@@ -24,15 +24,15 @@ export const canDeactivate = (status: DataStatus) => status === 'ACTIVE'
 export const codeEditable = (status: DataStatus | undefined) => status === undefined || status === 'DRAFT'
 
 interface StatusApi {
-  activate: (ids: number[]) => Promise<void>
-  deactivate: (ids: number[]) => Promise<void>
+  activate: (ids: string[]) => Promise<void>
+  deactivate: (ids: string[]) => Promise<void>
 }
 
 /** 启用、停用（单条和批量）。停用前先确认；成功后调用 reload 刷新列表。 */
 export function useDataStatusActions(api: StatusApi, reload: () => void) {
   const t = i18n.global.t
 
-  async function activate(ids: number[]) {
+  async function activate(ids: string[]) {
     if (ids.length === 0) return
     try {
       await api.activate(ids)
@@ -43,7 +43,7 @@ export function useDataStatusActions(api: StatusApi, reload: () => void) {
     }
   }
 
-  async function deactivate(ids: number[]) {
+  async function deactivate(ids: string[]) {
     if (ids.length === 0) return
     try {
       await ElMessageBox.confirm(t('common.deactivateConfirm', { count: ids.length }), t('common.confirmTitle'), {

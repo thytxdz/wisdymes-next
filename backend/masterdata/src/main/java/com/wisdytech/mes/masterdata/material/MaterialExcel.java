@@ -29,7 +29,7 @@ import java.util.function.Function;
  * 物料的 Excel 导入导出。
  * <p>
  * 列的顺序固定（见 {@link #FIELDS}），表头按用户语言显示。导入按列的位置读取，
- * 物料类型中英文写法都认。最后一列"状态"只在导出时有意义，导入时忽略：
+ * 物料组填编码。最后两列"物料类型"（由物料组带出）和"状态"只在导出时有意义，导入时忽略：
  * 新增的物料按导入时的选择保存为草稿或直接启用，已有物料的状态不变。
  * 导入时先校验全部行，有任何错误就整批不导入，并告诉用户每一行错在哪里。
  */
@@ -37,32 +37,34 @@ import java.util.function.Function;
 class MaterialExcel {
 
     /** Excel 的列，顺序就是文件里的列顺序。 */
-    static final List<String> FIELDS = List.of("code", "name", "spec", "type", "unit", "remark", "status");
-
-    private static final List<Locale> LABEL_LOCALES = List.of(Locale.SIMPLIFIED_CHINESE, Locale.ENGLISH);
+    static final List<String> FIELDS = List.of("code", "name", "spec", "group", "unit", "remark", "type", "status");
 
     private final MaterialService service;
     private final FileDecryptor decryptor;
     private final Validator validator;
     private final MessageSource messages;
     private final Dictionaries dictionaries;
+    private final MaterialGroups groups;
     private final int maxImportRows;
 
     MaterialExcel(MaterialService service, FileDecryptor decryptor, Validator validator, MessageSource messages,
-                  Dictionaries dictionaries, @Value("${wisdymes.excel.max-import-rows:5000}") int maxImportRows) {
+                  Dictionaries dictionaries, MaterialGroups groups,
+                  @Value("${wisdymes.excel.max-import-rows:5000}") int maxImportRows) {
         this.service = service;
         this.decryptor = decryptor;
         this.validator = validator;
         this.messages = messages;
         this.dictionaries = dictionaries;
+        this.groups = groups;
         this.maxImportRows = maxImportRows;
     }
 
     void export(List<MaterialView> materials, OutputStream out) throws IOException {
         Locale locale = LocaleContextHolder.getLocale();
         List<Function<MaterialView, ?>> values = List.of(
-                MaterialView::code, MaterialView::name, MaterialView::spec,
-                m -> dictionaries.label(MasterdataDictionaries.MATERIAL_TYPE, m.type().name()), MaterialView::unit, MaterialView::remark,
+                MaterialView::code, MaterialView::name, MaterialView::spec, MaterialView::groupCode,
+                MaterialView::unit, MaterialView::remark,
+                m -> m.type() == null ? null : dictionaries.label(MasterdataDictionaries.MATERIAL_TYPE, m.type().name()),
                 m -> text("platform.status." + m.status().name(), locale));
         List<ExcelColumn<MaterialView>> columns = new ArrayList<>();
         for (int i = 0; i < FIELDS.size(); i++) {
@@ -79,19 +81,29 @@ class MaterialExcel {
         Set<String> seenCodes = new HashSet<>();
         for (ExcelRow row : rows) {
             List<String> rowErrors = new ArrayList<>();
-            MaterialType type = parseType(row.cell(3));
-            if (type == null && !row.cell(3).isEmpty()) {
-                rowErrors.add(fieldLabel("type", locale) + ": "
-                        + text("masterdata.material.import.badType", locale, row.cell(3)));
+            Long groupId = row.cell(3).isEmpty() ? null : groups.idByCode(row.cell(3)).orElse(null);
+            if (groupId == null && !row.cell(3).isEmpty()) {
+                rowErrors.add(fieldLabel("group", locale) + ": "
+                        + text("masterdata.material.import.badGroup", locale, row.cell(3)));
             }
-            CreateMaterial material = new CreateMaterial(row.cell(0), row.cell(1), row.cell(2), type,
-                    row.cell(4), row.cell(5), null, activate);
+            CreateMaterial material = new CreateMaterial(row.cell(0), row.cell(1), row.cell(2), groupId,
+                    row.cell(4), null, null, null, null, row.cell(5), null, activate);
             validator.validate(material).stream()
-                    // 类型填错时上面已经报过了，不再重复报"不能为空"
-                    .filter(v -> !(v.getPropertyPath().toString().equals("type") && !row.cell(3).isEmpty()))
                     .sorted(Comparator.comparing(v -> FIELDS.indexOf(v.getPropertyPath().toString())))
                     .map(v -> fieldLabel(v.getPropertyPath().toString(), locale) + ": " + v.getMessage())
                     .forEach(rowErrors::add);
+            if (activate) {
+                // 导入并启用：新物料直接是启用状态，启用前必填的字段都要有
+                Material check = new Material();
+                check.setName(material.name().isBlank() ? null : material.name());
+                check.setGroupId(groupId);
+                check.setUnit(material.unit().isBlank() ? null : material.unit());
+                String required = text("platform.data.requiredToActivate", locale);
+                MaterialService.completeness(check).missing().stream()
+                        // 物料组填错时上面已经报过了，不再重复报"启用前必须填写"
+                        .filter(m -> !(m.field().equals("group") && !row.cell(3).isEmpty()))
+                        .forEach(m -> rowErrors.add(fieldLabel(m.field(), locale) + ": " + required));
+            }
             if (!material.code().isEmpty() && !seenCodes.add(material.code())) {
                 rowErrors.add(text("masterdata.material.import.duplicateInFile", locale, material.code()));
             }
@@ -110,29 +122,6 @@ class MaterialExcel {
     private String fieldLabel(String field, Locale locale) {
         return text("masterdata.material.field." + field, locale);
     }
-
-    /** 代码里的默认名称（导入时中英文默认名称都认） */
-    private String typeLabel(MaterialType type, Locale locale) {
-        return text("dict.value." + MasterdataDictionaries.MATERIAL_TYPE + "." + type.name(), locale);
-    }
-
-
-    /** 认编码（RAW）、中英文默认名称（原材料、Raw material），以及客户在字典配置里改过的名称。 */
-    private MaterialType parseType(String cell) {
-        for (MaterialType type : MaterialType.values()) {
-            if (type.name().equalsIgnoreCase(cell)
-                    || dictionaries.label(MasterdataDictionaries.MATERIAL_TYPE, type.name()).equalsIgnoreCase(cell)) {
-                return type;
-            }
-            for (Locale locale : LABEL_LOCALES) {
-                if (typeLabel(type, locale).equalsIgnoreCase(cell)) {
-                    return type;
-                }
-            }
-        }
-        return null;
-    }
-
 
     private String text(String code, Locale locale, Object... args) {
         return messages.getMessage(code, args, code, locale);

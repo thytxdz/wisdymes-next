@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -26,13 +27,13 @@ final class OrgUnitDtos {
      * 组织一般只有几十到几百个，一次全部返回。
      */
     record OrgUnitView(long id, String code, String name, Long parentId, int sortOrder, DataStatus status,
-                       String remark, Map<String, Object> ext, int version, String updatedBy,
+                       List<String> missing, String remark, Map<String, Object> ext, int version, String updatedBy,
                        OffsetDateTime updatedAt) {
 
         static OrgUnitView of(OrgUnit o) {
             return new OrgUnitView(o.getId(), o.getCode(), o.getName(), o.getParentId(), o.getSortOrder(),
-                    o.getStatus(), o.getRemark(), o.getExt(), o.getVersion(),
-                    o.getUpdatedBy(), o.getUpdatedAt());
+                    o.getStatus(), OrgUnitService.completeness(o).missingFields(), o.getRemark(), o.getExt(),
+                    o.getVersion(), o.getUpdatedBy(), o.getUpdatedAt());
         }
     }
 
@@ -43,7 +44,7 @@ final class OrgUnitDtos {
      */
     record CreateOrgUnit(
             @NotBlank @Size(max = 64) @Pattern(regexp = CODE_PATTERN, message = "{platform.org.codeInvalid}") String code,
-            @NotBlank @Size(max = 200) String name,
+            @Size(max = 200) String name,
             Long parentId,
             @Min(0) @Max(99999) Integer sortOrder,
             @Size(max = 500) String remark,
@@ -57,7 +58,7 @@ final class OrgUnitDtos {
      */
     record UpdateOrgUnit(
             @NotBlank @Size(max = 64) @Pattern(regexp = CODE_PATTERN, message = "{platform.org.codeInvalid}") String code,
-            @NotBlank @Size(max = 200) String name,
+            @Size(max = 200) String name,
             Long parentId,
             @NotNull @Min(0) @Max(99999) Integer sortOrder,
             @Size(max = 500) String remark,

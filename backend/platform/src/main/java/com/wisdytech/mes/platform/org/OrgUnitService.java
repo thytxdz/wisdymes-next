@@ -3,6 +3,7 @@ package com.wisdytech.mes.platform.org;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.wisdytech.mes.platform.AuditLog;
 import com.wisdytech.mes.platform.BusinessException;
+import com.wisdytech.mes.platform.data.Completeness;
 import com.wisdytech.mes.platform.data.DataStatus;
 import com.wisdytech.mes.platform.org.OrgUnitDtos.CreateOrgUnit;
 import com.wisdytech.mes.platform.org.OrgUnitDtos.OrgUnitView;
@@ -73,6 +74,7 @@ class OrgUnitService {
         org.setSortOrder(request.sortOrder() == null ? 0 : request.sortOrder());
         org.setStatus(status);
         apply(org, request.name(), request.remark(), request.ext());
+        completeness(org).requireIfNotDraft(status);
         try {
             mapper.insert(org);
         } catch (DuplicateKeyException e) {
@@ -106,6 +108,7 @@ class OrgUnitService {
         org.setParentId(request.parentId());
         org.setSortOrder(request.sortOrder());
         apply(org, request.name(), request.remark(), request.ext());
+        completeness(org).requireIfNotDraft(org.getStatus());
         try {
             if (mapper.updateById(org) == 0) {
                 throw BusinessException.staleVersion();
@@ -137,6 +140,9 @@ class OrgUnitService {
         Map<Long, OrgUnit> all = loadAll();
         List<OrgUnit> targets = targets(ids, all);
         targets.sort(Comparator.comparingInt(o -> depth(o, all)));
+        Completeness.Batch batch = Completeness.batch();
+        targets.forEach(o -> batch.add(o.getCode(), completeness(o)));
+        batch.orThrow();
         for (OrgUnit org : targets) {
             if (org.getStatus() == DataStatus.ACTIVE) {
                 continue;
@@ -165,6 +171,11 @@ class OrgUnitService {
             }
             changeStatus(org, next);
         }
+    }
+
+    /** 启用前必填的字段（2026-11-17 决策）：草稿可以先空着，启用时必须填全。 */
+    static Completeness completeness(OrgUnit o) {
+        return Completeness.check().require("name", "platform.org.field.name", o.getName());
     }
 
     private void changeStatus(OrgUnit org, DataStatus next) {
@@ -253,7 +264,7 @@ class OrgUnitService {
     }
 
     private static void apply(OrgUnit org, String name, String remark, Map<String, Object> ext) {
-        org.setName(name.strip());
+        org.setName(StringUtils.hasText(name) ? name.strip() : null);
         org.setRemark(StringUtils.hasText(remark) ? remark.strip() : null);
         org.setExt(ext == null ? Map.of() : ext);
     }

@@ -24,7 +24,8 @@ export function setUnauthenticatedHandler(handler: (code: string) => void) {
   onUnauthenticated = handler
 }
 
-type Query = Record<string, string | number | boolean | undefined | null>
+/** 查询参数。数组按同一个参数名重复传（types=A&types=B），后端用 List 接收 */
+type Query = Record<string, string | number | boolean | undefined | null | readonly (string | number)[]>
 
 interface RequestOptions {
   query?: Query
@@ -42,7 +43,8 @@ function xsrfToken(): string | undefined {
 function buildUrl(path: string, query?: Query): string {
   const params = new URLSearchParams()
   for (const [key, value] of Object.entries(query ?? {})) {
-    if (value !== undefined && value !== null && value !== '') params.append(key, String(value))
+    if (Array.isArray(value)) value.forEach((v) => params.append(key, String(v)))
+    else if (value !== undefined && value !== null && value !== '') params.append(key, String(value))
   }
   const text = params.toString()
   return text ? `${path}?${text}` : path

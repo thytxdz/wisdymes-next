@@ -186,7 +186,7 @@ class OrgUnitApiTests {
         MockHttpServletResponse invalid = call(MANAGER, post(URL).contentType(MediaType.APPLICATION_JSON).content("""
                 {"code":"含 空格","name":"","sortOrder":-1}"""));
         assertThat(body(invalid, 400).get("fieldErrors").findValuesAsString("field"))
-                .containsExactlyInAnyOrder("code", "name", "sortOrder");
+                .containsExactlyInAnyOrder("code", "sortOrder");
 
         MockHttpServletResponse forbidden = call(VIEWER, post(URL).contentType(MediaType.APPLICATION_JSON)
                 .content(createBody(newCode(), null, "部门")));

@@ -17,10 +17,15 @@ import java.util.regex.Pattern;
  * {@link PermissionGroup}。界面名称的翻译键：字典 {@code dict.name.<编码>}、说明 {@code dict.hint.<编码>}、
  * 系统字典值的默认名称 {@code dict.value.<编码>.<值>}。漏写时 {@code DictionaryApiTests} 会失败。
  *
- * @param code   编码，格式 {@code 模块.名称}，例如 {@code eq.stopReason}
- * @param values 系统字典的值（按显示顺序）；业务字典传空列表
+ * <p>
+ * 业务字典可以声明<b>初始值</b>（2026-11-17）：第一次启动时如果这个字典还一个值都没有（包括删除过的），
+ * 就按初始值建好并启用，名称取翻译键 {@code dict.value.<编码>.<值>}；之后完全由客户维护，删掉的不会再冒出来。
+ *
+ * @param code          编码，格式 {@code 模块.名称}，例如 {@code eq.stopReason}
+ * @param values        系统字典的值（按显示顺序）；业务字典传空列表
+ * @param initialValues 业务字典的初始值（按显示顺序）；系统字典传空列表
  */
-public record Dictionary(String code, Kind kind, List<String> values) {
+public record Dictionary(String code, Kind kind, List<String> values, List<String> initialValues) {
 
     public enum Kind { SYSTEM, BUSINESS }
 
@@ -33,15 +38,24 @@ public record Dictionary(String code, Kind kind, List<String> values) {
         if ((kind == Kind.SYSTEM) == values.isEmpty()) {
             throw new IllegalArgumentException("系统字典必须声明值，业务字典不能声明值：" + code);
         }
+        if (kind == Kind.SYSTEM && !initialValues.isEmpty()) {
+            throw new IllegalArgumentException("系统字典没有初始值：" + code);
+        }
         values = List.copyOf(values);
+        initialValues = List.copyOf(initialValues);
     }
 
     public static Dictionary system(String code, List<String> values) {
-        return new Dictionary(code, Kind.SYSTEM, values);
+        return new Dictionary(code, Kind.SYSTEM, values, List.of());
     }
 
     public static Dictionary business(String code) {
-        return new Dictionary(code, Kind.BUSINESS, List.of());
+        return new Dictionary(code, Kind.BUSINESS, List.of(), List.of());
+    }
+
+    /** 带初始值的业务字典：第一次启动时建好这些值（启用状态），之后由客户维护。 */
+    public static Dictionary business(String code, List<String> initialValues) {
+        return new Dictionary(code, Kind.BUSINESS, List.of(), initialValues);
     }
 
     public String module() {

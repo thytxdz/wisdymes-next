@@ -3,19 +3,48 @@
 // - 可以按语言改名称、隐藏、调整顺序、换上级模块；留空表示用默认值。
 //   菜单最多三级：页面可以移到任何模块下，二级模块只能移到别的一级模块下，一级模块不能移动。
 // - 隐藏只影响菜单和页面入口，不影响权限：别的页面照常能用这个功能的数据。
-// - 改过的行左边有标记；"恢复默认"删除选中行的定制；导出 / 导入用来把测试环境的配置搬到正式环境。
+// - 查询：按名称或编码、按状态（已隐藏 / 已定制 / 未保存）筛选，点"查询"才生效（边改边筛会让正在改的行消失）。
+//   符合条件的行连同它的上级模块一起显示并展开；清空条件恢复全部收起。
+// - 默认全部收起，展开 / 收起的状态在编辑和保存时保持不变（不用 default-expand-all：它会在数据每次变化时把所有行重新展开）。
+// - 改了还没保存的行有"未保存"标记；已经保存的定制不另加标记。"恢复默认"删除选中行的定制；导出 / 导入用来把测试环境的配置搬到正式环境。
 // - 行内编辑的权限规则：只有"编辑"权限能改；没有就是只读。保存时逐行检查版本，有一行被别人改过整批都不保存。
-import { ElMessageBox } from 'element-plus'
-import { computed, onMounted, ref } from 'vue'
+import { ElMessageBox, type TableInstance } from 'element-plus'
+import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { menuOverrideApi, type MenuOverride } from '@/api/menuOverride'
+import SearchBar from '@/components/list/SearchBar.vue'
+import type { ResolvedField } from '@/components/list/types'
 import { MENU, walkMenu } from '@/layouts/menu'
 import { canMoveTo } from '@/layouts/resolveMenu'
 import { i18n } from '@/locales'
 import { useMenuStore } from '@/stores/menu'
 import { useSessionStore } from '@/stores/session'
 import { showError, showSuccess } from '@/utils/feedback'
-import { buildRows, flatten, isCustomized, isDirty, toPayload, type EditableMenuRow } from './menuRows'
+import {
+  buildRows,
+  filterRows,
+  flatten,
+  isCustomized,
+  isDirty,
+  toPayload,
+  type EditableMenuRow,
+} from './menuRows'
+
+type MenuState = 'hidden' | 'customized' | 'unsaved'
+const SEARCH_FIELDS: ResolvedField[] = [
+  { key: 'keyword', label: 'menuCustom.keyword', type: 'text', visible: true, width: 200 },
+  {
+    key: 'state',
+    label: 'menuCustom.state',
+    type: 'select',
+    visible: true,
+    options: [
+      { value: 'hidden', label: 'menuCustom.stateHidden' },
+      { value: 'customized', label: 'menuCustom.customized' },
+      { value: 'unsaved', label: 'menuCustom.unsaved' },
+    ],
+  },
+]
 
 const { t } = useI18n()
 const session = useSessionStore()
@@ -29,6 +58,9 @@ const original = ref(new Map<string, EditableMenuRow>())
 const selected = ref<EditableMenuRow[]>([])
 const saving = ref(false)
 const fileInput = ref<HTMLInputElement>()
+const table = ref<TableInstance>()
+const query = reactive<{ keyword?: string; state?: MenuState }>({})
+const visibleRows = ref<EditableMenuRow[]>([])
 
 const dirty = computed(() => flatten(rows.value).filter((r) => isDirty(r, original.value.get(r.key))))
 const entries = walkMenu(MENU)
@@ -47,6 +79,35 @@ function groupOptions(row: EditableMenuRow) {
   return entries.filter((e) => canMoveTo(self, e)).map((e) => ({ value: e.node.key, label: groupPath(e.node.key) }))
 }
 
+function matcher(): ((row: EditableMenuRow) => boolean) | null {
+  const keyword = query.keyword?.trim().toLowerCase()
+  const state = query.state
+  if (!keyword && !state) return null
+  return (row) =>
+    (!keyword || [t(row.defaultTitle), row.zh, row.en, row.key].some((s) => s.toLowerCase().includes(keyword))) &&
+    (!state ||
+      (state === 'hidden' && row.hidden) ||
+      (state === 'customized' && isCustomized(row)) ||
+      (state === 'unsaved' && isDirty(row, original.value.get(row.key))))
+}
+
+/** 按查询条件重新筛选。点"查询"/"重置"时调用；changeExpansion 为 false 时（保存后重新筛选）不动展开状态 */
+async function search(changeExpansion = true) {
+  const { roots, expand } = filterRows(rows.value, matcher())
+  visibleRows.value = roots
+  if (!changeExpansion) return
+  await nextTick()
+  for (const row of flatten(rows.value)) {
+    if (row.kind === 'group') table.value?.toggleRowExpansion(row, expand.has(row.key))
+  }
+}
+
+function resetSearch() {
+  query.keyword = undefined
+  query.state = undefined
+  search()
+}
+
 /** 某种语言下代码里的默认名称（输入框为空时作为提示显示） */
 const defaultIn = (key: string, locale: 'zh-CN' | 'en-US') => i18n.global.t(key, {}, { locale })
 
@@ -54,6 +115,7 @@ function apply(list: MenuOverride[]) {
   const overrides = new Map(list.map((o) => [o.menuKey, o]))
   rows.value = buildRows(MENU, overrides)
   original.value = new Map(flatten(buildRows(MENU, overrides)).map((r) => [r.key, r]))
+  search(false)
   menuStore.apply(list)
 }
 
@@ -123,6 +185,7 @@ onMounted(load)
 <template>
   <el-card>
     <el-alert type="info" :closable="false" :title="t('menuCustom.hint')" class="note" />
+    <SearchBar v-model="query" :fields="SEARCH_FIELDS" :settings="false" @search="search()" @reset="resetSearch" />
     <div class="toolbar">
       <template v-if="canEdit">
         <el-button type="primary" :disabled="dirty.length === 0" :loading="saving" data-test="save" @click="save">
@@ -144,11 +207,11 @@ onMounted(load)
       </template>
     </div>
     <el-table
-      :data="rows"
+      ref="table"
+      :data="visibleRows"
       row-key="key"
       border
-      default-expand-all
-      :tree-props="{ children: 'children' }"
+      :tree-props="{ children: 'shown' }"
       @selection-change="(list: EditableMenuRow[]) => (selected = list)"
     >
       <el-table-column v-if="canEdit" type="selection" width="44" />
@@ -158,7 +221,6 @@ onMounted(load)
           <el-tag v-if="isDirty(row, original.get(row.key))" size="small" type="warning" class="tag">
             {{ t('menuCustom.unsaved') }}
           </el-tag>
-          <el-tag v-else-if="isCustomized(row)" size="small" class="tag">{{ t('menuCustom.customized') }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column :label="t('menuCustom.titleZh')" min-width="160">

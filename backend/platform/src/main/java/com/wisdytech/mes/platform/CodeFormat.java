@@ -30,7 +30,7 @@ public record CodeFormat(String dayStart, List<Segment> segments) {
      *
      * @param separator 这一段后面的分隔符：- _ . / 或者不加（最后一段的分隔符不会出现）
      */
-    public record Segment(SegmentType type, String text, String pattern, Integer length, Long start, Reset reset,
+    public record Segment(SegmentType type, String text, String pattern, Integer length, Integer start, Reset reset,
                           String separator) {
 
         public static Segment text(String text) {
@@ -41,7 +41,7 @@ public record CodeFormat(String dayStart, List<Segment> segments) {
             return new Segment(SegmentType.DATE, null, pattern, null, null, null, "");
         }
 
-        public static Segment serial(int length, long start, Reset reset) {
+        public static Segment serial(int length, int start, Reset reset) {
             return new Segment(SegmentType.SERIAL, null, null, length, start, reset, "");
         }
 

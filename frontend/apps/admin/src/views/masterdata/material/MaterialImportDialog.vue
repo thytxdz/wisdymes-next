@@ -4,7 +4,10 @@ import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { materialApi, type ImportResult } from '@/api/material'
 import { showError, showSuccess } from '@/utils/feedback'
+import { SCOPES, type MaterialScope } from './materialScope'
 
+const props = withDefaults(defineProps<{ scope?: MaterialScope }>(), { scope: 'material' })
+const p = SCOPES[props.scope].i18n
 const visible = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ imported: [] }>()
 
@@ -36,7 +39,7 @@ async function upload(event: Event) {
   try {
     result.value = await materialApi.importExcel(file, activateNew.value)
     if (result.value.errors.length === 0) {
-      showSuccess(t('material.import.done', { created: result.value.created, updated: result.value.updated }))
+      showSuccess(t(`${p}.import.done`, { created: result.value.created, updated: result.value.updated }))
       emit('imported')
     }
   } catch (error) {
@@ -48,20 +51,20 @@ async function upload(event: Event) {
 </script>
 
 <template>
-  <el-dialog v-model="visible" :title="t('material.import.title')" width="600px">
+  <el-dialog v-model="visible" :title="t(`${p}.import.title`)" width="600px">
     <ol class="steps">
       <li>
-        {{ t('material.import.step1') }}
-        <el-button link type="primary" @click="downloadTemplate">{{ t('material.import.template') }}</el-button>
+        {{ t(`${p}.import.step1`) }}
+        <el-button link type="primary" @click="downloadTemplate">{{ t(`${p}.import.template`) }}</el-button>
       </li>
-      <li>{{ t('material.import.step2') }}</li>
+      <li>{{ t(`${p}.import.step2`) }}</li>
     </ol>
     <el-checkbox v-model="activateNew" class="activate" data-test="activate-new">
-      {{ t('material.import.activateNew') }}
+      {{ t(`${p}.import.activateNew`) }}
     </el-checkbox>
     <input ref="fileInput" type="file" accept=".xlsx" hidden @change="upload" />
     <el-button type="primary" :loading="uploading" @click="fileInput?.click()">
-      {{ t('material.import.choose') }}
+      {{ t(`${p}.import.choose`) }}
     </el-button>
 
     <el-alert
@@ -69,10 +72,10 @@ async function upload(event: Event) {
       class="result"
       type="success"
       :closable="false"
-      :title="t('material.import.done', { created: result.created, updated: result.updated })"
+      :title="t(`${p}.import.done`, { created: result.created, updated: result.updated })"
     />
     <el-alert v-if="result && result.errors.length > 0" class="result" type="error" :closable="false">
-      <template #title>{{ t('material.import.failed') }}</template>
+      <template #title>{{ t(`${p}.import.failed`) }}</template>
       <ul class="errors">
         <li v-for="(error, i) in result.errors" :key="i">{{ error }}</li>
       </ul>

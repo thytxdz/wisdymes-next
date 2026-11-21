@@ -1,11 +1,16 @@
 <script setup lang="ts">
 // 系统字典的值：行内编辑各语言的显示名称，留空表示用默认名称。改完点"保存"一次提交改过的行。
-import { computed, ref, watch } from 'vue'
+// 查询栏按值或名称筛选（点"查询"生效），隐藏的行改过也照样保存。
+import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { dictApi, type DictView, type SystemValueView } from '@/api/dict'
+import SearchBar from '@/components/list/SearchBar.vue'
+import type { ResolvedField } from '@/components/list/types'
 import { LOCALES } from '@/locales'
 import { useDictStore } from '@/stores/dict'
 import { showError, showSuccess } from '@/utils/feedback'
+
+const SEARCH_FIELDS: ResolvedField[] = [{ key: 'keyword', label: 'dictConfig.keyword', type: 'text', visible: true }]
 
 const props = defineProps<{ dict: DictView }>()
 const { t } = useI18n()
@@ -16,6 +21,20 @@ interface Row extends SystemValueView {
 }
 const rows = ref<Row[]>([])
 const saving = ref(false)
+const query = reactive<{ keyword?: string }>({})
+const applied = ref<string>('')
+const shown = computed(() => {
+  const keyword = applied.value
+  if (!keyword) return rows.value
+  return rows.value.filter((r) =>
+    [r.value, ...Object.values(r.defaultNames), ...Object.values(r.edit)].some((s) => s?.toLowerCase().includes(keyword)),
+  )
+})
+const search = () => (applied.value = query.keyword?.trim().toLowerCase() ?? '')
+function resetSearch() {
+  query.keyword = undefined
+  search()
+}
 const dirty = computed(() =>
   rows.value.filter((r) => LOCALES.some((l) => (r.edit[l.value] ?? '').trim() !== (r.names[l.value] ?? ''))),
 )
@@ -50,18 +69,26 @@ async function save() {
   }
 }
 
-watch(() => props.dict.code, load, { immediate: true })
+watch(
+  () => props.dict.code,
+  () => {
+    resetSearch()
+    load()
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
   <div>
+    <SearchBar v-model="query" :fields="SEARCH_FIELDS" :settings="false" @search="search" @reset="resetSearch" />
     <div v-if="dict.canEdit" class="toolbar">
       <el-button type="primary" :disabled="dirty.length === 0" :loading="saving" data-test="save" @click="save">
         {{ t('menuCustom.save', { count: dirty.length }) }}
       </el-button>
       <el-button :disabled="dirty.length === 0" @click="load">{{ t('menuCustom.discard') }}</el-button>
     </div>
-    <el-table :data="rows" border>
+    <el-table :data="shown" border>
       <el-table-column prop="value" :label="t('dictConfig.value')" width="160" />
       <el-table-column v-for="l in LOCALES" :key="l.value" :label="t('dictConfig.nameIn', { language: l.label })">
         <template #default="{ row }">

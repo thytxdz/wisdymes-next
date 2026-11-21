@@ -1,11 +1,11 @@
 <script setup lang="ts">
-// 物料列表页：列表页的样板。
+// 物料列表页：列表页的样板。"产品"和"物料"两个页面都用它（scope 区分，见 materialScope.ts）。
 // 页面只声明"有哪些查询条件、有哪些列"，查询栏、表格和"设置"弹窗由 components/list 里的公共组件生成；
 // 每个用户可以自己调整显示哪些条件和列、顺序、列宽和查询条件的初始值。新的列表页照着这个文件写。
 import { ElMessageBox } from 'element-plus'
 import { onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { MATERIAL_TYPES, materialApi, type MaterialSearch, type MaterialView } from '@/api/material'
+import { materialApi, type MaterialSearch, type MaterialView } from '@/api/material'
 import ListTable from '@/components/list/ListTable.vue'
 import SearchBar from '@/components/list/SearchBar.vue'
 import type { ListColumn, SearchField } from '@/components/list/types'
@@ -24,29 +24,38 @@ import { useSessionStore } from '@/stores/session'
 import { showError, showSuccess } from '@/utils/feedback'
 import MaterialFormDialog from './MaterialFormDialog.vue'
 import MaterialImportDialog from './MaterialImportDialog.vue'
+import { SCOPES, type MaterialScope } from './materialScope'
+
+const props = withDefaults(defineProps<{ scope?: MaterialScope }>(), { scope: 'material' })
+const scope = SCOPES[props.scope]
+const p = scope.i18n
 
 /** 查询条件。key 和后端接口的查询参数同名。 */
 const SEARCH_FIELDS: SearchField[] = [
-  { key: 'keyword', label: 'material.field.keyword', type: 'text' },
+  { key: 'keyword', label: `${p}.field.keyword`, type: 'text' },
   {
     key: 'type',
-    label: 'material.field.type',
+    label: `${p}.field.type`,
     type: 'select',
-    // 物料类型是系统字典：名称取自字典配置（客户可以改）
-    options: MATERIAL_TYPES.map((type) => ({ value: type, label: dictKey('masterdata.materialType', type) })),
+    // 物料类型是系统字典：名称取自字典配置（客户可以改）；只列这个页面管理的类型
+    options: scope.types.map((type) => ({ value: type, label: dictKey('masterdata.materialType', type) })),
   },
   statusSearchField(),
 ]
 
 /** 表格列。key 和后端返回的字段同名；visible: false 表示默认不显示，用户可以在"设置"里打开。 */
 const COLUMNS: ListColumn[] = [
-  { key: 'code', label: 'material.field.code', width: 150 },
-  { key: 'name', label: 'material.field.name', width: 200 },
-  { key: 'spec', label: 'material.field.spec', width: 150 },
-  { key: 'type', label: 'material.field.type', width: 120 },
-  { key: 'unit', label: 'material.field.unit', width: 90 },
+  { key: 'code', label: `${p}.field.code`, width: 150 },
+  { key: 'name', label: `${p}.field.name`, width: 200 },
+  { key: 'spec', label: `${p}.field.spec`, width: 150 },
+  { key: 'groupName', label: `${p}.field.group`, width: 140 },
+  { key: 'type', label: `${p}.field.type`, width: 100, visible: false },
+  { key: 'unit', label: `${p}.field.unit`, width: 90 },
+  { key: 'stockUnit', label: 'material.unit.stockUnit', width: 110, visible: false },
+  ...(scope.i18n === 'material' ? [{ key: 'suppliers', label: 'material.field.suppliers', width: 200, visible: false }] : []),
+  { key: 'bomUnit', label: 'material.unit.bomUnit', width: 110, visible: false },
   { key: 'status', label: 'common.status', width: 90 },
-  { key: 'remark', label: 'material.field.remark', width: 200, visible: false },
+  { key: 'remark', label: `${p}.field.remark`, width: 200, visible: false },
   { key: 'updatedBy', label: 'common.updatedBy', width: 110 },
   { key: 'updatedAt', label: 'common.updatedAt', width: 170 },
 ]
@@ -59,7 +68,7 @@ const canDeleteAny = session.can('masterdata.material.delete')
 const canImport = session.can('masterdata.material.import')
 const canExport = session.can('masterdata.material.export')
 
-const view = useViewSettings('masterdata.material.list', SEARCH_FIELDS, COLUMNS)
+const view = useViewSettings(scope.viewKey, SEARCH_FIELDS, COLUMNS)
 const query = reactive<MaterialSearch & Record<string, unknown>>({ page: 1, size: 20 })
 const rows = ref<MaterialView[]>([])
 const total = ref(0)
@@ -81,7 +90,7 @@ function applyDefaults() {
 async function load() {
   loading.value = true
   try {
-    const page = await materialApi.search(query)
+    const page = await materialApi.search({ ...query, types: scope.types })
     rows.value = page.items
     total.value = page.total
   } catch (error) {
@@ -113,7 +122,7 @@ function openEdit(row: MaterialView) {
 
 async function remove(row: MaterialView) {
   try {
-    await ElMessageBox.confirm(t('material.deleteConfirm', { code: row.code }), t('common.confirmTitle'), {
+    await ElMessageBox.confirm(t(`${p}.deleteConfirm`, { code: row.code }), t('common.confirmTitle'), {
       type: 'warning',
     })
   } catch {
@@ -130,7 +139,7 @@ async function remove(row: MaterialView) {
 
 async function exportExcel() {
   try {
-    await materialApi.exportExcel({ ...query, page: undefined, size: undefined })
+    await materialApi.exportExcel({ ...query, types: scope.types, page: undefined, size: undefined })
   } catch (error) {
     showError(error)
   }
@@ -186,8 +195,11 @@ onMounted(async () => {
       @column-width="view.changeColumnWidth"
       @selection="(rows) => (selected = rows)"
     >
-      <template #cell-type="{ row }">{{ t(dictKey('masterdata.materialType', row.type)) }}</template>
-      <template #cell-status="{ row }"><DataStatusTag :status="row.status" /></template>
+      <template #cell-type="{ row }">{{ row.type ? t(dictKey('masterdata.materialType', row.type)) : '' }}</template>
+      <template #cell-suppliers="{ row }">{{ row.suppliers.map((s: { name: string | null; code: string }) => s.name ?? s.code).join('、') }}</template>
+      <template #cell-stockUnit="{ row }">{{ row.stockUnit ?? row.unit ?? '' }}</template>
+      <template #cell-bomUnit="{ row }">{{ row.bomUnit ?? row.unit ?? '' }}</template>
+      <template #cell-status="{ row }"><DataStatusTag :status="row.status" :missing="row.missing" /></template>
       <template #cell-updatedAt="{ row }">{{ d(new Date(row.updatedAt), 'long') }}</template>
       <template v-if="canEdit || canDeleteAny" #actions="{ row }">
         <el-button v-if="canEdit" link type="primary" @click="openEdit(row)">{{ t('common.edit') }}</el-button>
@@ -233,8 +245,8 @@ onMounted(async () => {
       :save="view.save"
       :reset="view.reset"
     />
-    <MaterialFormDialog v-model="formVisible" :material="editing" @saved="load" />
-    <MaterialImportDialog v-model="importVisible" @imported="load" />
+    <MaterialFormDialog v-model="formVisible" :material="editing" :scope="props.scope" @saved="load" />
+    <MaterialImportDialog v-model="importVisible" :scope="props.scope" @imported="load" />
   </el-card>
 </template>
 

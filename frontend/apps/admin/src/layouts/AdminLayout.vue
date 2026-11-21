@@ -223,7 +223,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         </div>
       </el-header>
       <el-main class="main">
-        <router-view />
+        <!-- 按路由名称区分组件实例：产品和物料共用一个页面组件，切换时要重新创建 -->
+        <router-view v-slot="{ Component, route }">
+          <component :is="Component" :key="route.name" />
+        </router-view>
       </el-main>
     </el-container>
   </el-container>

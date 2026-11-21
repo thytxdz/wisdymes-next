@@ -8,7 +8,7 @@
 
 | 层 | 文件 | 作用 |
 |---|---|---|
-| 数据库 | `backend/masterdata/src/main/resources/db/migration/masterdata/V20261030_0005__create_material.sql` | 建表。标准列：主键、业务编码、业务字段、`ext`、`version`、`deleted`、四个审计字段；编码在未删除的数据里唯一 |
+| 数据库 | `backend/masterdata/src/main/resources/db/migration/masterdata/V20261030_0005__create_material.sql` | 建表。标准列：主键（新表写 `id bigint primary key default platform.next_id()`，即 TSID；物料表建得早，由后来的迁移改成同样的默认值）、业务编码、业务字段、`ext`、`version`、`deleted`、四个审计字段；编码在未删除的数据里唯一 |
 | 实体 | `masterdata/material/Material.java` | 继承 `AuditableEntity`；`@Version`、`@TableLogic`；`ext` 用 `JsonbMapTypeHandler`；可以清空的字段加 `updateStrategy = ALWAYS` |
 | 数据访问 | `masterdata/material/MaterialMapper.java` | 继承 `BaseMapper` 即可；复杂查询写 XML（参照 `platform` 的 `UserAccountMapper.xml`） |
 | 入参出参 | `masterdata/material/MaterialDtos.java` | 记录类型：查看、查询条件、新建、修改（带 `version`）、导入结果。校验注解写在这里，提示文字用 `{翻译键}` |
@@ -98,6 +98,20 @@
 | 对外接口 | 返回 `DataStatus`，引用方检查 `isReferenceable()`：只有启用的能被新数据引用 |
 | 前端 | `components/status/`：`DataStatusTag` 显示状态、`statusSearchField()` 查询条件、`useDataStatusActions` 启用停用；按钮按 `canDelete / canActivate / canDeactivate` 显示；新建弹窗两个按钮"保存为草稿 / 保存并启用"；编码只在草稿时可改（`codeEditable`） |
 
+### 启用前必填（2026-11-17）
+
+保存草稿时，除了**编码**和**树上的位置**（类型、上级），其他必填项可以先空着；启用时必须填全。照物料写：
+
+| 层 | 做法 |
+|---|---|
+| 数据库 | "启用前必填"的列允许为空，加约束 `check (status = 'DRAFT' or 列 is not null)`，不完整的数据不可能是启用状态 |
+| 实体 | 这些字段加 `updateStrategy = ALWAYS`（草稿可以清空） |
+| 入参 | 这些字段**不加** `@NotBlank` / `@NotNull`，只保留长度、格式、范围的校验（填了就要对） |
+| 业务规则 | 写一个静态方法 `completeness(实体)`，用 `platform.data.Completeness` 列出启用前必填的字段；新建、修改时 `requireIfNotDraft(状态)`（启用、停用的数据改完也必须完整）；批量启用用 `Completeness.batch()`，有一条不完整整批不启用 |
+| 出参 | 查看接口带 `missing`（还没填的字段名），前端显示"待补充" |
+| 导入 | 导入为草稿时可以不完整；导入并启用时每一行都要填全，按行号报错 |
+| 前端 | `DataStatusTag` 传 `:missing="row.missing"`；表单的星号照常显示，后端返回的字段错误显示在输入框下面 |
+
 ## 七、行内编辑：菜单定制
 
 字段少、要一次改很多行、像填表一样的数据用行内编辑（同一张表只用一种风格，默认是弹窗）。照菜单定制写：
@@ -125,7 +139,7 @@
 | 需要 | 在模块里声明 | 读取 | 翻译键 |
 |---|---|---|---|
 | 一组配置项 | `ConfigGroup` Bean（同时声明它的 `PermissionGroup`，例如 `<模块>.config`） | `SystemConfig` | `config.group/section/item/hint/option.*` |
-| 字典 | `Dictionary.system(...)` 或 `Dictionary.business(...)` Bean，加 `<模块>.dict` 权限 | `Dictionaries`；前端 `t(dictKey(...))` | `dict.name/hint.<编码>`、`dict.value.<编码>.<值>` |
+| 字典 | `Dictionary.system(...)` 或 `Dictionary.business(...)` Bean，加 `<模块>.dict` 权限；业务字典可以带初始值 `Dictionary.business(编码, List.of(...))`，名称写 `dict.value.<编码>.<值>`，第一次启动时建好 | `Dictionaries`；前端 `t(dictKey(...))` | `dict.name/hint.<编码>`、`dict.value.<编码>.<值>` |
 | 自动编号 | `CodeRule` Bean，加 `<模块>.codeRule` 权限 | `CodeGenerator.next(编码)` | `codeRule.name/hint.<编码>` |
 | 菜单 | 前端 `layouts/menu.ts` 加一项（`key` 定了不要改），放在一级模块或二级模块下（最多三级），路由 `meta.key` 一致 | — | `nav.*` |
 

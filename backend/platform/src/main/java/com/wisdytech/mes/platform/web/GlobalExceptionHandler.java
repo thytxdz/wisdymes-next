@@ -1,6 +1,7 @@
 package com.wisdytech.mes.platform.web;
 
 import com.wisdytech.mes.platform.BusinessException;
+import com.wisdytech.mes.platform.data.IncompleteException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -30,6 +31,24 @@ class GlobalExceptionHandler {
 
     GlobalExceptionHandler(ErrorMessages messages) {
         this.messages = messages;
+    }
+
+    /** 数据没有填完不能启用：单条时逐个字段提示，多条时在说明里逐条列出缺什么。 */
+    @ExceptionHandler
+    ResponseEntity<ApiError> incomplete(IncompleteException e) {
+        if ("platform.data.incomplete".equals(e.getCode())) {
+            String required = messages.text("platform.data.requiredToActivate");
+            List<ApiError.FieldError> fields = e.getRecords().getFirst().missing().stream()
+                    .map(m -> new ApiError.FieldError(m.field(), required)).toList();
+            ApiError base = messages.error(e.getCode());
+            return ResponseEntity.badRequest().body(new ApiError(base.code(), base.message(), fields));
+        }
+        String separator = messages.text("platform.data.listSeparator");
+        String details = e.getRecords().stream()
+                .map(r -> messages.error("platform.data.incompleteRecord", r.code(), String.join(separator,
+                        r.missing().stream().map(m -> messages.text(m.labelKey())).toList())).message())
+                .collect(java.util.stream.Collectors.joining(messages.text("platform.data.recordSeparator")));
+        return ResponseEntity.badRequest().body(messages.error(e.getCode(), e.getRecords().size(), details));
     }
 
     @ExceptionHandler

@@ -17,14 +17,14 @@ export const roleApi = {
   permissionTree: () => request<PermissionModule[]>('GET', '/api/platform/permissions'),
   list: () => request<RoleView[]>('GET', BASE),
   create: (body: CreateRole) => request<RoleView>('POST', BASE, { body }),
-  update: (id: number, body: UpdateRole) => request<RoleView>('PUT', `${BASE}/${id}`, { body }),
-  remove: (id: number) => request<void>('DELETE', `${BASE}/${id}`),
-  copy: (id: number, code: string, name: string) =>
+  update: (id: string, body: UpdateRole) => request<RoleView>('PUT', `${BASE}/${id}`, { body }),
+  remove: (id: string) => request<void>('DELETE', `${BASE}/${id}`),
+  copy: (id: string, code: string, name: string) =>
     request<RoleView>('POST', `${BASE}/${id}/copy`, { body: { code, name } }),
-  permissions: (id: number) => request<RolePermissionsView>('GET', `${BASE}/${id}/permissions`),
-  savePermissions: (id: number, permissions: string[], version: number) =>
+  permissions: (id: string) => request<RolePermissionsView>('GET', `${BASE}/${id}/permissions`),
+  savePermissions: (id: string, permissions: string[], version: number) =>
     request<RolePermissionsView>('PUT', `${BASE}/${id}/permissions`, { body: { permissions, version } }),
-  users: (id: number) => request<RoleUserView[]>('GET', `${BASE}/${id}/users`),
-  addUsers: (id: number, userIds: number[]) => request<void>('POST', `${BASE}/${id}/users`, { body: { userIds } }),
-  removeUser: (id: number, userId: number) => request<void>('DELETE', `${BASE}/${id}/users/${userId}`),
+  users: (id: string) => request<RoleUserView[]>('GET', `${BASE}/${id}/users`),
+  addUsers: (id: string, userIds: string[]) => request<void>('POST', `${BASE}/${id}/users`, { body: { userIds } }),
+  removeUser: (id: string, userId: string) => request<void>('DELETE', `${BASE}/${id}/users/${userId}`),
 }

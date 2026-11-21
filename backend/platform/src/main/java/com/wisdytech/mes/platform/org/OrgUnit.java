@@ -20,6 +20,7 @@ import java.util.Map;
 class OrgUnit extends AuditableEntity {
 
     private String code;
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String name;
     /** 上级组织，为空表示最顶层。移到最顶层时要能清空，所以加 ALWAYS */
     @TableField(updateStrategy = FieldStrategy.ALWAYS)

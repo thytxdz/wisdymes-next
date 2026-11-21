@@ -6,8 +6,8 @@ import { useI18n } from 'vue-i18n'
 import { orgUnitApi, type OrgUnitView } from '@/api/orgUnit'
 import { buildOrgTree } from '@/views/platform/org/orgTree'
 
-/** 选中的组织：null 表示全部，'unassigned' 表示未分配组织 */
-export type OrgSelection = number | 'unassigned' | null
+/** 选中的组织：组织 ID（字符串），null 表示全部，'unassigned' 表示未分配组织（ID 是纯数字，不会和它混淆） */
+export type OrgSelection = string | 'unassigned' | null
 
 const emit = defineEmits<{ select: [selection: OrgSelection] }>()
 const { t } = useI18n()

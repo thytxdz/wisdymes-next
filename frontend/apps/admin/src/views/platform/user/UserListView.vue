@@ -70,7 +70,7 @@ async function load() {
   try {
     const page = await userApi.search({
       ...query,
-      orgUnitId: typeof org.value === 'number' ? org.value : undefined,
+      orgUnitId: org.value && org.value !== 'unassigned' ? org.value : undefined,
       unassigned: org.value === 'unassigned' ? true : undefined,
     })
     rows.value = page.items
@@ -219,7 +219,7 @@ onMounted(async () => {
       v-model="formVisible"
       :user="editing"
       :roles="roles"
-      :default-org-unit-id="typeof org === 'number' ? org : null"
+      :default-org-unit-id="org && org !== 'unassigned' ? org : null"
       @saved="load"
     />
   </el-card>

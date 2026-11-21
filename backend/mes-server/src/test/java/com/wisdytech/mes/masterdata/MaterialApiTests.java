@@ -19,6 +19,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
 
@@ -59,7 +60,7 @@ class MaterialApiTests {
     void 新建_查询_修改_删除() throws Exception {
         String code = newCode();
         JsonNode created = body(call(MANAGER, post(URL).contentType(MediaType.APPLICATION_JSON).content("""
-                {"code":"%s","name":" 正极材料 NCM811 ","spec":"25kg/袋","type":"RAW","unit":"kg","ext":{"supplierGrade":"A"}}
+                {"code":"%s","name":" 正极材料 NCM811 ","spec":"25kg/袋","groupId":"@RAW@","unit":"kg","ext":{"supplierGrade":"A"}}
                 """.formatted(code))), 201);
         long id = created.get("id").asLong();
         assertThat(created.get("name").asString()).isEqualTo("正极材料 NCM811");
@@ -75,7 +76,7 @@ class MaterialApiTests {
         // 草稿可以改编码
         String newCode = newCode();
         JsonNode updated = body(call(MANAGER, put(URL + "/" + id).contentType(MediaType.APPLICATION_JSON).content("""
-                {"code":"%s","name":"正极材料","type":"RAW","unit":"kg","version":0}
+                {"code":"%s","name":"正极材料","groupId":"@RAW@","unit":"kg","version":0}
                 """.formatted(newCode))), 200);
         assertThat(updated.get("version").asInt()).isEqualTo(1);
         assertThat(updated.get("code").asString()).isEqualTo(newCode);
@@ -108,7 +109,7 @@ class MaterialApiTests {
 
         MockHttpServletResponse renaming = call(MANAGER, put(URL + "/" + id).contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                        {"code":"%s","name":"改编码","type":"RAW","unit":"kg","version":1}""".formatted(newCode())));
+                        {"code":"%s","name":"改编码","groupId":"@RAW@","unit":"kg","version":1}""".formatted(newCode())));
         assertThat(body(renaming, 400).get("code").asString()).isEqualTo("platform.status.codeLocked");
 
         assertThat(status("deactivate", id).getStatus()).isEqualTo(204);
@@ -120,7 +121,7 @@ class MaterialApiTests {
     @Test
     void 保存并启用_直接是启用状态() throws Exception {
         JsonNode created = body(call(MANAGER, post(URL).contentType(MediaType.APPLICATION_JSON).content("""
-                {"code":"%s","name":"直接启用","type":"RAW","unit":"kg","activate":true}""".formatted(newCode()))), 201);
+                {"code":"%s","name":"直接启用","groupId":"@RAW@","unit":"kg","activate":true}""".formatted(newCode()))), 201);
         assertThat(created.get("status").asString()).isEqualTo("ACTIVE");
     }
 
@@ -146,7 +147,7 @@ class MaterialApiTests {
         long id = body(create(newCode()), 201).get("id").asLong();
         String code = body(call(MANAGER, get(URL + "/" + id)), 200).get("code").asString();
         String edit = """
-                {"code":"%s","name":"%s","type":"RAW","unit":"kg","version":0}""";
+                {"code":"%s","name":"%s","groupId":"@RAW@","unit":"kg","version":0}""";
         assertThat(call(MANAGER, put(URL + "/" + id).contentType(MediaType.APPLICATION_JSON)
                 .content(edit.formatted(code, "第一个人"))).getStatus()).isEqualTo(200);
 
@@ -160,12 +161,66 @@ class MaterialApiTests {
     void 填写有误时逐个字段提示() throws Exception {
         MockHttpServletResponse response = call(MANAGER, post(URL).contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                        {"code":"含 空格","name":"","type":"RAW","unit":"kg"}"""));
+                        {"code":"含 空格","name":"","groupId":"@RAW@","unit":"kg"}"""));
         JsonNode error = body(response, 400);
         assertThat(error.get("code").asString()).isEqualTo("platform.request.invalid");
-        assertThat(error.get("fieldErrors").findValuesAsString("field")).containsExactlyInAnyOrder("code", "name");
+        // 名称是"启用前必填"，保存草稿时不检查；编码任何时候都检查
+        assertThat(error.get("fieldErrors").findValuesAsString("field")).containsExactly("code");
         assertThat(error.get("fieldErrors").findValuesAsString("message"))
                 .contains("只能包含字母、数字、点、横线和下划线");
+    }
+
+    @Test
+    void 草稿可以先不填完必填项_启用时必须填全() throws Exception {
+        // 只填编码，保存为草稿
+        String code = newCode();
+        JsonNode draft = body(call(MANAGER, post(URL).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"code\":\"%s\"}".formatted(code))), 201);
+        long id = draft.get("id").asLong();
+        assertThat(draft.get("status").asString()).isEqualTo("DRAFT");
+        assertThat(draft.get("missing").valueStream().map(JsonNode::asString).toList())
+                .containsExactly("name", "group", "unit");
+
+        // 保存并启用时必须填全：逐个字段提示
+        JsonNode direct = body(call(MANAGER, post(URL).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"code\":\"%s\",\"name\":\"x\",\"activate\":true}".formatted(newCode()))), 400);
+        assertThat(direct.get("code").asString()).isEqualTo("platform.data.incomplete");
+        assertThat(direct.get("message").asString()).isEqualTo("还有必填项没有填写，填完才能启用");
+        assertThat(direct.get("fieldErrors").findValuesAsString("field")).containsExactly("group", "unit");
+        assertThat(direct.get("fieldErrors").findValuesAsString("message")).containsOnly("启用前必须填写");
+
+        // 启用草稿：逐条列出缺什么，整批都不启用
+        String complete = newCode();
+        long other = body(create(complete), 201).get("id").asLong();
+        JsonNode batch = body(call(MANAGER, post(URL + "/activate").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"ids\":[" + other + "," + id + "]}")), 400);
+        assertThat(batch.get("code").asString()).isEqualTo("platform.data.incompleteBatch");
+        assertThat(batch.get("message").asString())
+                .isEqualTo("1 条数据还没有填完，不能启用：" + code + "（缺物料名称、物料组、计量单位）");
+        assertThat(body(call(VIEWER, get(URL + "/" + other)), 200).get("status").asString()).isEqualTo("DRAFT");
+
+        // 填全以后可以启用；启用后再清空必填项不行
+        body(call(MANAGER, put(URL + "/" + id).contentType(MediaType.APPLICATION_JSON).content("""
+                {"code":"%s","name":"补全","groupId":"@RAW@","unit":"kg","version":0}""".formatted(code))), 200);
+        assertThat(status("activate", id).getStatus()).isEqualTo(204);
+        JsonNode cleared = body(call(MANAGER, put(URL + "/" + id).contentType(MediaType.APPLICATION_JSON).content("""
+                {"code":"%s","name":"补全","groupId":"@RAW@","unit":"","version":2}""".formatted(code))), 400);
+        assertThat(cleared.get("fieldErrors").findValuesAsString("field")).containsExactly("unit");
+    }
+
+    @Test
+    void 产品页面只查产品_物料页面查物料和工装备件() throws Exception {
+        String prefix = "P" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+        for (String type : List.of("FG", "SFG", "RAW", "SPARE")) {
+            body(call(MANAGER, post(URL).contentType(MediaType.APPLICATION_JSON).content("""
+                    {"code":"%s-%s","name":"x","groupId":"@%s@","unit":"pcs"}""".formatted(prefix, type, type))), 201);
+        }
+        JsonNode products = body(call(VIEWER, get(URL).param("keyword", prefix).param("types", "PRODUCT")), 200);
+        assertThat(products.get("items").findValuesAsString("type")).containsExactly("PRODUCT", "PRODUCT");
+        JsonNode purchased = body(call(VIEWER, get(URL).param("keyword", prefix)
+                .param("types", "PURCHASED", "TOOLING_SPARE")), 200);
+        // 备件组 2026-11-18 起属于工装备件
+        assertThat(purchased.get("items").findValuesAsString("type")).containsExactly("PURCHASED", "TOOLING_SPARE");
     }
 
     @Test
@@ -181,7 +236,7 @@ class MaterialApiTests {
         String code = newCode();
         create(code);
         MaterialInfo info = catalog.findByCode(code).orElseThrow();
-        assertThat(info.type()).isEqualTo("RAW");
+        assertThat(info.type()).isEqualTo("PURCHASED");
         assertThat(catalog.findByCode("NOT-EXISTS")).isEmpty();
     }
 
@@ -197,14 +252,15 @@ class MaterialApiTests {
             Sheet sheet = workbook.getSheetAt(0);
             assertThat(sheet.getRow(0).getCell(0).getStringCellValue()).isEqualTo("物料编码");
             assertThat(sheet.getRow(1).getCell(0).getStringCellValue()).isEqualTo(existing);
-            assertThat(sheet.getRow(1).getCell(3).getStringCellValue()).isEqualTo("原材料");
-            assertThat(sheet.getRow(1).getCell(6).getStringCellValue()).isEqualTo("启用");
+            assertThat(sheet.getRow(1).getCell(3).getStringCellValue()).isEqualTo("RAW");
+            assertThat(sheet.getRow(1).getCell(6).getStringCellValue()).isEqualTo("物料");
+            assertThat(sheet.getRow(1).getCell(7).getStringCellValue()).isEqualTo("启用");
         }
 
         String added = newCode();
         byte[] file = xlsx(
-                List.of(existing, "改过的名称", "", "成品", "pcs", "", "停用"),
-                List.of(added, "新物料", "规格A", "Packaging", "pcs", "英文类型名也认", ""));
+                List.of(existing, "改过的名称", "", "AUX", "kg", "", "物料", "停用"),
+                List.of(added, "新物料", "规格A", "PKG", "pcs", "物料组填编码", "", ""));
         JsonNode result = body(importFile(file, true), 200);
         assertThat(result.get("errors").isEmpty()).isTrue();
         assertThat(result.get("created").asInt()).isEqualTo(1);
@@ -212,11 +268,11 @@ class MaterialApiTests {
 
         MaterialInfo changed = catalog.findByCode(existing).orElseThrow();
         assertThat(changed.name()).isEqualTo("改过的名称");
-        assertThat(changed.type()).isEqualTo("FINISHED");
+        assertThat(changed.type()).isEqualTo("PURCHASED");
         // 状态列导入时忽略：已有物料的状态不变，新物料按"导入后直接启用"处理
         assertThat(changed.status().name()).isEqualTo("ACTIVE");
         MaterialInfo created = catalog.findByCode(added).orElseThrow();
-        assertThat(created.type()).isEqualTo("PACKAGING");
+        assertThat(created.type()).isEqualTo("PURCHASED");
         assertThat(created.status().name()).isEqualTo("ACTIVE");
     }
 
@@ -226,15 +282,28 @@ class MaterialApiTests {
         String duplicated = newCode();
         byte[] file = xlsx(
                 List.of(good, "正常的行", "", "RAW", "kg", "", ""),
-                List.of(duplicated, "", "", "不存在的类型", "kg", "", ""),
+                List.of(duplicated, "", "", "NO_SUCH", "kg", "", ""),
                 List.of(duplicated, "重复", "", "RAW", "kg", "", ""));
         JsonNode result = body(importFile(file, false), 200);
         assertThat(result.get("created").asInt()).isZero();
         List<String> errors = result.get("errors").valueStream().map(JsonNode::asString).toList();
-        assertThat(errors).anyMatch(e -> e.startsWith("第 3 行") && e.contains("物料类型") && e.contains("不存在的类型"));
-        assertThat(errors).anyMatch(e -> e.startsWith("第 3 行") && e.contains("物料名称"));
+        assertThat(errors).anyMatch(e -> e.startsWith("第 3 行") && e.contains("物料组") && e.contains("NO_SUCH"));
         assertThat(errors).anyMatch(e -> e.startsWith("第 4 行") && e.contains("重复"));
         assertThat(catalog.findByCode(good)).isEmpty();
+    }
+
+    @Test
+    void 导入为草稿时可以不填完_导入并启用时每一行都要填全() throws Exception {
+        String partial = newCode();
+        byte[] file = xlsx(List.of(partial, "", "", "", "", "", ""));
+        JsonNode asActive = body(importFile(file, true), 200);
+        assertThat(asActive.get("created").asInt()).isZero();
+        List<String> errors = asActive.get("errors").valueStream().map(JsonNode::asString).toList();
+        assertThat(errors).anyMatch(e -> e.startsWith("第 2 行") && e.contains("物料名称") && e.contains("启用前必须填写"));
+        assertThat(errors).anyMatch(e -> e.startsWith("第 2 行") && e.contains("计量单位"));
+
+        assertThat(body(importFile(file, false), 200).get("created").asInt()).isEqualTo(1);
+        assertThat(catalog.findByCode(partial)).hasValueSatisfying(m -> assertThat(m.name()).isNull());
     }
 
     @Test
@@ -252,7 +321,7 @@ class MaterialApiTests {
 
     private static String createBody(String code) {
         return """
-                {"code":"%s","name":"测试物料","type":"RAW","unit":"kg"}""".formatted(code);
+                {"code":"%s","name":"测试物料","groupId":"@RAW@","unit":"kg"}""".formatted(code);
     }
 
     private MockHttpServletResponse create(String code) throws Exception {
@@ -272,7 +341,7 @@ class MaterialApiTests {
 
     private MockHttpServletResponse call(RequestPostProcessor user, AbstractMockHttpServletRequestBuilder<?> request)
             throws Exception {
-        return mvc.perform(request.with(user).with(xsrf())).andReturn().getResponse();
+        return mvc.perform(request.with(user).with(xsrf()).with(groups())).andReturn().getResponse();
     }
 
     private JsonNode body(MockHttpServletResponse response, int expectedStatus) throws Exception {
@@ -294,5 +363,25 @@ class MaterialApiTests {
             workbook.write(out);
             return out.toByteArray();
         }
+    }
+
+    /** 请求里的 @RAW@、@FG@ 这类占位符换成预置物料组（按编码）的 ID */
+    private RequestPostProcessor groups() {
+        return request -> {
+            byte[] content = request.getContentAsByteArray();
+            if (content != null && content.length > 0) {
+                String text = new String(content, StandardCharsets.UTF_8);
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("@([A-Z]+)@").matcher(text);
+                StringBuilder replaced = new StringBuilder();
+                while (m.find()) {
+                    String id = jdbc.sql("select id from masterdata.material_group where code = :c and not deleted")
+                            .param("c", m.group(1)).query(String.class).single();
+                    m.appendReplacement(replaced, id);
+                }
+                m.appendTail(replaced);
+                request.setContent(replaced.toString().getBytes(StandardCharsets.UTF_8));
+            }
+            return request;
+        };
     }
 }

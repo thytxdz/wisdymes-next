@@ -55,14 +55,14 @@ class RoleService {
     /** 全部角色（角色一般只有几十个，一次返回）。内置角色排在最前。 */
     @Transactional(readOnly = true)
     List<RoleView> list() {
-        Map<Long, Long> counts = new HashMap<>();
+        Map<Long, Integer> counts = new HashMap<>();
         jdbc.sql("""
                         select ur.role_id, count(*) as n from platform.user_role ur
                         join platform.user_account u on u.id = ur.user_id and not u.deleted
                         group by ur.role_id""")
-                .query((rs, n) -> counts.put(rs.getLong("role_id"), rs.getLong("n"))).list();
+                .query((rs, n) -> counts.put(rs.getLong("role_id"), rs.getInt("n"))).list();
         return mapper.selectList(Wrappers.<Role>lambdaQuery().orderByDesc(Role::getBuiltIn).orderByAsc(Role::getCode))
-                .stream().map(r -> view(r, counts.getOrDefault(r.getId(), 0L))).toList();
+                .stream().map(r -> view(r, counts.getOrDefault(r.getId(), 0))).toList();
     }
 
     @Transactional(readOnly = true)
@@ -114,7 +114,7 @@ class RoleService {
         if (Boolean.TRUE.equals(role.getBuiltIn())) {
             throw BusinessException.conflict("platform.role.builtIn");
         }
-        long users = userCount(id);
+        int users = userCount(id);
         if (users > 0) {
             throw BusinessException.conflict("platform.role.hasUsers", role.getCode(), users);
         }
@@ -234,12 +234,12 @@ class RoleService {
                 .param("id", roleId).query(String.class).list();
     }
 
-    private long userCount(long roleId) {
+    private int userCount(long roleId) {
         return jdbc.sql("""
                         select count(*) from platform.user_role ur
                         join platform.user_account u on u.id = ur.user_id and not u.deleted
                         where ur.role_id = :id""")
-                .param("id", roleId).query(Long.class).single();
+                .param("id", roleId).query(Integer.class).single();
     }
 
     private boolean existsByCode(String code) {
@@ -262,7 +262,7 @@ class RoleService {
         return role;
     }
 
-    private static RoleView view(Role r, long userCount) {
+    private static RoleView view(Role r, int userCount) {
         return new RoleView(r.getId(), r.getCode(), r.getName(), Boolean.TRUE.equals(r.getEnabled()),
                 Boolean.TRUE.equals(r.getBuiltIn()), r.getRemark(), r.getExt(), userCount, r.getVersion(),
                 r.getUpdatedBy(), r.getUpdatedAt());
