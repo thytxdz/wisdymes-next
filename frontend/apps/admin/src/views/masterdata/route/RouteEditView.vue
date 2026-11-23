@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import { routeApi, type FormOptions, type RouteView } from '@/api/route'
 import DataStatusTag from '@/components/status/DataStatusTag.vue'
+import CopyVersionDialog from '@/components/version/CopyVersionDialog.vue'
 import { LOCALES } from '@/locales'
 import { useSessionStore } from '@/stores/session'
 import { fieldErrorsOf, showError, showSuccess } from '@/utils/feedback'
@@ -153,27 +154,18 @@ async function save(activate = false) {
   }
 }
 
-async function copy() {
-  const r = current.value
-  if (!r) return
-  let revision: string
+// 复制为新版本：可以复制给别的产品
+const copyVisible = ref(false)
+
+async function submitCopy(productId: string, revision: string) {
   try {
-    const answer = await ElMessageBox.prompt(t('route.copyPrompt'), t('route.copy'), {
-      inputValue: '',
-      inputPattern: /^[A-Za-z0-9._-]{1,20}$/,
-      inputErrorMessage: t('route.revisionHint'),
-    })
-    revision = answer.value
-  } catch {
-    return
-  }
-  try {
-    const created = await routeApi.copy(r.id, revision)
+    const created = await routeApi.copy(current.value!.id, revision, productId)
     showSuccess(t('route.copied'))
     await router.push({ name: 'route-edit', params: { id: created.id } })
     fill(created)
   } catch (error) {
     showError(error)
+    throw error
   }
 }
 
@@ -207,7 +199,7 @@ onBeforeRouteLeave(async () => {
           {{ t('common.saveAndActivate') }}
         </el-button>
       </template>
-      <el-button v-if="current && current.status !== 'DRAFT' && canCreate" type="primary" data-test="copy" @click="copy">
+      <el-button v-if="current && canCreate" data-test="copy" @click="copyVisible = true">
         {{ t('route.copy') }}
       </el-button>
     </div>
@@ -261,6 +253,14 @@ onBeforeRouteLeave(async () => {
       :product-name="productName"
     />
     <RouteTable v-else v-model:limits="limits" :branches="branches" :options="options" :editor="editor" :readonly="readonly" :gaps="gaps" />
+    <CopyVersionDialog
+      v-if="current"
+      v-model="copyVisible"
+      :source="`${current.productCode ?? ''} / ${current.revision}`"
+      :products="options.products"
+      :product-id="current.productId"
+      :submit="submitCopy"
+    />
   </el-card>
 </template>
 

@@ -92,11 +92,11 @@ function flags(o: OperationView): string {
     .join(' · ')
 }
 
-/** 每类参数的个数，例如"结果 3 · 设备过程 5" */
+/** 每类参数和 NG 代码的个数，例如"产品 3 · 过程 5 · NG 4" */
 function paramSummary(o: OperationView): string {
-  return PARAM_TYPES.filter((p) => o.paramCounts[p])
-    .map((p) => `${t(`operation.paramShort.${p}`)} ${o.paramCounts[p]}`)
-    .join(' · ')
+  const parts = PARAM_TYPES.filter((p) => o.paramCounts[p]).map((p) => `${t(`operation.paramShort.${p}`)} ${o.paramCounts[p]}`)
+  if (o.ngCount > 0) parts.push(`NG ${o.ngCount}`)
+  return parts.join(' · ')
 }
 
 function applyDefaults() {

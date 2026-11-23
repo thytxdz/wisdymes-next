@@ -80,7 +80,9 @@ function limitsText(z: EnvZoneView): string {
     const range = min != null && max != null ? `${min}~${max}` : min != null ? `≥ ${min}` : `≤ ${max}`
     return `${t(`envZone.limit.${key}`)} ${range}${unit}`
   }
-  return [one('dewPoint', '℃'), one('temperature', '℃'), one('humidity', '%')].filter(Boolean).join('；')
+  const particle =
+    z.limits.particleMax != null ? `${t('envZone.limit.particle')} ≤ ${z.limits.particleMax} ${t('envZone.particleUnit')}` : ''
+  return [one('dewPoint', '℃'), one('temperature', '℃'), one('humidity', '%'), particle].filter(Boolean).join('；')
 }
 
 function applyDefaults() {

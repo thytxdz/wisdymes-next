@@ -48,6 +48,7 @@ const COLUMNS: ListColumn[] = [
   { key: 'code', label: `${p}.field.code`, width: 150 },
   { key: 'name', label: `${p}.field.name`, width: 200 },
   { key: 'spec', label: `${p}.field.spec`, width: 150 },
+  { key: 'revision', label: `${p}.field.revision`, width: 80 },
   { key: 'groupName', label: `${p}.field.group`, width: 140 },
   { key: 'type', label: `${p}.field.type`, width: 100, visible: false },
   { key: 'unit', label: `${p}.field.unit`, width: 90 },

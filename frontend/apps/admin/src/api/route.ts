@@ -149,7 +149,9 @@ export const routeApi = {
   get: (id: string) => request<RouteView>('GET', `${BASE}/${id}`),
   create: (body: CreateRoute) => request<RouteView>('POST', BASE, { body }),
   update: (id: string, body: UpdateRoute) => request<RouteView>('PUT', `${BASE}/${id}`, { body }),
-  copy: (id: string, revision: string) => request<RouteView>('POST', `${BASE}/${id}/copy`, { body: { revision } }),
+  /** 复制为新版本；productId 不填 = 同一个产品 */
+  copy: (id: string, revision: string, productId?: string) =>
+    request<RouteView>('POST', `${BASE}/${id}/copy`, { body: { revision, productId } }),
   remove: (id: string) => request<void>('DELETE', `${BASE}/${id}`),
   activate: (ids: string[]) => request<void>('POST', `${BASE}/activate`, { body: { ids } }),
   deactivate: (ids: string[]) => request<void>('POST', `${BASE}/deactivate`, { body: { ids } }),

@@ -30,6 +30,9 @@ class Material extends AuditableEntity {
      */
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String spec;
+    /** 物料版本（ERP 物料 / 图纸版本，例如 A、B），非必填 */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private String revision;
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private MaterialType materialType;
     /** 物料组；物料类型由它（顶层组）带出 */
@@ -78,6 +81,14 @@ class Material extends AuditableEntity {
 
     void setSpec(String spec) {
         this.spec = spec;
+    }
+
+    String getRevision() {
+        return revision;
+    }
+
+    void setRevision(String revision) {
+        this.revision = revision;
     }
 
     Long getGroupId() {

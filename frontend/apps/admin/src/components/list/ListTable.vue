@@ -44,10 +44,23 @@ function onDragEnd(width: number, _old: number, column: { property?: string }) {
         </template>
       </el-table-column>
     </template>
-    <el-table-column v-if="$slots.actions" :label="t('common.actions')" :width="actionsWidth ?? 140" fixed="right">
+    <!-- 操作列用 min-width：表格比各列加起来宽时，多出来的宽度给操作列，按钮不换行 -->
+    <el-table-column v-if="$slots.actions" :label="t('common.actions')" :min-width="actionsWidth ?? 140" fixed="right">
       <template #default="{ row }">
-        <slot name="actions" :row="row" />
+        <div class="actions"><slot name="actions" :row="row" /></div>
       </template>
     </el-table-column>
   </el-table>
 </template>
+
+<style scoped>
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.actions :deep(.el-button + .el-button) {
+  margin-inline-start: 0;
+}
+</style>

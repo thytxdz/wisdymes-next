@@ -49,6 +49,22 @@ export const MENU: MenuGroup[] = [
     group('masterdata.process', 'nav.process', [
       item('masterdata.operation', 'nav.operation', '/masterdata/operations', 'masterdata.operation.read'),
       item('masterdata.route', 'nav.route', '/masterdata/routes', 'masterdata.route.read'),
+      item('masterdata.bom', 'nav.bom', '/masterdata/boms', 'masterdata.bom.read'),
+      item('masterdata.processStandard', 'nav.processStandard', '/masterdata/process-standards', 'masterdata.processStandard.read'),
+      item('masterdata.recipe', 'nav.recipe', '/masterdata/recipes', 'masterdata.recipe.read'),
+    ]),
+    // 设备管理：设备型号、设备台账；以后加运行状态、BOE、备件
+    group('masterdata.equipment', 'nav.equipment', [
+      item('masterdata.equipmentModel', 'nav.equipmentModel', '/masterdata/equipment-models', 'masterdata.equipmentModel.read'),
+      item('masterdata.equipmentLedger', 'nav.equipmentLedger', '/masterdata/equipment', 'masterdata.equipment.read'),
+      item('masterdata.feedingPoint', 'nav.feedingPoint', '/masterdata/feeding-points', 'masterdata.feedingPoint.read'),
+    ]),
+    // 人员与班组（2026-11-22）：班次、班组、人员（含资质）、轮班排班
+    group('masterdata.workforce', 'nav.workforce', [
+      item('masterdata.shift', 'nav.shift', '/masterdata/shifts', 'masterdata.shift.read'),
+      item('masterdata.team', 'nav.team', '/masterdata/teams', 'masterdata.team.read'),
+      item('masterdata.employee', 'nav.employee', '/masterdata/employees', 'masterdata.employee.read'),
+      item('masterdata.roster', 'nav.roster', '/masterdata/roster', 'masterdata.roster.read'),
     ]),
     group('masterdata.partner', 'nav.partner', [
       item('masterdata.customer', 'nav.customer', '/masterdata/customers', 'masterdata.customer.read'),

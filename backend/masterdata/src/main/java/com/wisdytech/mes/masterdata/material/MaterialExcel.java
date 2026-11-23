@@ -37,7 +37,7 @@ import java.util.function.Function;
 class MaterialExcel {
 
     /** Excel 的列，顺序就是文件里的列顺序。 */
-    static final List<String> FIELDS = List.of("code", "name", "spec", "group", "unit", "remark", "type", "status");
+    static final List<String> FIELDS = List.of("code", "name", "spec", "revision", "group", "unit", "remark", "type", "status");
 
     private final MaterialService service;
     private final FileDecryptor decryptor;
@@ -62,7 +62,7 @@ class MaterialExcel {
     void export(List<MaterialView> materials, OutputStream out) throws IOException {
         Locale locale = LocaleContextHolder.getLocale();
         List<Function<MaterialView, ?>> values = List.of(
-                MaterialView::code, MaterialView::name, MaterialView::spec, MaterialView::groupCode,
+                MaterialView::code, MaterialView::name, MaterialView::spec, MaterialView::revision, MaterialView::groupCode,
                 MaterialView::unit, MaterialView::remark,
                 m -> m.type() == null ? null : dictionaries.label(MasterdataDictionaries.MATERIAL_TYPE, m.type().name()),
                 m -> text("platform.status." + m.status().name(), locale));
@@ -81,13 +81,13 @@ class MaterialExcel {
         Set<String> seenCodes = new HashSet<>();
         for (ExcelRow row : rows) {
             List<String> rowErrors = new ArrayList<>();
-            Long groupId = row.cell(3).isEmpty() ? null : groups.idByCode(row.cell(3)).orElse(null);
-            if (groupId == null && !row.cell(3).isEmpty()) {
+            Long groupId = row.cell(4).isEmpty() ? null : groups.idByCode(row.cell(4)).orElse(null);
+            if (groupId == null && !row.cell(4).isEmpty()) {
                 rowErrors.add(fieldLabel("group", locale) + ": "
-                        + text("masterdata.material.import.badGroup", locale, row.cell(3)));
+                        + text("masterdata.material.import.badGroup", locale, row.cell(4)));
             }
-            CreateMaterial material = new CreateMaterial(row.cell(0), row.cell(1), row.cell(2), groupId,
-                    row.cell(4), null, null, null, null, row.cell(5), null, activate);
+            CreateMaterial material = new CreateMaterial(row.cell(0), row.cell(1), row.cell(2), row.cell(3), groupId,
+                    row.cell(5), null, null, null, null, row.cell(6), null, activate);
             validator.validate(material).stream()
                     .sorted(Comparator.comparing(v -> FIELDS.indexOf(v.getPropertyPath().toString())))
                     .map(v -> fieldLabel(v.getPropertyPath().toString(), locale) + ": " + v.getMessage())
@@ -101,7 +101,7 @@ class MaterialExcel {
                 String required = text("platform.data.requiredToActivate", locale);
                 MaterialService.completeness(check).missing().stream()
                         // 物料组填错时上面已经报过了，不再重复报"启用前必须填写"
-                        .filter(m -> !(m.field().equals("group") && !row.cell(3).isEmpty()))
+                        .filter(m -> !(m.field().equals("group") && !row.cell(4).isEmpty()))
                         .forEach(m -> rowErrors.add(fieldLabel(m.field(), locale) + ": " + required));
             }
             if (!material.code().isEmpty() && !seenCodes.add(material.code())) {

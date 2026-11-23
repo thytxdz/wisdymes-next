@@ -60,11 +60,12 @@ class MaterialApiTests {
     void 新建_查询_修改_删除() throws Exception {
         String code = newCode();
         JsonNode created = body(call(MANAGER, post(URL).contentType(MediaType.APPLICATION_JSON).content("""
-                {"code":"%s","name":" 正极材料 NCM811 ","spec":"25kg/袋","groupId":"@RAW@","unit":"kg","ext":{"supplierGrade":"A"}}
+                {"code":"%s","name":" 正极材料 NCM811 ","spec":"25kg/袋","revision":" B ","groupId":"@RAW@","unit":"kg","ext":{"supplierGrade":"A"}}
                 """.formatted(code))), 201);
         long id = created.get("id").asLong();
         assertThat(created.get("name").asString()).isEqualTo("正极材料 NCM811");
         assertThat(created.get("status").asString()).isEqualTo("DRAFT");
+        assertThat(created.get("revision").asString()).as("物料版本，非必填").isEqualTo("B");
         assertThat(created.get("version").asInt()).isZero();
         assertThat(created.get("updatedBy").asString()).isEqualTo("zhangsan");
         assertThat(created.get("ext").get("supplierGrade").asString()).isEqualTo("A");
@@ -81,6 +82,7 @@ class MaterialApiTests {
         assertThat(updated.get("version").asInt()).isEqualTo(1);
         assertThat(updated.get("code").asString()).isEqualTo(newCode);
         assertThat(updated.get("spec").isNull()).isTrue();
+        assertThat(updated.get("revision").isNull()).isTrue();
 
         assertThat(call(MANAGER, delete(URL + "/" + id)).getStatus()).isEqualTo(204);
         assertThat(call(MANAGER, get(URL + "/" + id)).getStatus()).isEqualTo(404);
@@ -252,15 +254,16 @@ class MaterialApiTests {
             Sheet sheet = workbook.getSheetAt(0);
             assertThat(sheet.getRow(0).getCell(0).getStringCellValue()).isEqualTo("物料编码");
             assertThat(sheet.getRow(1).getCell(0).getStringCellValue()).isEqualTo(existing);
-            assertThat(sheet.getRow(1).getCell(3).getStringCellValue()).isEqualTo("RAW");
-            assertThat(sheet.getRow(1).getCell(6).getStringCellValue()).isEqualTo("物料");
-            assertThat(sheet.getRow(1).getCell(7).getStringCellValue()).isEqualTo("启用");
+            assertThat(sheet.getRow(0).getCell(3).getStringCellValue()).isEqualTo("版本");
+            assertThat(sheet.getRow(1).getCell(4).getStringCellValue()).isEqualTo("RAW");
+            assertThat(sheet.getRow(1).getCell(7).getStringCellValue()).isEqualTo("物料");
+            assertThat(sheet.getRow(1).getCell(8).getStringCellValue()).isEqualTo("启用");
         }
 
         String added = newCode();
         byte[] file = xlsx(
-                List.of(existing, "改过的名称", "", "AUX", "kg", "", "物料", "停用"),
-                List.of(added, "新物料", "规格A", "PKG", "pcs", "物料组填编码", "", ""));
+                List.of(existing, "改过的名称", "", "", "AUX", "kg", "", "物料", "停用"),
+                List.of(added, "新物料", "规格A", "B", "PKG", "pcs", "物料组填编码", "", ""));
         JsonNode result = body(importFile(file, true), 200);
         assertThat(result.get("errors").isEmpty()).isTrue();
         assertThat(result.get("created").asInt()).isEqualTo(1);
@@ -274,6 +277,8 @@ class MaterialApiTests {
         MaterialInfo created = catalog.findByCode(added).orElseThrow();
         assertThat(created.type()).isEqualTo("PURCHASED");
         assertThat(created.status().name()).isEqualTo("ACTIVE");
+        assertThat(body(call(VIEWER, get(URL).param("keyword", added)), 200).get("items").get(0).get("revision").asString())
+                .as("版本列在规格型号后面").isEqualTo("B");
     }
 
     @Test
@@ -281,9 +286,9 @@ class MaterialApiTests {
         String good = newCode();
         String duplicated = newCode();
         byte[] file = xlsx(
-                List.of(good, "正常的行", "", "RAW", "kg", "", ""),
-                List.of(duplicated, "", "", "NO_SUCH", "kg", "", ""),
-                List.of(duplicated, "重复", "", "RAW", "kg", "", ""));
+                List.of(good, "正常的行", "", "", "RAW", "kg", "", ""),
+                List.of(duplicated, "", "", "", "NO_SUCH", "kg", "", ""),
+                List.of(duplicated, "重复", "", "", "RAW", "kg", "", ""));
         JsonNode result = body(importFile(file, false), 200);
         assertThat(result.get("created").asInt()).isZero();
         List<String> errors = result.get("errors").valueStream().map(JsonNode::asString).toList();
@@ -295,7 +300,7 @@ class MaterialApiTests {
     @Test
     void 导入为草稿时可以不填完_导入并启用时每一行都要填全() throws Exception {
         String partial = newCode();
-        byte[] file = xlsx(List.of(partial, "", "", "", "", "", ""));
+        byte[] file = xlsx(List.of(partial, "", "", "", "", "", "", ""));
         JsonNode asActive = body(importFile(file, true), 200);
         assertThat(asActive.get("created").asInt()).isZero();
         List<String> errors = asActive.get("errors").valueStream().map(JsonNode::asString).toList();

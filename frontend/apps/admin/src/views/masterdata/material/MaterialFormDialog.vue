@@ -32,6 +32,7 @@ const form = reactive({
   code: '',
   name: '',
   spec: '',
+  revision: '',
   groupId: null as string | null,
   supplierIds: [] as string[],
   unit: null as string | null,
@@ -95,6 +96,7 @@ watch(visible, (open) => {
     code: m?.code ?? '',
     name: m?.name ?? '',
     spec: m?.spec ?? '',
+    revision: m?.revision ?? '',
     groupId: m?.groupId ?? null,
     supplierIds: (m?.suppliers ?? []).map((s) => s.id),
     unit: m?.unit ?? null,
@@ -167,6 +169,9 @@ async function save(activate = false) {
       </el-form-item>
       <el-form-item :label="t(`${p}.field.spec`)" :error="errors.spec">
         <el-input v-model="form.spec" maxlength="200" />
+      </el-form-item>
+      <el-form-item :label="t(`${p}.field.revision`)" :error="errors.revision">
+        <el-input v-model="form.revision" maxlength="16" style="width: 160px" data-test="revision" />
       </el-form-item>
       <el-form-item :label="t(`${p}.field.group`)" required :error="errors.group">
         <el-tree-select

@@ -33,6 +33,8 @@ class EnvZone extends AuditableEntity {
     private BigDecimal humidityMin;
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private BigDecimal humidityMax;
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private BigDecimal particleMax;
     private DataStatus status;
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String remark;
@@ -105,6 +107,14 @@ class EnvZone extends AuditableEntity {
 
     void setHumidityMax(BigDecimal humidityMax) {
         this.humidityMax = humidityMax;
+    }
+
+    BigDecimal getParticleMax() {
+        return particleMax;
+    }
+
+    void setParticleMax(BigDecimal particleMax) {
+        this.particleMax = particleMax;
     }
     DataStatus getStatus() {
         return status;

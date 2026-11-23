@@ -65,11 +65,12 @@ class EnvZoneApiTests {
     void 新建_查询_修改_删除_环境标准可以只填一部分() throws Exception {
         String code = newCode();
         JsonNode created = body(create(code, site, """
-                {"dewPointMax":-40,"temperatureMin":20,"temperatureMax":26}"""), 201);
+                {"dewPointMax":-40,"temperatureMin":20,"temperatureMax":26,"particleMax":3520000}"""), 201);
         long id = created.get("id").asLong();
         assertThat(created.get("status").asString()).isEqualTo("DRAFT");
         assertThat(created.get("limits").get("dewPointMax").asDouble()).isEqualTo(-40);
         assertThat(created.get("limits").get("dewPointMin").isNull()).isTrue();
+        assertThat(created.get("limits").get("particleMax").asLong()).as("粉尘颗粒度上限").isEqualTo(3520000);
         assertThat(body(call(VIEWER, get(URL)), 200).findValuesAsString("code")).contains(code);
 
         JsonNode updated = body(call(MANAGER, put(URL + "/" + id).contentType(MediaType.APPLICATION_JSON).content("""
@@ -94,8 +95,8 @@ class EnvZoneApiTests {
         long draftSite = plant("SITE", null, null, "");
         assertThat(body(create(newCode(), draftSite, "{}"), 400).get("code").asString())
                 .isEqualTo("masterdata.envZone.siteNotActive");
-        assertThat(body(create("含 空格", site, "{\"humidityMax\":101}"), 400).get("fieldErrors")
-                .findValuesAsString("field")).containsExactlyInAnyOrder("code", "limits.humidityMax");
+        assertThat(body(create("含 空格", site, "{\"humidityMax\":101,\"particleMax\":-1}"), 400).get("fieldErrors")
+                .findValuesAsString("field")).containsExactlyInAnyOrder("code", "limits.humidityMax", "limits.particleMax");
         assertThat(call(VIEWER, post(URL).contentType(MediaType.APPLICATION_JSON)
                 .content(createBody(newCode(), site, "{}"))).getStatus()).isEqualTo(403);
     }

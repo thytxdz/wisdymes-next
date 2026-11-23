@@ -32,6 +32,7 @@ class OperationParam extends AuditableEntity {
     private CollectMode collectMode;
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String settingCode;
+    private Boolean special;
     private Integer sortOrder;
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String remark;
@@ -146,6 +147,14 @@ class OperationParam extends AuditableEntity {
 
     void setSortOrder(Integer sortOrder) {
         this.sortOrder = sortOrder;
+    }
+
+    Boolean getSpecial() {
+        return special;
+    }
+
+    void setSpecial(Boolean special) {
+        this.special = special;
     }
 
     String getRemark() {

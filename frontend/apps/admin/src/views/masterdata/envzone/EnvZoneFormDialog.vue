@@ -14,7 +14,7 @@ const props = defineProps<{
 const visible = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ saved: [] }>()
 
-/** 环境标准的三项：露点、温度、湿度，各有上下限 */
+/** 环境标准的三项：露点、温度、湿度，各有上下限；粉尘颗粒度只有上限，单独一行 */
 const LIMITS = [
   { key: 'dewPoint', unit: '℃', min: -100, max: 100 },
   { key: 'temperature', unit: '℃', min: -100, max: 200 },
@@ -34,6 +34,7 @@ const emptyLimits = (): Limits => ({
   temperatureMax: null,
   humidityMin: null,
   humidityMax: null,
+  particleMax: null,
 })
 
 const form = reactive({
@@ -122,6 +123,22 @@ async function save(activate = false) {
             :placeholder="t('envZone.upper')"
           />
           <span class="unit">{{ l.unit }}</span>
+        </div>
+      </el-form-item>
+      <el-form-item :label="t('envZone.limit.particle')">
+        <div class="range">
+          <span>≤</span>
+          <el-input-number
+            v-model="form.limits.particleMax"
+            :min="0"
+            :max="99999999999999"
+            :precision="0"
+            :value-on-clear="null"
+            controls-position="right"
+            :placeholder="t('envZone.upper')"
+            data-test="particle-max"
+          />
+          <span class="unit">{{ t('envZone.particleUnit') }}</span>
         </div>
       </el-form-item>
       <el-form-item label=" "><div class="hint">{{ t('envZone.limitHint') }}</div></el-form-item>

@@ -101,7 +101,7 @@ class MaterialService implements MaterialCatalog {
         Material material = new Material();
         material.setCode(request.code());
         material.setStatus(DataStatus.initial(request.activate()));
-        apply(material, request.name(), request.spec(), request.unit(), request.remark(), request.ext());
+        apply(material, request.name(), request.spec(), request.revision(), request.unit(), request.remark(), request.ext());
         applyGroup(material, request.groupId(), null);
         applyDefaultUnits(material, request.stockUnit(), request.bomUnit());
         Map<String, BigDecimal> conversions = conversionMap(request.conversions());
@@ -133,7 +133,7 @@ class MaterialService implements MaterialCatalog {
             }
             material.setCode(request.code());
         }
-        apply(material, request.name(), request.spec(), request.unit(), request.remark(), request.ext());
+        apply(material, request.name(), request.spec(), request.revision(), request.unit(), request.remark(), request.ext());
         applyGroup(material, request.groupId(), oldType);
         applyDefaultUnits(material, request.stockUnit(), request.bomUnit());
         Map<String, BigDecimal> conversions = request.conversions() == null
@@ -174,6 +174,26 @@ class MaterialService implements MaterialCatalog {
                 .param("id", id).query(Boolean.class).single();
         if (usedByRoute) {
             throw BusinessException.conflict("masterdata.material.usedByRoute", material.getCode());
+        }
+        // 草稿物料可能已经被草稿 BOM 用了（产品、子项或替代料）
+        boolean usedByBom = jdbc.sql("""
+                        select exists (select 1 from masterdata.bom b where not b.deleted and (b.material_id = :id
+                            or exists (select 1 from masterdata.bom_item i where i.bom_id = b.id and i.material_id = :id)
+                            or exists (select 1 from masterdata.bom_alternate a where a.bom_id = b.id
+                                       and a.material_id = :id)))""")
+                .param("id", id).query(Boolean.class).single();
+        if (usedByBom) {
+            throw BusinessException.conflict("masterdata.material.usedByBom", material.getCode());
+        }
+        // 草稿物料可能已经被工艺标准、配方用了（产品，或匀浆配方里的物料）
+        boolean usedByProcess = jdbc.sql("""
+                        select exists (select 1 from masterdata.process_standard where material_id = :id and not deleted)
+                            or exists (select 1 from masterdata.recipe r where not r.deleted and (r.material_id = :id
+                                or exists (select 1 from masterdata.recipe_material m where m.recipe_id = r.id
+                                           and m.material_id = :id)))""")
+                .param("id", id).query(Boolean.class).single();
+        if (usedByProcess) {
+            throw BusinessException.conflict("masterdata.material.usedByProcess", material.getCode());
         }
         mapper.deleteById(material);
         MaterialView before = view(material);
@@ -258,7 +278,7 @@ class MaterialService implements MaterialCatalog {
                 material.setCode(row.code());
                 material.setStatus(DataStatus.initial(activate));
             }
-            apply(material, row.name(), row.spec(), row.unit(), row.remark(),
+            apply(material, row.name(), row.spec(), row.revision(), row.unit(), row.remark(),
                     material.getId() == null ? null : material.getExt());
             applyGroup(material, row.groupId(), oldType);
             if (material.getId() != null) {
@@ -449,10 +469,11 @@ class MaterialService implements MaterialCatalog {
                 .collect(java.util.stream.Collectors.toSet()));
     }
 
-    private static void apply(Material material, String name, String spec, String unit,
+    private static void apply(Material material, String name, String spec, String revision, String unit,
                               String remark, Map<String, Object> ext) {
         material.setName(StringUtils.hasText(name) ? name.strip() : null);
         material.setSpec(StringUtils.hasText(spec) ? spec.strip() : null);
+        material.setRevision(StringUtils.hasText(revision) ? revision.strip() : null);
         material.setUnit(StringUtils.hasText(unit) ? unit.strip() : null);
         material.setRemark(StringUtils.hasText(remark) ? remark.strip() : null);
         material.setExt(ext == null ? Map.of() : ext);

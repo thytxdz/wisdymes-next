@@ -44,7 +44,7 @@ class OperationExcel {
     static final List<String> FIELDS = List.of("code", "name", "area", "polarity", "reportPoint", "codingPoint",
             "sortOrder", "remark", "status");
     static final List<String> PARAM_FIELDS = List.of("operation", "paramType", "code", "name", "dataType", "unit",
-            "decimals", "required", "judge", "spc", "source", "collectMode", "settingCode", "remark");
+            "decimals", "required", "judge", "spc", "source", "collectMode", "settingCode", "special", "remark");
 
     private final OperationService service;
     private final FileDecryptor decryptor;
@@ -90,12 +90,14 @@ class OperationExcel {
                 Row::operation, r -> label(OperationPermissions.PARAM_TYPE, r.p().paramType()), r -> r.p().code(),
                 r -> name(r.p().names(), locale), r -> label(OperationPermissions.DATA_TYPE, r.p().dataType()),
                 r -> r.p().unit() == null ? null : dictionaries.label(OperationPermissions.UNIT, r.p().unit()),
-                r -> r.p().decimals(), r -> yesNo(r.p().required(), locale),
-                r -> r.p().paramType() == ParamType.PRODUCT_RESULT ? yesNo(r.p().judge(), locale) : null,
-                r -> r.p().paramType() == ParamType.PRODUCT_RESULT ? yesNo(r.p().spc(), locale) : null,
+                r -> r.p().decimals(), r -> r.p().paramType() == ParamType.SETTING ? null : yesNo(r.p().required(), locale),
+                r -> r.p().paramType() == ParamType.PRODUCT ? yesNo(r.p().judge(), locale) : null,
+                r -> r.p().paramType() == ParamType.PRODUCT ? yesNo(r.p().spc(), locale) : null,
                 r -> label(OperationPermissions.SOURCE, r.p().source()),
                 r -> label(OperationPermissions.COLLECT_MODE, r.p().collectMode()),
-                r -> r.p().settingCode(), r -> r.p().remark());
+                r -> r.p().settingCode(),
+                r -> r.p().paramType() == ParamType.SETTING ? null : yesNo(r.p().special(), locale),
+                r -> r.p().remark());
         List<ExcelColumn<Row>> columns = new ArrayList<>();
         for (int i = 0; i < PARAM_FIELDS.size(); i++) {
             columns.add(new ExcelColumn<>(paramLabel(PARAM_FIELDS.get(i), locale), values.get(i)));
@@ -197,10 +199,11 @@ class OperationExcel {
                     rowErrors, locale, PARAM_FIELDS);
             CollectMode mode = parse(row.cell(11), OperationPermissions.COLLECT_MODE, CollectMode.class,
                     "collectMode", rowErrors, locale, PARAM_FIELDS);
+            Boolean special = parseBoolean(row.cell(13), "special", rowErrors, locale, PARAM_FIELDS);
             Map<String, String> names = row.cell(3).isEmpty() ? Map.of() : Map.of(locale.toLanguageTag(), row.cell(3));
             ParamInput input = new ParamInput(null, type, row.cell(2), names, dataType, unit, decimals, required,
-                    judge, spc, source, mode, row.cell(12).isEmpty() ? null : row.cell(12),
-                    row.cell(13).isEmpty() ? null : row.cell(13));
+                    judge, spc, source, mode, row.cell(12).isEmpty() ? null : row.cell(12), special,
+                    row.cell(14).isEmpty() ? null : row.cell(14));
             validator.validate(input).stream()
                     .filter(v -> !(v.getPropertyPath().toString().equals("paramType")
                             || v.getPropertyPath().toString().equals("dataType")))

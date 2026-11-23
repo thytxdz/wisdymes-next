@@ -54,62 +54,78 @@ class OperationApiTests {
     JsonMapper json;
 
     @Test
-    void 参数分四类随工序保存_只对某类参数有意义的字段不保存() throws Exception {
+    void 参数分三类随工序保存_只对某类参数有意义的字段不保存() throws Exception {
         String code = newCode();
         JsonNode created = body(create("""
                 {"code":"%s","names":{"zh-CN":"正极涂布","en-US":"Cathode coating"},"polarity":"CATHODE",
                  "reportPoint":true,"params":[
-                  {"paramType":"PRODUCT_RESULT","code":"AREAL_AVG","names":{"zh-CN":"平均面密度"},"dataType":"NUMBER",
-                   "unit":"G_M2","decimals":2,"judge":true,"spc":true,"source":"MANUAL","collectMode":"SAMPLED"},
-                  {"paramType":"PRODUCT_PROCESS","code":"AREAL_ONLINE","names":{"zh-CN":"在线面密度"},
-                   "dataType":"NUMBER","unit":"G_M2","judge":true},
-                  {"paramType":"EQUIPMENT_SETTING","code":"OVEN_T_SET","names":{"zh-CN":"烘箱设定温度"},
-                   "dataType":"NUMBER","unit":"DEG_C"},
-                  {"paramType":"EQUIPMENT_PROCESS","code":"OVEN_T","names":{"zh-CN":"烘箱温度"},"dataType":"NUMBER",
-                   "unit":"DEG_C","collectMode":"SAMPLED","settingCode":"OVEN_T_SET","spc":true},
-                  {"paramType":"EQUIPMENT_PROCESS","code":"OPERATOR_NOTE","names":{"zh-CN":"备注"},"dataType":"TEXT",
-                   "unit":"DEG_C","decimals":2}
+                  {"paramType":"PRODUCT","code":"AREAL_AVG","names":{"zh-CN":"平均面密度"},"dataType":"NUMBER",
+                   "unit":"G_M2","decimals":2,"judge":true,"spc":true,"source":"MANUAL","special":true},
+                  {"paramType":"PRODUCT","code":"AREAL_ONLINE","names":{"zh-CN":"在线面密度"},
+                   "dataType":"NUMBER","unit":"G_M2","collectMode":"SAMPLED","judge":true,"spc":true},
+                  {"paramType":"SETTING","code":"OVEN_T_SET","names":{"zh-CN":"烘箱设定温度"},
+                   "dataType":"NUMBER","unit":"DEG_C","collectMode":"SAMPLED","source":"MANUAL","special":true,"required":true},
+                  {"paramType":"PROCESS","code":"OVEN_T","names":{"zh-CN":"烘箱温度"},"dataType":"NUMBER",
+                   "unit":"DEG_C","settingCode":"OVEN_T_SET","judge":true,"spc":true,"special":true},
+                  {"paramType":"PROCESS","code":"OPERATOR_NOTE","names":{"zh-CN":"备注"},"dataType":"TEXT",
+                   "unit":"DEG_C","decimals":2,"collectMode":"PER_UNIT"}
                  ],"activate":true}""".formatted(code)), 201);
         assertThat(created.get("status").asString()).isEqualTo("ACTIVE");
         assertThat(created.get("polarity").asString()).isEqualTo("CATHODE");
         assertThat(created.get("reportPoint").asBoolean()).isTrue();
         assertThat(created.get("codingPoint").asBoolean()).isFalse();
-        assertThat(created.get("paramCounts").get("EQUIPMENT_PROCESS").asInt()).isEqualTo(2);
+        assertThat(created.get("paramCounts").get("PROCESS").asInt()).isEqualTo(2);
 
+        // 产品特性默认按产品采集，可以判定、做 SPC
         JsonNode result = param(created, "AREAL_AVG");
         assertThat(result.get("judge").asBoolean()).isTrue();
+        assertThat(result.get("spc").asBoolean()).isTrue();
         assertThat(result.get("source").asString()).isEqualTo("MANUAL");
-        assertThat(result.get("collectMode").isNull()).isTrue();
-        // 产品过程参数不参与判定
-        assertThat(param(created, "AREAL_ONLINE").get("judge").asBoolean()).isFalse();
+        assertThat(result.get("collectMode").asString()).isEqualTo("PER_UNIT");
+        assertThat(result.get("special").asBoolean()).isTrue();
+        // 连续测的产品特性（在线面密度）不参与判定
+        JsonNode online = param(created, "AREAL_ONLINE");
+        assertThat(online.get("judge").asBoolean()).isFalse();
+        assertThat(online.get("spc").asBoolean()).isFalse();
+        // 过程特性默认按时间采样，不判定；数据来源默认设备采集
         JsonNode oven = param(created, "OVEN_T");
         assertThat(oven.get("settingCode").asString()).isEqualTo("OVEN_T_SET");
-        assertThat(oven.get("spc").asBoolean()).isFalse();
+        assertThat(oven.get("collectMode").asString()).isEqualTo("SAMPLED");
+        assertThat(oven.get("source").asString()).isEqualTo("EQUIPMENT");
+        assertThat(oven.get("judge").asBoolean()).isFalse();
+        assertThat(oven.get("special").asBoolean()).isTrue();
+        // 设备设定没有采集方式、数据来源、特殊特性、必采
+        JsonNode setting = param(created, "OVEN_T_SET");
+        assertThat(setting.get("collectMode").isNull()).isTrue();
+        assertThat(setting.get("source").isNull()).isTrue();
+        assertThat(setting.get("special").asBoolean()).isFalse();
+        assertThat(setting.get("required").asBoolean()).isFalse();
         // 文本没有单位和小数位
         JsonNode note = param(created, "OPERATOR_NOTE");
         assertThat(note.get("unit").isNull()).isTrue();
         assertThat(note.get("decimals").isNull()).isTrue();
+        assertThat(note.get("collectMode").asString()).isEqualTo("PER_UNIT");
 
         // 列表只带每类参数的个数
         JsonNode listed = find(body(call(MANAGER, get(URL)), 200), created.get("id").asString());
         assertThat(listed.get("params").isEmpty()).isTrue();
-        assertThat(listed.get("paramCounts").get("PRODUCT_RESULT").asInt()).isEqualTo(1);
+        assertThat(listed.get("paramCounts").get("PRODUCT").asInt()).isEqualTo(2);
     }
 
     @Test
     void 参数编码不能重复_要有名称_单位要是字典里的_设定参数要存在() throws Exception {
         assertThat(error(create(withParams("""
-                {"paramType":"PRODUCT_RESULT","code":"P1","names":{"zh-CN":"a"},"dataType":"NUMBER"},
-                {"paramType":"EQUIPMENT_SETTING","code":"P1","names":{"zh-CN":"b"},"dataType":"NUMBER"}"""))))
+                {"paramType":"PRODUCT","code":"P1","names":{"zh-CN":"a"},"dataType":"NUMBER"},
+                {"paramType":"SETTING","code":"P1","names":{"zh-CN":"b"},"dataType":"NUMBER"}"""))))
                 .isEqualTo("masterdata.operation.paramCodeDuplicated");
         assertThat(error(create(withParams("""
-                {"paramType":"PRODUCT_RESULT","code":"P1","names":{"zh-CN":" "},"dataType":"NUMBER"}"""))))
+                {"paramType":"PRODUCT","code":"P1","names":{"zh-CN":" "},"dataType":"NUMBER"}"""))))
                 .isEqualTo("masterdata.operation.paramNameRequired");
         assertThat(error(create(withParams("""
-                {"paramType":"PRODUCT_RESULT","code":"P1","names":{"zh-CN":"a"},"dataType":"NUMBER","unit":"NO_SUCH"}"""))))
+                {"paramType":"PRODUCT","code":"P1","names":{"zh-CN":"a"},"dataType":"NUMBER","unit":"NO_SUCH"}"""))))
                 .isEqualTo("masterdata.operation.paramUnitInvalid");
         assertThat(error(create(withParams("""
-                {"paramType":"EQUIPMENT_PROCESS","code":"P1","names":{"zh-CN":"a"},"dataType":"NUMBER","settingCode":"X"}"""))))
+                {"paramType":"PROCESS","code":"P1","names":{"zh-CN":"a"},"dataType":"NUMBER","settingCode":"X"}"""))))
                 .isEqualTo("masterdata.operation.paramSettingNotFound");
     }
 
@@ -122,19 +138,19 @@ class OperationApiTests {
         String code = newCode();
         JsonNode active = body(create("""
                 {"code":"%s","names":{"zh-CN":"辊压"},"params":[
-                 {"paramType":"PRODUCT_RESULT","code":"THICK","names":{"zh-CN":"厚度"},"dataType":"NUMBER","unit":"UM"}
+                 {"paramType":"PRODUCT","code":"THICK","names":{"zh-CN":"厚度"},"dataType":"NUMBER","unit":"UM"}
                 ],"activate":true}""".formatted(code)), 201);
         String id = active.get("id").asString();
         String paramId = param(active, "THICK").get("id").asString();
 
         // 改数据类型不行
         assertThat(error(update(id, code, 0, """
-                {"id":"%s","paramType":"PRODUCT_RESULT","code":"THICK","names":{"zh-CN":"厚度"},"dataType":"TEXT"}"""
+                {"id":"%s","paramType":"PRODUCT","code":"THICK","names":{"zh-CN":"厚度"},"dataType":"TEXT"}"""
                 .formatted(paramId)))).isEqualTo("masterdata.operation.paramLocked");
         // 改名称、加参数可以
         JsonNode changed = body(update(id, code, 0, """
-                {"id":"%s","paramType":"PRODUCT_RESULT","code":"THICK","names":{"zh-CN":"极片厚度"},"dataType":"NUMBER","unit":"UM"},
-                {"paramType":"EQUIPMENT_SETTING","code":"GAP","names":{"zh-CN":"辊缝"},"dataType":"NUMBER","unit":"UM"}"""
+                {"id":"%s","paramType":"PRODUCT","code":"THICK","names":{"zh-CN":"极片厚度"},"dataType":"NUMBER","unit":"UM"},
+                {"paramType":"SETTING","code":"GAP","names":{"zh-CN":"辊缝"},"dataType":"NUMBER","unit":"UM"}"""
                 .formatted(paramId)), 200);
         assertThat(param(changed, "THICK").get("id").asString()).isEqualTo(paramId);
         assertThat(param(changed, "THICK").get("names").get("zh-CN").asString()).isEqualTo("极片厚度");
@@ -201,9 +217,9 @@ class OperationApiTests {
 
         JsonNode params = body(call(MANAGER, multipart(URL + "/params/import")
                 .file(file(xlsx(
-                        List.of(a, "产品结果参数", "INJ_WEIGHT", "注液量", "数值", "g", "2", "是", "是", "", "人工录入", "", "", ""),
-                        List.of(a, "EQUIPMENT_PROCESS", "VACUUM", "真空度", "NUMBER", "kPa", "", "", "", "", "",
-                                "按时间采样", "", ""))))), 200);
+                        List.of(a, "产品特性", "INJ_WEIGHT", "注液量", "数值", "g", "2", "是", "是", "", "人工录入", "", "", "是", ""),
+                        List.of(a, "PROCESS", "VACUUM", "真空度", "NUMBER", "kPa", "", "", "", "", "",
+                                "SAMPLED", "", "", ""))))), 200);
         assertThat(params.get("errors").isEmpty()).as(params.toString()).isTrue();
         assertThat(params.get("created").asInt()).isEqualTo(2);
 
@@ -215,11 +231,12 @@ class OperationApiTests {
         assertThat(weight.get("unit").asString()).isEqualTo("G");
         assertThat(weight.get("judge").asBoolean()).isTrue();
         assertThat(weight.get("source").asString()).isEqualTo("MANUAL");
+        assertThat(weight.get("special").asBoolean()).isTrue();
         assertThat(param(detail, "VACUUM").get("collectMode").asString()).isEqualTo("SAMPLED");
 
         // 错误的行逐行报出来，整批不导入
         JsonNode bad = body(call(MANAGER, multipart(URL + "/params/import")
-                .file(file(xlsx(List.of("NO_SUCH_OP", "产品结果参数", "X", "x", "数值", "", "", "", "", "", "", "", "", ""),
+                .file(file(xlsx(List.of("NO_SUCH_OP", "产品特性", "X", "x", "数值", "", "", "", "", "", "", "", "", ""),
                         List.of(a, "不存在的类型", "Y", "y", "数值", "", "", "", "", "", "", "", "", ""))))), 200);
         assertThat(bad.get("errors").size()).isEqualTo(2);
 

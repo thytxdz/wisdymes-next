@@ -3,7 +3,9 @@ package com.wisdytech.mes.platform.excel;
 import com.wisdytech.mes.platform.BusinessException;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.ss.usermodel.Font;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -77,7 +79,7 @@ public final class Excel {
                 List<String> cells = new ArrayList<>(columnCount);
                 boolean blank = true;
                 for (int c = 0; c < columnCount; c++) {
-                    String text = formatter.formatCellValue(row.getCell(c)).strip();
+                    String text = text(formatter, row.getCell(c));
                     blank &= text.isEmpty();
                     cells.add(text);
                 }
@@ -96,6 +98,14 @@ public final class Excel {
             }
             throw new BusinessException("platform.excel.unreadable");
         }
+    }
+
+    /** 日期单元格一律读成 yyyy-MM-dd，不受 Excel 里日期显示格式和电脑语言的影响。 */
+    private static String text(DataFormatter formatter, Cell cell) {
+        if (cell != null && cell.getCellType() == CellType.NUMERIC && DateUtil.isCellDateFormatted(cell)) {
+            return cell.getLocalDateTimeCellValue().toLocalDate().toString();
+        }
+        return formatter.formatCellValue(cell).strip();
     }
 
     private static CellStyle boldStyle(Workbook workbook) {

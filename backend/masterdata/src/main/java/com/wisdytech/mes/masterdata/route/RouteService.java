@@ -172,14 +172,14 @@ class RouteService {
         return after;
     }
 
-    /** 复制为新版本：内容全部复制，新版本是草稿。 */
+    /** 复制为新版本：内容全部复制，新版本是草稿。可以复制给别的产品。 */
     @Transactional
     RouteView copy(long id, CopyRoute request) {
         Route source = load(id);
         Route route = new Route();
         route.setStatus(DataStatus.DRAFT);
-        apply(route, source.getProductId(), request.revision(), strings(source.getNames()), source.getRemark(),
-                source.getExt());
+        apply(route, request.productId() == null ? source.getProductId() : request.productId(), request.revision(),
+                strings(source.getNames()), source.getRemark(), source.getExt());
         checkRevision(route);
         Model model = loadModel(id);
         try {
@@ -813,7 +813,7 @@ class RouteService {
         jdbc.sql("""
                         select o.id, o.code, o.names::text, o.polarity, a.name, o.status,
                                exists (select 1 from masterdata.operation_param p where p.operation_id = o.id
-                                       and p.param_type = 'PRODUCT_RESULT' and p.judge)
+                                       and p.param_type = 'PRODUCT' and p.judge)
                         from masterdata.operation o left join masterdata.plant_unit a on a.id = o.area_id
                         where not o.deleted order by o.sort_order, o.code""")
                 .query((rs, i) -> new OperationChoice(rs.getLong(1), rs.getString(2), names(rs.getString(3)),

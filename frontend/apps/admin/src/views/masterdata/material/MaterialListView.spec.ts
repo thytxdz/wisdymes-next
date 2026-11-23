@@ -27,6 +27,7 @@ vi.mock('@/api/material', async (original) => ({
           code: 'NCM811',
           name: '正极材料',
           spec: '',
+          revision: null,
           groupId: '1',
           groupCode: 'RAW',
           groupName: '原材料',

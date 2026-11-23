@@ -12,6 +12,7 @@ import SearchBar from '@/components/list/SearchBar.vue'
 import type { ListColumn, SearchField } from '@/components/list/types'
 import { useViewSettings } from '@/components/list/useViewSettings'
 import ViewSettingsDialog from '@/components/list/ViewSettingsDialog.vue'
+import CopyVersionDialog, { type CopyProduct } from '@/components/version/CopyVersionDialog.vue'
 import DataStatusTag from '@/components/status/DataStatusTag.vue'
 import {
   canActivate,
@@ -88,23 +89,30 @@ async function load() {
 
 const open = (id: string) => router.push({ name: 'route-edit', params: { id } })
 
+// 复制为新版本：可以复制给别的产品（产品列表第一次打开弹窗时取）
+const copyVisible = ref(false)
+const copyRow = ref<RouteView | null>(null)
+const copyProducts = ref<CopyProduct[]>([])
+
 async function copy(row: RouteView) {
-  let revision: string
   try {
-    const answer = await ElMessageBox.prompt(t('route.copyPrompt'), t('route.copy'), {
-      inputPattern: /^[A-Za-z0-9._-]{1,20}$/,
-      inputErrorMessage: t('route.revisionHint'),
-    })
-    revision = answer.value
-  } catch {
+    if (copyProducts.value.length === 0) copyProducts.value = (await routeApi.formOptions()).products
+  } catch (error) {
+    showError(error)
     return
   }
+  copyRow.value = row
+  copyVisible.value = true
+}
+
+async function submitCopy(productId: string, revision: string) {
   try {
-    const created = await routeApi.copy(row.id, revision)
+    const created = await routeApi.copy(copyRow.value!.id, revision, productId)
     showSuccess(t('route.copied'))
     open(created.id)
   } catch (error) {
     showError(error)
+    throw error
   }
 }
 
@@ -157,13 +165,16 @@ onMounted(async () => {
       :columns="view.tableColumns.value"
       :data="rows"
       :loading="loading"
-      :actions-width="240"
+      :actions-width="290"
       :selectable="canEdit"
       row-key="id"
       @column-width="view.changeColumnWidth"
       @selection="(list) => (selected = list)"
     >
       <template #cell-product="{ row }">{{ row.productName ?? '' }}（{{ row.productCode }}）</template>
+      <template #cell-revision="{ row }">
+        <el-link type="primary" underline="never" data-test="open-revision" @click="open(row.id)">{{ row.revision }}</el-link>
+      </template>
       <template #cell-name="{ row }">{{ uomName(row.names, '') }}</template>
       <template #cell-lines="{ row }">{{ row.lines.map((l: { name: string | null; code: string }) => l.name ?? l.code).join('、') }}</template>
       <template #cell-status="{ row }"><DataStatusTag :status="row.status" :missing="row.missing" /></template>
@@ -172,7 +183,7 @@ onMounted(async () => {
         <el-button link type="primary" data-test="open" @click="open(row.id)">
           {{ canEdit && row.status === 'DRAFT' ? t('common.edit') : t('route.viewAction') }}
         </el-button>
-        <el-button v-if="canCreate && row.status !== 'DRAFT'" link type="primary" @click="copy(row)">
+        <el-button v-if="canCreate" link type="primary" @click="copy(row)">
           {{ t('route.copy') }}
         </el-button>
         <el-button v-if="canEdit && canActivate(row.status)" link type="success" @click="status.activate([row.id])">
@@ -186,6 +197,13 @@ onMounted(async () => {
         </el-button>
       </template>
     </ListTable>
+    <CopyVersionDialog
+      v-model="copyVisible"
+      :source="copyRow ? `${copyRow.productCode} / ${copyRow.revision}` : ''"
+      :products="copyProducts"
+      :product-id="copyRow?.productId ?? null"
+      :submit="submitCopy"
+    />
     <ViewSettingsDialog
       v-model="settingsVisible"
       :fields="view.searchFields.value"

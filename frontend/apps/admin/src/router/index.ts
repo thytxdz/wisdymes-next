@@ -82,6 +82,87 @@ export const router = createRouter({
           meta: { title: 'nav.routeEdit', permission: 'masterdata.route.read', key: 'masterdata.route' },
         },
         {
+          path: 'masterdata/boms',
+          name: 'bom',
+          component: () => import('@/views/masterdata/bom/BomListView.vue'),
+          meta: { title: 'nav.bom', permission: 'masterdata.bom.read', key: 'masterdata.bom' },
+        },
+        {
+          // 编辑页（new 是新建）；菜单编码和列表相同
+          path: 'masterdata/boms/:id',
+          name: 'bom-edit',
+          component: () => import('@/views/masterdata/bom/BomEditView.vue'),
+          meta: { title: 'nav.bomEdit', permission: 'masterdata.bom.read', key: 'masterdata.bom' },
+        },
+        {
+          path: 'masterdata/process-standards',
+          name: 'process-standard',
+          component: () => import('@/views/masterdata/process/StandardListView.vue'),
+          meta: { title: 'nav.processStandard', permission: 'masterdata.processStandard.read', key: 'masterdata.processStandard' },
+        },
+        {
+          // 编辑页（new 是新建）；菜单编码和列表相同
+          path: 'masterdata/process-standards/:id',
+          name: 'process-standard-edit',
+          component: () => import('@/views/masterdata/process/StandardEditView.vue'),
+          meta: { title: 'nav.processStandardEdit', permission: 'masterdata.processStandard.read', key: 'masterdata.processStandard' },
+        },
+        {
+          path: 'masterdata/recipes',
+          name: 'recipe',
+          component: () => import('@/views/masterdata/process/RecipeListView.vue'),
+          meta: { title: 'nav.recipe', permission: 'masterdata.recipe.read', key: 'masterdata.recipe' },
+        },
+        {
+          // 编辑页（new 是新建，?type= 指定类型）；菜单编码和列表相同
+          path: 'masterdata/recipes/:id',
+          name: 'recipe-edit',
+          component: () => import('@/views/masterdata/process/RecipeEditView.vue'),
+          meta: { title: 'nav.recipeEdit', permission: 'masterdata.recipe.read', key: 'masterdata.recipe' },
+        },
+        {
+          path: 'masterdata/equipment-models',
+          name: 'equipment-model',
+          component: () => import('@/views/masterdata/equipment/EquipmentModelListView.vue'),
+          meta: { title: 'nav.equipmentModel', permission: 'masterdata.equipmentModel.read', key: 'masterdata.equipmentModel' },
+        },
+        {
+          path: 'masterdata/equipment',
+          name: 'equipment',
+          component: () => import('@/views/masterdata/equipment/EquipmentListView.vue'),
+          meta: { title: 'nav.equipmentLedger', permission: 'masterdata.equipment.read', key: 'masterdata.equipmentLedger' },
+        },
+        {
+          path: 'masterdata/feeding-points',
+          name: 'feeding-point',
+          component: () => import('@/views/masterdata/equipment/FeedingPointListView.vue'),
+          meta: { title: 'nav.feedingPoint', permission: 'masterdata.feedingPoint.read', key: 'masterdata.feedingPoint' },
+        },
+        {
+          path: 'masterdata/shifts',
+          name: 'shift',
+          component: () => import('@/views/masterdata/workforce/ShiftListView.vue'),
+          meta: { title: 'nav.shift', permission: 'masterdata.shift.read', key: 'masterdata.shift' },
+        },
+        {
+          path: 'masterdata/teams',
+          name: 'team',
+          component: () => import('@/views/masterdata/workforce/TeamListView.vue'),
+          meta: { title: 'nav.team', permission: 'masterdata.team.read', key: 'masterdata.team' },
+        },
+        {
+          path: 'masterdata/employees',
+          name: 'employee',
+          component: () => import('@/views/masterdata/workforce/EmployeeListView.vue'),
+          meta: { title: 'nav.employee', permission: 'masterdata.employee.read', key: 'masterdata.employee' },
+        },
+        {
+          path: 'masterdata/roster',
+          name: 'roster',
+          component: () => import('@/views/masterdata/workforce/RosterView.vue'),
+          meta: { title: 'nav.roster', permission: 'masterdata.roster.read', key: 'masterdata.roster' },
+        },
+        {
           path: 'masterdata/uoms',
           name: 'uom',
           component: () => import('@/views/masterdata/uom/UomListView.vue'),

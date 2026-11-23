@@ -34,12 +34,13 @@ final class MaterialDtos {
      * @param groupId     物料组
      * @param type        物料类型，由物料组（顶层组）带出，不能直接改
      * @param unit        基本单位（计量单位编码）
+     * @param revision    物料版本（ERP 物料 / 图纸版本），非必填
      * @param stockUnit   库存默认单位，为空表示用基本单位
      * @param bomUnit     BOM 默认单位，为空表示用基本单位
      * @param conversions 物料自己的换算（跨类别时）
      * @param missing     启用前必填、但还没填的字段（草稿才可能有），为空表示已经填全。前端据此显示"待补充"
      */
-    record MaterialView(long id, String code, String name, String spec, Long groupId, String groupCode,
+    record MaterialView(long id, String code, String name, String spec, String revision, Long groupId, String groupCode,
                         String groupName, MaterialType type, String unit,
                         String stockUnit, String bomUnit, List<Conversion> conversions,
                         List<MaterialSuppliers.SupplierRef> suppliers, DataStatus status,
@@ -48,7 +49,7 @@ final class MaterialDtos {
 
         static MaterialView of(Material m, MaterialGroups.GroupRef group, List<Conversion> conversions,
                                List<MaterialSuppliers.SupplierRef> suppliers) {
-            return new MaterialView(m.getId(), m.getCode(), m.getName(), m.getSpec(), m.getGroupId(),
+            return new MaterialView(m.getId(), m.getCode(), m.getName(), m.getSpec(), m.getRevision(), m.getGroupId(),
                     group == null ? null : group.code(), group == null ? null : group.name(), m.getMaterialType(),
                     m.getUnit(), m.getStockUnit(), m.getBomUnit(), conversions, suppliers, m.getStatus(),
                     MaterialService.completeness(m).missingFields(), m.getRemark(), m.getExt(), m.getVersion(),
@@ -95,6 +96,7 @@ final class MaterialDtos {
             @NotBlank @Size(max = 64) @Pattern(regexp = CODE_PATTERN, message = "{masterdata.material.codeInvalid}") String code,
             @Size(max = 200) String name,
             @Size(max = 200) String spec,
+            @Size(max = 16) String revision,
             Long groupId,
             @Size(max = 16) String unit,
             @Size(max = 16) String stockUnit,
@@ -114,6 +116,7 @@ final class MaterialDtos {
             @NotBlank @Size(max = 64) @Pattern(regexp = CODE_PATTERN, message = "{masterdata.material.codeInvalid}") String code,
             @Size(max = 200) String name,
             @Size(max = 200) String spec,
+            @Size(max = 16) String revision,
             Long groupId,
             @Size(max = 16) String unit,
             @Size(max = 16) String stockUnit,

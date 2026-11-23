@@ -169,6 +169,17 @@ class RouteApiTests {
         assertThat(copy.get("branches").get(1).get("next").asInt()).isEqualTo(2);
         assertThat(copy.get("stepCount").asInt()).isEqualTo(6);
 
+        // 复制给别的产品（新产品照着老产品的流程改）：同一个版本号在别的产品下可以用；产品要是产品类型
+        String cell2 = product("电芯 B");
+        JsonNode other = body(call(post(URL + "/" + id + "/copy").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"productId\":\"%s\",\"revision\":\"A01\"}".formatted(cell2))), 201);
+        assertThat(other.get("productId").asString()).isEqualTo(cell2);
+        assertThat(other.get("status").asString()).isEqualTo("DRAFT");
+        assertThat(other.get("stepCount").asInt()).isEqualTo(6);
+        assertThat(error(call(post(URL + "/" + id + "/copy").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"productId\":\"%s\",\"revision\":\"A01\"}".formatted(cell2)))))
+                .isEqualTo("masterdata.route.revisionDuplicated");
+
         // 草稿可以改：只留正极段 → 装配段（只有一段流向装配段，不是合并，产出物料可以不填）
         String smaller = """
                 {"kind":"SEGMENT","next":1,"lineIds":["%s"],"steps":[{"operationId":"%s","wipUnit":"m"}]},
@@ -409,7 +420,7 @@ class RouteApiTests {
 
     private String operation(String name, String polarity, boolean judge) throws Exception {
         String params = judge ? """
-                ,"params":[{"paramType":"PRODUCT_RESULT","code":"VOLT","names":{"zh-CN":"电压"},"dataType":"NUMBER",
+                ,"params":[{"paramType":"PRODUCT","code":"VOLT","names":{"zh-CN":"电压"},"dataType":"NUMBER",
                   "judge":true}]""" : "";
         return body(call(post(OPS).contentType(MediaType.APPLICATION_JSON).content("""
                 {"code":"%s","names":{"zh-CN":"%s"},"polarity":"%s"%s,"activate":true}"""

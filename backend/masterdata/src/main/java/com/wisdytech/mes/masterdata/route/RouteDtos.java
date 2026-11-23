@@ -175,8 +175,13 @@ final class RouteDtos {
             @NotNull Integer version) {
     }
 
-    /** 复制为新版本（草稿），产品不变。 */
+    /**
+     * 复制为新版本（草稿）。
+     *
+     * @param productId 复制给哪个产品，不填 = 同一个产品（例如新产品 B 照着产品 A 的流程改）
+     */
     record CopyRoute(
+            Long productId,
             @NotBlank @Size(max = 20) @Pattern(regexp = REVISION_PATTERN, message = "{masterdata.route.revisionInvalid}") String revision) {
     }
 

@@ -22,7 +22,7 @@ vi.mock('@/api/operation', async (original) => ({
   operationApi: {
     list: vi.fn().mockResolvedValue([
       operation('1', 'C-COAT', '正极涂布', {
-        areaName: '正极', reportPoint: true, paramCounts: { PRODUCT_RESULT: 2, EQUIPMENT_PROCESS: 5 },
+        areaName: '正极', reportPoint: true, paramCounts: { PRODUCT: 2, PROCESS: 5 },
       }),
       operation('2', 'PRINT', '喷码', { codingPoint: true }),
     ]),
@@ -48,7 +48,7 @@ describe('OperationListView', () => {
     expect(text).toContain('正极')
     expect(text).toContain('报工工序')
     expect(text).toContain('赋码工序')
-    expect(text).toContain('结果 2 · 设备过程 5')
+    expect(text).toContain('产品 2 · 过程 5')
     expect(text).toContain('查看')
     expect(wrapper.find('[data-test=create]').exists()).toBe(false)
   })

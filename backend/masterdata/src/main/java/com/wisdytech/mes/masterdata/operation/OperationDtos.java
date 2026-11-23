@@ -39,20 +39,43 @@ final class OperationDtos {
     record OperationView(long id, String code, Map<String, String> names, Long areaId, String areaCode,
                          String areaName, Polarity polarity, boolean reportPoint, boolean codingPoint, int sortOrder,
                          Map<ParamType, Integer> paramCounts, List<ParamView> params, List<StationRef> stations,
-                         DataStatus status, List<String> missing, String remark, Map<String, Object> ext,
+                         int ngCount, List<NgView> ngCodes, DataStatus status, List<String> missing, String remark, Map<String, Object> ext,
                          int version, String updatedBy, OffsetDateTime updatedAt) {
     }
 
     /**
-     * @param judge       参与 OK/NG 判定（只有产品结果参数）
-     * @param spc         做 SPC（只有产品结果参数）
-     * @param source      数据来源（只有产品结果参数）
-     * @param collectMode 采集方式（只有设备过程参数）
-     * @param settingCode 对应的设定参数编码（只有设备过程参数）
+     * @param judge       参与 OK/NG 判定（只有按产品采集的产品特性）
+     * @param spc         做 SPC（只有按产品采集的产品特性）
+     * @param source      数据来源（产品特性、过程特性）
+     * @param collectMode 采集方式（产品特性、过程特性）
+     * @param settingCode 对应的设定参数编码（只有过程特性）
+     * @param special     特殊特性（客户特殊特性清单里的 ☆；产品特性、过程特性）
      */
     record ParamView(long id, ParamType paramType, String code, Map<String, String> names, ParamDataType dataType,
                      String unit, Integer decimals, boolean required, boolean judge, boolean spc, ParamSource source,
-                     CollectMode collectMode, String settingCode, int sortOrder, String remark) {
+                     CollectMode collectMode, String settingCode, boolean special, int sortOrder, String remark) {
+    }
+
+    /**
+     * 工序的 NG 代码（标准不良代码，各设备型号共用）。
+     *
+     * @param definition    不良定义：什么样算这个不良
+     * @param handling      处理措施
+     * @param guideDocument 指导文件：文件编号或链接
+     */
+    record NgView(long id, String code, Map<String, String> names, String definition, String handling,
+                  String guideDocument, String remark) {
+    }
+
+    /** NG 代码随工序一起保存：带 {@code id} 的是改已有的，不带的是新增，请求里没有的删除。字段含义见 {@link NgView}。 */
+    record NgInput(
+            Long id,
+            @NotBlank @Size(max = 64) @Pattern(regexp = CODE_PATTERN, message = "{masterdata.operation.codeInvalid}") String code,
+            @NotNull Map<@Pattern(regexp = LOCALE_PATTERN) String, @Size(max = 100) String> names,
+            @Size(max = 500) String definition,
+            @Size(max = 500) String handling,
+            @Size(max = 200) String guideDocument,
+            @Size(max = 500) String remark) {
     }
 
     /** 做这道工序的工位（只读，在工厂结构里维护）。 */
@@ -79,6 +102,7 @@ final class OperationDtos {
             ParamSource source,
             CollectMode collectMode,
             @Size(max = 64) String settingCode,
+            Boolean special,
             @Size(max = 500) String remark) {
     }
 
@@ -98,6 +122,7 @@ final class OperationDtos {
             Boolean codingPoint,
             @Min(0) @Max(99999) Integer sortOrder,
             @Size(max = 500) List<@Valid @NotNull ParamInput> params,
+            @Size(max = 500) List<@Valid @NotNull NgInput> ngCodes,
             @Size(max = 500) String remark,
             Map<String, Object> ext,
             Boolean activate) {
@@ -113,6 +138,8 @@ final class OperationDtos {
             Boolean codingPoint,
             @NotNull @Min(0) @Max(99999) Integer sortOrder,
             @Size(max = 500) List<@Valid @NotNull ParamInput> params,
+            /** NG 代码；不传 = 不改 */
+            @Size(max = 500) List<@Valid @NotNull NgInput> ngCodes,
             @Size(max = 500) String remark,
             Map<String, Object> ext,
             @NotNull Integer version) {

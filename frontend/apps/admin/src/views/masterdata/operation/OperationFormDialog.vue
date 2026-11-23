@@ -24,6 +24,16 @@ import {
   type Polarity,
   type StationRef,
 } from '@/api/operation'
+import {
+  type PasteColumn,
+  booleanColumn,
+  numberColumn,
+  onGridPaste,
+  optionColumn,
+  skipColumn,
+  textColumn,
+} from '@/components/grid/pasteGrid'
+import { useDialogFullscreen } from '@/components/dialog/useDialogFullscreen'
 import { codeEditable } from '@/components/status/dataStatus'
 import DataStatusTag from '@/components/status/DataStatusTag.vue'
 import { LOCALES } from '@/locales'
@@ -49,6 +59,7 @@ interface ParamRow {
   source: ParamSource
   collectMode: CollectMode | null
   settingCode: string | null
+  special: boolean
   remark: string
 }
 
@@ -77,8 +88,21 @@ const form = reactive({
 })
 const params = ref<ParamRow[]>([])
 
+/** NG 代码（标准不良代码，各设备型号共用） */
+interface NgRow {
+  key: number
+  id?: string
+  code: string
+  names: Record<string, string>
+  definition: string
+  handling: string
+  guideDocument: string
+  remark: string
+}
+const ngs = ref<NgRow[]>([])
+
 const rowsOf = (type: ParamType) => params.value.filter((p) => p.paramType === type)
-const settingCodes = computed(() => rowsOf('EQUIPMENT_SETTING').map((p) => p.code).filter((c) => c))
+const settingCodes = computed(() => rowsOf('SETTING').map((p) => p.code).filter((c) => c))
 /** 已有参数在启用过的工序里，编码和数据类型锁定 */
 const locked = (row: ParamRow) => !!row.id && !isDraft.value
 
@@ -91,6 +115,9 @@ const unitOptions = computed(() => {
     .map((u) => ({ value: u, label: t(dictKey(PARAM_UNIT_DICT, u)) }))
   return [...units.value, ...extra]
 })
+
+// 全屏：参数多时点一下铺满窗口（和旧系统一样），记住上次的选择
+const { fullscreen, toggle: toggleFullscreen } = useDialogFullscreen('operation')
 
 watch(visible, async (open) => {
   if (!open) return
@@ -130,6 +157,16 @@ function fill(o: OperationView | null) {
     remark: o?.remark ?? '',
   })
   stations.value = o?.stations ?? []
+  ngs.value = (o?.ngCodes ?? []).map((n) => ({
+    key: nextKey++,
+    id: n.id,
+    code: n.code,
+    names: Object.fromEntries(LOCALES.map((l) => [l.value, n.names[l.value] ?? ''])),
+    definition: n.definition ?? '',
+    handling: n.handling ?? '',
+    guideDocument: n.guideDocument ?? '',
+    remark: n.remark ?? '',
+  }))
   params.value = (o?.params ?? []).map((p) => ({
     key: nextKey++,
     id: p.id,
@@ -145,6 +182,7 @@ function fill(o: OperationView | null) {
     source: p.source ?? 'EQUIPMENT',
     collectMode: p.collectMode,
     settingCode: p.settingCode,
+    special: p.special,
     remark: p.remark ?? '',
   }))
 }
@@ -169,13 +207,123 @@ function addParam(type: ParamType) {
     unit: null,
     decimals: null,
     required: false,
-    judge: type === 'PRODUCT_RESULT',
+    judge: type === 'PRODUCT',
     spc: false,
     source: 'EQUIPMENT',
-    collectMode: type === 'EQUIPMENT_PROCESS' ? 'SAMPLED' : null,
+    // 产品特性默认按产品采集，过程特性默认按时间采样；设备设定没有采集方式
+    collectMode: type === 'PRODUCT' ? 'PER_UNIT' : type === 'PROCESS' ? 'SAMPLED' : null,
     settingCode: null,
+    special: false,
     remark: '',
   })
+}
+
+/** 连续测 / 按时间采样的产品特性不能判定、不做 SPC */
+function collectModeChanged(row: ParamRow) {
+  if (row.collectMode !== 'PER_UNIT') {
+    row.judge = false
+    row.spc = false
+  }
+}
+
+/**
+ * 从 Excel 粘贴：列的顺序必须和下面表格里显示的列一样（每类参数显示的列不同）。
+ * 已启用工序的已有参数，编码和数据类型锁住，粘贴时跳过。
+ */
+function pasteColumns(type: ParamType): PasteColumn<ParamRow>[] {
+  const editable = () => !props.readonly
+  const unlocked = (r: ParamRow) => !props.readonly && !locked(r)
+  const dict = (name: string, values: readonly string[]) => () =>
+    values.map((v) => ({ value: v, label: t(dictKey(name, v)) }))
+  const cols: PasteColumn<ParamRow>[] = [
+    textColumn('code', (r, v) => (r.code = v), unlocked),
+    ...LOCALES.map((l) => textColumn<ParamRow>(`name.${l.value}`, (r, v) => (r.names[l.value] = v), editable)),
+    optionColumn('dataType', dict('masterdata.paramDataType', DATA_TYPES), (r, v) => (r.dataType = v as ParamDataType), unlocked, false),
+    optionColumn('unit', () => unitOptions.value, (r, v) => (r.unit = v), (r) => editable() && r.dataType === 'NUMBER'),
+    numberColumn('decimals', (r, v) => (r.decimals = v), (r) => editable() && r.dataType === 'NUMBER'),
+  ]
+  if (type !== 'SETTING') {
+    cols.push(
+      booleanColumn('required', (r, v) => (r.required = v), editable),
+      optionColumn(
+        'collectMode',
+        dict('masterdata.paramCollectMode', COLLECT_MODES),
+        (r, v) => {
+          r.collectMode = v as CollectMode
+          collectModeChanged(r)
+        },
+        editable,
+        false,
+      ),
+    )
+  }
+  if (type === 'PRODUCT') {
+    const judgeable = (r: ParamRow) => editable() && r.collectMode === 'PER_UNIT'
+    cols.push(booleanColumn('judge', (r, v) => (r.judge = v), judgeable), booleanColumn('spc', (r, v) => (r.spc = v), judgeable))
+  }
+  if (type !== 'SETTING') {
+    cols.push(
+      optionColumn('source', dict('masterdata.paramSource', SOURCES), (r, v) => (r.source = v as ParamSource), editable, false),
+      booleanColumn('special', (r, v) => (r.special = v), editable),
+    )
+  }
+  if (type === 'PROCESS') {
+    cols.push(
+      optionColumn('settingCode', () => settingCodes.value.map((c) => ({ value: c, label: c })), (r, v) => (r.settingCode = v), editable),
+    )
+  }
+  cols.push(textColumn('remark', (r, v) => (r.remark = v), editable), skipColumn())
+  return cols
+}
+
+function pasteParams(event: ClipboardEvent, type: ParamType) {
+  if (props.readonly) return
+  onGridPaste(event, rowsOf(type), pasteColumns(type), () => {
+    addParam(type)
+    return params.value[params.value.length - 1]!
+  })
+}
+
+function addNg(): NgRow {
+  const row: NgRow = {
+    key: nextKey++,
+    code: '',
+    names: Object.fromEntries(LOCALES.map((l) => [l.value, ''])),
+    definition: '',
+    handling: '',
+    guideDocument: '',
+    remark: '',
+  }
+  ngs.value.push(row)
+  return ngs.value[ngs.value.length - 1]!
+}
+
+/** 工序启用过：已有 NG 代码的编码不能改（设备和生产记录按编码上报） */
+const ngLocked = (row: NgRow) => !!row.id && !isDraft.value
+
+function moveNg(index: number, delta: number) {
+  const to = index + delta
+  if (to < 0 || to >= ngs.value.length) return
+  const list = [...ngs.value]
+  const [x] = list.splice(index, 1)
+  list.splice(to, 0, x!)
+  ngs.value = list
+}
+
+/** 从 Excel 粘贴 NG 代码：列的顺序和表格一样 */
+function pasteNgs(event: ClipboardEvent) {
+  if (props.readonly) return
+  const editable = () => !props.readonly
+  const columns: PasteColumn<NgRow>[] = [
+    textColumn('code', (r, v) => (r.code = v), (r) => editable() && !ngLocked(r)),
+    ...LOCALES.map((l) => textColumn<NgRow>(`name.${l.value}`, (r, v) => (r.names[l.value] = v), editable)),
+    textColumn('definition', (r, v) => (r.definition = v), editable),
+    textColumn('handling', (r, v) => (r.handling = v), editable),
+    textColumn('guideDocument', (r, v) => (r.guideDocument = v), editable),
+    textColumn('remark', (r, v) => (r.remark = v), editable),
+    skipColumn(),
+  ]
+  onGridPaste(event, ngs.value, columns, addNg)
 }
 
 function removeParam(row: ParamRow) {
@@ -210,6 +358,7 @@ function toInput(p: ParamRow): ParamInput {
     source: p.source,
     collectMode: p.collectMode ?? undefined,
     settingCode: p.settingCode ?? undefined,
+    special: p.special,
     remark: p.remark,
   }
 }
@@ -228,6 +377,15 @@ async function save(activate = false) {
     codingPoint: form.codingPoint,
     sortOrder: form.sortOrder,
     params: list,
+    ngCodes: ngs.value.map((n) => ({
+      id: n.id,
+      code: n.code.trim(),
+      names: n.names,
+      definition: n.definition.trim() || undefined,
+      handling: n.handling.trim() || undefined,
+      guideDocument: n.guideDocument.trim() || undefined,
+      remark: n.remark.trim() || undefined,
+    })),
     remark: form.remark,
   }
   try {
@@ -247,12 +405,17 @@ async function save(activate = false) {
 </script>
 
 <template>
-  <el-dialog
-    v-model="visible"
-    :title="readonly ? t('operation.viewTitle') : isEdit ? t('operation.editTitle') : t('operation.createTitle')"
-    width="1180px"
-    top="5vh"
-  >
+  <el-dialog v-model="visible" width="1180px" top="5vh" :fullscreen="fullscreen" :class="{ 'is-fullscreen': fullscreen }">
+    <template #header>
+      <div class="dialog-head">
+        <span class="dialog-title">
+          {{ readonly ? t('operation.viewTitle') : isEdit ? t('operation.editTitle') : t('operation.createTitle') }}
+        </span>
+        <el-button link :title="t(fullscreen ? 'common.exitFullscreen' : 'common.fullscreen')" data-test="fullscreen" @click="toggleFullscreen">
+          {{ t(fullscreen ? 'common.exitFullscreen' : 'common.fullscreen') }}
+        </el-button>
+      </div>
+    </template>
     <el-alert v-if="!isEdit" class="draft-hint" type="info" :closable="false" :title="t('common.draftHint')" />
     <el-tabs v-model="tab" v-loading="loading">
       <el-tab-pane :label="t('operation.tab.basic')" name="basic">
@@ -305,7 +468,8 @@ async function save(activate = false) {
           <span class="count">{{ rowsOf(type).length }}</span>
         </template>
         <div class="param-hint">{{ t(`operation.paramHint.${type}`) }}</div>
-        <el-table :data="rowsOf(type)" row-key="key" border size="small" :data-test="`params-${type}`">
+        <div class="paste-hint">{{ t('paste.hint') }}</div>
+        <el-table :data="rowsOf(type)" row-key="key" border size="small" :data-test="`params-${type}`" @paste="pasteParams($event, type)">
           <el-table-column :label="t('operation.param.code')" width="140">
             <template #default="{ row }">
               <el-input v-model="row.code" :disabled="readonly || locked(row)" maxlength="64" size="small" />
@@ -352,28 +516,13 @@ async function save(activate = false) {
               />
             </template>
           </el-table-column>
-          <el-table-column :label="t('operation.param.required')" width="60" align="center">
+          <el-table-column v-if="type !== 'SETTING'" :label="t('operation.param.required')" width="60" align="center">
             <template #default="{ row }"><el-checkbox v-model="row.required" :disabled="readonly" /></template>
           </el-table-column>
-          <template v-if="type === 'PRODUCT_RESULT'">
-            <el-table-column :label="t('operation.param.judge')" width="76" align="center">
-              <template #default="{ row }"><el-checkbox v-model="row.judge" :disabled="readonly" /></template>
-            </el-table-column>
-            <el-table-column :label="t('operation.param.spc')" width="56" align="center">
-              <template #default="{ row }"><el-checkbox v-model="row.spc" :disabled="readonly" /></template>
-            </el-table-column>
-            <el-table-column :label="t('operation.param.source')" width="110">
+          <template v-if="type !== 'SETTING'">
+            <el-table-column :label="t('operation.param.collectMode')" width="140">
               <template #default="{ row }">
-                <el-select v-model="row.source" :disabled="readonly" size="small">
-                  <el-option v-for="v in SOURCES" :key="v" :value="v" :label="t(dictKey('masterdata.paramSource', v))" />
-                </el-select>
-              </template>
-            </el-table-column>
-          </template>
-          <template v-if="type === 'EQUIPMENT_PROCESS'">
-            <el-table-column :label="t('operation.param.collectMode')" width="130">
-              <template #default="{ row }">
-                <el-select v-model="row.collectMode" :disabled="readonly" clearable size="small">
+                <el-select v-model="row.collectMode" :disabled="readonly" size="small" data-test="param-collect-mode" @change="collectModeChanged(row)">
                   <el-option
                     v-for="v in COLLECT_MODES"
                     :key="v"
@@ -383,6 +532,28 @@ async function save(activate = false) {
                 </el-select>
               </template>
             </el-table-column>
+          </template>
+          <template v-if="type === 'PRODUCT'">
+            <el-table-column :label="t('operation.param.judge')" width="76" align="center">
+              <template #default="{ row }"><el-checkbox v-model="row.judge" :disabled="readonly || row.collectMode !== 'PER_UNIT'" /></template>
+            </el-table-column>
+            <el-table-column :label="t('operation.param.spc')" width="56" align="center">
+              <template #default="{ row }"><el-checkbox v-model="row.spc" :disabled="readonly || row.collectMode !== 'PER_UNIT'" /></template>
+            </el-table-column>
+          </template>
+          <template v-if="type !== 'SETTING'">
+            <el-table-column :label="t('operation.param.source')" width="110">
+              <template #default="{ row }">
+                <el-select v-model="row.source" :disabled="readonly" size="small">
+                  <el-option v-for="v in SOURCES" :key="v" :value="v" :label="t(dictKey('masterdata.paramSource', v))" />
+                </el-select>
+              </template>
+            </el-table-column>
+            <el-table-column :label="t('operation.param.special')" width="76" align="center">
+              <template #default="{ row }"><el-checkbox v-model="row.special" :disabled="readonly" data-test="param-special" /></template>
+            </el-table-column>
+          </template>
+          <template v-if="type === 'PROCESS'">
             <el-table-column :label="t('operation.param.settingCode')" width="140">
               <template #default="{ row }">
                 <el-select v-model="row.settingCode" :disabled="readonly" clearable filterable size="small">
@@ -407,6 +578,55 @@ async function save(activate = false) {
           {{ t('operation.addParam') }}
         </el-button>
         <div v-if="!isDraft && !readonly" class="hint">{{ t('operation.paramLockedHint') }}</div>
+      </el-tab-pane>
+
+      <el-tab-pane name="ng">
+        <template #label>
+          {{ t('operation.tab.ng') }}
+          <span class="count">{{ ngs.length }}</span>
+        </template>
+        <div class="param-hint">{{ t('operation.ngHint') }}</div>
+        <div v-if="!readonly" class="paste-hint">{{ t('paste.hint') }}</div>
+        <el-table :data="ngs" row-key="key" border size="small" data-test="ng-codes" @paste="pasteNgs">
+          <el-table-column :label="t('operation.ng.code')" width="130">
+            <template #default="{ row }">
+              <el-input v-model="row.code" :disabled="readonly || ngLocked(row)" maxlength="64" size="small" />
+            </template>
+          </el-table-column>
+          <el-table-column v-for="l in LOCALES" :key="l.value" :label="t('operation.param.nameIn', { lang: l.label })" min-width="130">
+            <template #default="{ row }">
+              <el-input v-model="row.names[l.value]" :disabled="readonly" maxlength="100" size="small" />
+            </template>
+          </el-table-column>
+          <el-table-column :label="t('operation.ng.definition')" min-width="180">
+            <template #default="{ row }">
+              <el-input v-model="row.definition" :disabled="readonly" maxlength="500" size="small" />
+            </template>
+          </el-table-column>
+          <el-table-column :label="t('operation.ng.handling')" min-width="180">
+            <template #default="{ row }">
+              <el-input v-model="row.handling" :disabled="readonly" maxlength="500" size="small" />
+            </template>
+          </el-table-column>
+          <el-table-column :label="t('operation.ng.guideDocument')" min-width="140">
+            <template #default="{ row }">
+              <el-input v-model="row.guideDocument" :disabled="readonly" maxlength="200" size="small" :placeholder="t('operation.ng.guidePlaceholder')" />
+            </template>
+          </el-table-column>
+          <el-table-column :label="t('operation.param.remark')" min-width="120">
+            <template #default="{ row }">
+              <el-input v-model="row.remark" :disabled="readonly" maxlength="500" size="small" />
+            </template>
+          </el-table-column>
+          <el-table-column v-if="!readonly" :label="t('common.actions')" width="110" fixed="right">
+            <template #default="{ $index }">
+              <el-button link type="primary" :disabled="$index === 0" @click="moveNg($index, -1)">{{ t('operation.moveUp') }}</el-button>
+              <el-button link type="danger" @click="ngs.splice($index, 1)">{{ t('common.delete') }}</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+        <el-button v-if="!readonly" class="add" size="small" data-test="add-ng" @click="addNg">{{ t('operation.addNg') }}</el-button>
+        <div v-if="!isDraft && !readonly" class="hint">{{ t('operation.ngLockedHint') }}</div>
       </el-tab-pane>
 
       <el-tab-pane v-if="isEdit" name="stations">
@@ -441,6 +661,22 @@ async function save(activate = false) {
 </template>
 
 <style scoped>
+.paste-hint {
+  margin-block-end: 4px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline-end: 24px;
+}
+.dialog-title {
+  flex: 1;
+  font-size: 18px;
+  line-height: 24px;
+}
 .draft-hint {
   margin-block-end: 12px;
 }

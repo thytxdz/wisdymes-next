@@ -4,6 +4,7 @@ import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -41,6 +42,7 @@ final class EnvZoneDtos {
      * @param dewPointMin    露点下限（℃）
      * @param temperatureMin 温度下限（℃）
      * @param humidityMin    相对湿度下限（%）
+     * @param particleMax    粉尘颗粒度上限（≥0.5 μm 粒子数，个/m³；ISO 8 级 = 3,520,000），只有上限
      */
     record Limits(
             @DecimalMin("-100") @DecimalMax("100") BigDecimal dewPointMin,
@@ -48,11 +50,12 @@ final class EnvZoneDtos {
             @DecimalMin("-100") @DecimalMax("200") BigDecimal temperatureMin,
             @DecimalMin("-100") @DecimalMax("200") BigDecimal temperatureMax,
             @DecimalMin("0") @DecimalMax("100") BigDecimal humidityMin,
-            @DecimalMin("0") @DecimalMax("100") BigDecimal humidityMax) {
+            @DecimalMin("0") @DecimalMax("100") BigDecimal humidityMax,
+            @DecimalMin("0") @DecimalMax("99999999999999") @Digits(integer = 14, fraction = 0) BigDecimal particleMax) {
 
         static Limits of(EnvZone z) {
             return new Limits(z.getDewPointMin(), z.getDewPointMax(), z.getTemperatureMin(), z.getTemperatureMax(),
-                    z.getHumidityMin(), z.getHumidityMax());
+                    z.getHumidityMin(), z.getHumidityMax(), z.getParticleMax());
         }
     }
 

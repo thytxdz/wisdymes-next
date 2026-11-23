@@ -162,6 +162,12 @@ class EnvZoneService {
     void delete(long id) {
         EnvZone zone = load(id);
         zone.getStatus().checkDeletable();
+        boolean usedByEquipment = jdbc.sql("""
+                        select exists (select 1 from masterdata.equipment where env_zone_id = :id and not deleted)""")
+                .param("id", id).query(Boolean.class).single();
+        if (usedByEquipment) {
+            throw BusinessException.conflict("masterdata.envZone.usedByEquipment", zone.getCode());
+        }
         coverage.delete(Wrappers.<EnvZoneStation>lambdaQuery().eq(EnvZoneStation::getZoneId, id));
         mapper.deleteById(zone);
         audit.record(ENTITY, id, AuditLog.DELETE, zone.getCode(), Map.of("before", view(zone)));
@@ -411,6 +417,7 @@ class EnvZoneService {
         zone.setTemperatureMax(limits.temperatureMax());
         zone.setHumidityMin(limits.humidityMin());
         zone.setHumidityMax(limits.humidityMax());
+        zone.setParticleMax(limits.particleMax());
         zone.setRemark(StringUtils.hasText(remark) ? remark.strip() : null);
         zone.setExt(ext == null ? Map.of() : ext);
     }

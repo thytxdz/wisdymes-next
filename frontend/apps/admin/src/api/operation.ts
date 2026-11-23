@@ -1,5 +1,6 @@
-// 工序接口（2026-11-19 决策）：工序只定义"这一步做什么、有哪些参数"，和产品无关；参数分 4 类，随工序一起保存，
-// 上下限以后放在工艺标准里。
+// 工序接口（2026-11-19 决策）：工序只定义"这一步做什么、有哪些参数"，和产品无关。参数随工序一起保存，
+// 2026-11-21 改成三类（对齐客户的控制计划）：产品特性（已经产出的产品，放工艺标准）、过程特性（正在加工的状态）、
+// 设备设定（这两类放配方）。
 import type { components } from './schema'
 import { download, request } from './http'
 
@@ -52,7 +53,7 @@ export interface AreaOption {
 
 export const POLARITIES: Polarity[] = ['CATHODE', 'ANODE', 'NONE']
 /** 页签顺序 */
-export const PARAM_TYPES: ParamType[] = ['PRODUCT_RESULT', 'PRODUCT_PROCESS', 'EQUIPMENT_PROCESS', 'EQUIPMENT_SETTING']
+export const PARAM_TYPES: ParamType[] = ['PRODUCT', 'PROCESS', 'SETTING']
 export const DATA_TYPES: ParamDataType[] = ['NUMBER', 'TEXT', 'BOOLEAN']
 export const SOURCES: ParamSource[] = ['EQUIPMENT', 'MANUAL']
 export const COLLECT_MODES: CollectMode[] = ['PER_UNIT', 'SAMPLED']

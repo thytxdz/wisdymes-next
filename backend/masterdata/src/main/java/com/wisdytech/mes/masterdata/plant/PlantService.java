@@ -124,7 +124,12 @@ class PlantService {
             unit.setWorkshopId(workshopId);
         }
         unit.setSortOrder(request.sortOrder());
-        unit.setOperationId(kind == PlantUnitKind.STATION ? request.operationId() : null);
+        Long operationId = kind == PlantUnitKind.STATION ? request.operationId() : null;
+        // 工位换了工序：挂在上面的设备可能做不了新工序，要先从设备上卸下来
+        if (!Objects.equals(unit.getOperationId(), operationId) && equipmentOn(id)) {
+            throw BusinessException.conflict("masterdata.plant.stationHasEquipment", unit.getCode());
+        }
+        unit.setOperationId(operationId);
         apply(unit, request.name(), request.lineType(), request.address(), request.remark(), request.ext());
         completeness(unit).requireIfNotDraft(unit.getStatus());
         checkOperation(unit, unit.getStatus());
@@ -161,8 +166,23 @@ class PlantService {
         if (inRoute) {
             throw BusinessException.conflict("masterdata.plant.lineInRoute", unit.getCode());
         }
+        boolean usedByEquipment = equipmentOn(id) || jdbc.sql("""
+                        select exists (select 1 from masterdata.equipment where workshop_id = :id and not deleted)""")
+                .param("id", id).query(Boolean.class).single();
+        if (usedByEquipment) {
+            throw BusinessException.conflict("masterdata.plant.usedByEquipment", unit.getCode());
+        }
         mapper.deleteById(unit);
         audit.record(ENTITY, id, AuditLog.DELETE, unit.getCode(), Map.of("before", PlantUnitView.of(unit)));
+    }
+
+    /** 有设备挂在这个工位上 */
+    private boolean equipmentOn(long stationId) {
+        return jdbc.sql("""
+                        select exists (select 1 from masterdata.equipment_station es
+                                       join masterdata.equipment e on e.id = es.equipment_id
+                                       where es.station_id = :id and not e.deleted)""")
+                .param("id", stationId).query(Boolean.class).single();
     }
 
     /** 批量启用。同一批里有上级和下级（或车间和它的工位）时，先启用上级和车间。 */

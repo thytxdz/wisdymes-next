@@ -50,12 +50,15 @@ class OperationService {
 
     private final OperationMapper mapper;
     private final OperationParamMapper params;
+    private final OperationNgCodes ngCodes;
     private final AuditLog audit;
     private final JdbcClient jdbc;
     private final Dictionaries dictionaries;
 
     OperationService(OperationMapper mapper, OperationParamMapper params, AuditLog audit, JdbcClient jdbc,
-                     Dictionaries dictionaries) {
+                     Dictionaries dictionaries,
+                     OperationNgCodes ngCodes) {
+        this.ngCodes = ngCodes;
         this.mapper = mapper;
         this.params = params;
         this.audit = audit;
@@ -75,9 +78,10 @@ class OperationService {
                     return null;
                 }).list();
         Map<Long, Area> areas = areas();
+        Map<Long, Integer> ngCounts = ngCodes.counts();
         return operations.stream()
                 .map(o -> view(o, areas.get(o.getAreaId()), counts.getOrDefault(o.getId(), Map.of()), List.of(),
-                        List.of()))
+                        List.of(), ngCounts.getOrDefault(o.getId(), 0), List.of()))
                 .toList();
     }
 
@@ -92,7 +96,7 @@ class OperationService {
                         .orderByAsc(Operation::getSortOrder).orderByAsc(Operation::getCode))
                 .stream().map(o -> {
                     List<OperationParam> list = byOperation.getOrDefault(o.getId(), List.of());
-                    return view(o, areas.get(o.getAreaId()), counts(list), list, List.of());
+                    return view(o, areas.get(o.getAreaId()), counts(list), list, List.of(), 0, List.of());
                 }).toList();
     }
 
@@ -130,6 +134,7 @@ class OperationService {
             throw BusinessException.conflict("masterdata.operation.codeDuplicated", request.code());
         }
         saveParams(operation.getId(), inputs, Map.of());
+        ngCodes.save(operation.getId(), request.ngCodes(), operation.getStatus());
         OperationView created = fullView(mapper.selectById(operation.getId()));
         audit.record(ENTITY, created.id(), AuditLog.CREATE, created.code(), Map.of("after", created));
         return created;
@@ -165,6 +170,7 @@ class OperationService {
             throw BusinessException.conflict("masterdata.operation.codeDuplicated", request.code());
         }
         saveParams(id, inputs, existing);
+        ngCodes.save(id, request.ngCodes(), operation.getStatus());
         OperationView after = fullView(mapper.selectById(id));
         audit.record(ENTITY, id, AuditLog.UPDATE, after.code(), Map.of("before", before, "after", after));
         return after;
@@ -177,8 +183,30 @@ class OperationService {
         if (!stations(id).isEmpty() || usedByRoute(id, false)) {
             throw BusinessException.conflict("masterdata.operation.inUse", operation.getCode());
         }
+        boolean usedByBom = jdbc.sql("""
+                        select exists (select 1 from masterdata.bom_item i join masterdata.bom b on b.id = i.bom_id
+                                       where i.operation_id = :id and not b.deleted)""")
+                .param("id", id).query(Boolean.class).single();
+        if (usedByBom) {
+            throw BusinessException.conflict("masterdata.operation.usedByBom", operation.getCode());
+        }
+        boolean usedByProcess = jdbc.sql("""
+                        select exists (select 1 from masterdata.recipe where operation_id = :id and not deleted)
+                            or exists (select 1 from masterdata.equipment_model_operation mo join masterdata.equipment_model m
+                                       on m.id = mo.model_id where mo.operation_id = :id and not m.deleted)
+                            or exists (select 1 from masterdata.process_standard_item i
+                                       join masterdata.operation_param p on p.id = i.param_id
+                                       where p.operation_id = :id)
+                            or exists (select 1 from masterdata.process_standard_special x
+                                       join masterdata.operation_param p on p.id = x.param_id
+                                       where p.operation_id = :id)""")
+                .param("id", id).query(Boolean.class).single();
+        if (usedByProcess) {
+            throw BusinessException.conflict("masterdata.operation.usedByProcess", operation.getCode());
+        }
         OperationView before = fullView(operation);
         params.delete(Wrappers.<OperationParam>lambdaQuery().eq(OperationParam::getOperationId, id));
+        ngCodes.removeAll(id);
         mapper.deleteById(operation);
         audit.record(ENTITY, id, AuditLog.DELETE, operation.getCode(), Map.of("before", before));
     }
@@ -301,7 +329,7 @@ class OperationService {
                 }
                 merged.put(row.code(), new ParamInput(old == null ? null : old.getId(), row.paramType(), row.code(),
                         names, row.dataType(), row.unit(), row.decimals(), row.required(), row.judge(), row.spc(),
-                        row.source(), row.collectMode(), row.settingCode(), row.remark()));
+                        row.source(), row.collectMode(), row.settingCode(), row.special(), row.remark()));
             }
             List<ParamInput> inputs = List.copyOf(merged.values());
             checkParams(inputs, existing, operation.getStatus());
@@ -357,7 +385,7 @@ class OperationService {
      */
     private void checkParams(List<ParamInput> inputs, Map<Long, OperationParam> existing, DataStatus status) {
         Set<String> codes = new HashSet<>();
-        Set<String> settingCodes = inputs.stream().filter(p -> p.paramType() == ParamType.EQUIPMENT_SETTING)
+        Set<String> settingCodes = inputs.stream().filter(p -> p.paramType() == ParamType.SETTING)
                 .map(ParamInput::code).collect(Collectors.toSet());
         for (ParamInput p : inputs) {
             if (!codes.add(p.code())) {
@@ -376,7 +404,7 @@ class OperationService {
                 }
             }
             String setting = blankToNull(p.settingCode());
-            if (p.paramType() == ParamType.EQUIPMENT_PROCESS && setting != null && !settingCodes.contains(setting)) {
+            if (p.paramType() == ParamType.PROCESS && setting != null && !settingCodes.contains(setting)) {
                 throw new BusinessException("masterdata.operation.paramSettingNotFound", p.code(), setting);
             }
             if (p.id() == null) {
@@ -399,6 +427,17 @@ class OperationService {
         Set<Long> kept = inputs.stream().map(ParamInput::id).filter(Objects::nonNull).collect(Collectors.toSet());
         List<Long> removed = existing.keySet().stream().filter(id -> !kept.contains(id)).toList();
         if (!removed.isEmpty()) {
+            // 被工艺标准、配方用到的参数不能删（各版本都算，停用的也算：要还原当时的标准）
+            List<String> used = jdbc.sql("""
+                            select p.code from masterdata.operation_param p where p.id in (:ids) and (
+                                exists (select 1 from masterdata.process_standard_item i where i.param_id = p.id)
+                                or exists (select 1 from masterdata.process_standard_special x where x.param_id = p.id)
+                                or exists (select 1 from masterdata.recipe_param r where r.param_id = p.id))
+                            order by p.code""")
+                    .param("ids", removed).query(String.class).list();
+            if (!used.isEmpty()) {
+                throw BusinessException.conflict("masterdata.operation.paramInUse", String.join("、", used));
+            }
             params.deleteByIds(removed);
         }
         // 先把要改编码的参数挪开，避免和同一批里新用这个编码的参数撞上唯一索引
@@ -426,14 +465,20 @@ class OperationService {
             boolean number = p.dataType() == ParamDataType.NUMBER;
             param.setUnit(number ? blankToNull(p.unit()) : null);
             param.setDecimals(number ? p.decimals() : null);
-            param.setRequired(Boolean.TRUE.equals(p.required()));
-            boolean result = p.paramType() == ParamType.PRODUCT_RESULT;
-            param.setJudge(result && Boolean.TRUE.equals(p.judge()));
-            param.setSpc(result && Boolean.TRUE.equals(p.spc()));
-            param.setSource(result ? (p.source() == null ? ParamSource.EQUIPMENT : p.source()) : null);
-            boolean equipment = p.paramType() == ParamType.EQUIPMENT_PROCESS;
-            param.setCollectMode(equipment ? p.collectMode() : null);
-            param.setSettingCode(equipment ? blankToNull(p.settingCode()) : null);
+            // 必采：设备设定是下发的设定值，不是采集来的，没有必采
+            param.setRequired(p.paramType() != ParamType.SETTING && Boolean.TRUE.equals(p.required()));
+            // 产品特性、过程特性：采集方式（产品特性默认按产品，过程特性默认按时间采样）、数据来源、特殊特性；
+            // 判定、SPC 只有按产品采集的产品特性有；对应的设定参数只有过程特性有
+            boolean characteristic = p.paramType() != ParamType.SETTING;
+            CollectMode mode = !characteristic ? null : p.collectMode() != null ? p.collectMode()
+                    : p.paramType() == ParamType.PRODUCT ? CollectMode.PER_UNIT : CollectMode.SAMPLED;
+            boolean judgeable = p.paramType() == ParamType.PRODUCT && mode == CollectMode.PER_UNIT;
+            param.setCollectMode(mode);
+            param.setJudge(judgeable && Boolean.TRUE.equals(p.judge()));
+            param.setSpc(judgeable && Boolean.TRUE.equals(p.spc()));
+            param.setSource(characteristic ? (p.source() == null ? ParamSource.EQUIPMENT : p.source()) : null);
+            param.setSettingCode(p.paramType() == ParamType.PROCESS ? blankToNull(p.settingCode()) : null);
+            param.setSpecial(characteristic && Boolean.TRUE.equals(p.special()));
             param.setSortOrder(order.merge(p.paramType(), 10, Integer::sum));
             param.setRemark(blankToNull(p.remark()));
             if (param.getId() == null) {
@@ -455,7 +500,7 @@ class OperationService {
     private static ParamInput input(OperationParam p) {
         return new ParamInput(p.getId(), p.getParamType(), p.getCode(), strings(p.getNames()), p.getDataType(),
                 p.getUnit(), p.getDecimals(), p.getRequired(), p.getJudge(), p.getSpc(), p.getSource(),
-                p.getCollectMode(), p.getSettingCode(), p.getRemark());
+                p.getCollectMode(), p.getSettingCode(), p.getSpecial(), p.getRemark());
     }
 
     // ---------- 工段、工位 ----------
@@ -578,19 +623,23 @@ class OperationService {
 
     private OperationView fullView(Operation o) {
         List<OperationParam> list = List.copyOf(currentParams(o.getId()).values());
-        return view(o, o.getAreaId() == null ? null : areas().get(o.getAreaId()), counts(list), list, stations(o.getId()));
+        List<OperationDtos.NgView> ngs = ngCodes.of(o.getId());
+        return view(o, o.getAreaId() == null ? null : areas().get(o.getAreaId()), counts(list), list, stations(o.getId()),
+                ngs.size(), ngs);
     }
 
     private static OperationView view(Operation o, Area area, Map<ParamType, Integer> counts,
-                                      List<OperationParam> list, List<StationRef> stations) {
+                                      List<OperationParam> list, List<StationRef> stations, int ngCount,
+                                      List<OperationDtos.NgView> ngs) {
         List<ParamView> paramViews = list.stream()
                 .map(p -> new ParamView(p.getId(), p.getParamType(), p.getCode(), strings(p.getNames()),
                         p.getDataType(), p.getUnit(), p.getDecimals(), p.getRequired(), p.getJudge(), p.getSpc(),
-                        p.getSource(), p.getCollectMode(), p.getSettingCode(), p.getSortOrder(), p.getRemark()))
+                        p.getSource(), p.getCollectMode(), p.getSettingCode(), Boolean.TRUE.equals(p.getSpecial()),
+                        p.getSortOrder(), p.getRemark()))
                 .toList();
         return new OperationView(o.getId(), o.getCode(), strings(o.getNames()), o.getAreaId(),
                 area == null ? null : area.code(), area == null ? null : area.name(), o.getPolarity(),
-                o.getReportPoint(), o.getCodingPoint(), o.getSortOrder(), counts, paramViews, stations,
+                o.getReportPoint(), o.getCodingPoint(), o.getSortOrder(), counts, paramViews, stations, ngCount, ngs,
                 o.getStatus(), completeness(o).missingFields(), o.getRemark(), o.getExt(), o.getVersion(),
                 o.getUpdatedBy(), o.getUpdatedAt());
     }
