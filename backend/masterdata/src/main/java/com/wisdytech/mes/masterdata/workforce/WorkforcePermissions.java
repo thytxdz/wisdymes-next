@@ -34,6 +34,16 @@ class WorkforcePermissions {
     static final String ROSTER_READ = ROSTER + ".read";
     static final String ROSTER_EDIT = ROSTER + ".edit";
 
+    /** 生产日历（2026-11-24）：周模板、日期例外、停线时段 */
+    static final String CALENDAR = "masterdata.calendar";
+    static final String CALENDAR_READ = CALENDAR + ".read";
+    static final String CALENDAR_EDIT = CALENDAR + ".edit";
+
+    /** 停线原因：业务字典，客户可以自己加 */
+    static final String DOWNTIME_REASON = "masterdata.downtimeReason";
+    static final List<String> INITIAL_DOWNTIME_REASONS = List.of("MAINTENANCE", "STOCKTAKE", "TRAINING",
+            "POWER_OUTAGE");
+
     /** 岗位：业务字典，客户自己维护 */
     static final String JOB_TITLE = "masterdata.jobTitle";
     static final List<String> INITIAL_JOB_TITLES = List.of("OPERATOR", "TEAM_LEADER", "TECHNICIAN", "INSPECTOR",
@@ -59,6 +69,16 @@ class WorkforcePermissions {
     @Bean
     PermissionGroup rosterPermissionGroup() {
         return new PermissionGroup(ROSTER, List.of(PermissionGroup.READ, PermissionGroup.EDIT));
+    }
+
+    @Bean
+    PermissionGroup calendarPermissionGroup() {
+        return new PermissionGroup(CALENDAR, List.of(PermissionGroup.READ, PermissionGroup.EDIT));
+    }
+
+    @Bean
+    Dictionary downtimeReasonDictionary() {
+        return Dictionary.business(DOWNTIME_REASON, INITIAL_DOWNTIME_REASONS);
     }
 
     @Bean

@@ -1,4 +1,7 @@
 import type zhCN from './zh-CN'
+import planningEn from './planning.en-US'
+import productionEn from './production.en-US'
+import lineSideEn from './lineSide.en-US'
 
 // 英文语言包必须和中文语言包的结构完全一致，少一个键类型检查就会报错
 const enUS: typeof zhCN = {
@@ -99,6 +102,23 @@ const enUS: typeof zhCN = {
     restore: 'Restore defaults',
   },
   nav: {
+    planning: 'Planning',
+    productionPlan: 'Production plans',
+    productionOrder: 'Production orders',
+    productionOrderDetail: 'Order details',
+    workOrder: 'Work orders',
+    workOrderDetail: 'Work order details',
+    productionBatch: 'Production batches',
+    productionCalendar: 'Production calendar',
+    production: 'Production',
+    equipmentActivation: 'Equipment activation',
+    stationTerminal: 'Station terminal',
+    lineSideMaterial: 'Materials & line side',
+    lineWarehouse: 'Line-side warehouses',
+    materialPick: 'Material picks',
+    materialSupplement: 'Supplements',
+    materialReturn: 'Returns',
+    lineStock: 'Line-side stock',
     feedingPoint: 'Feeding points',
     workforce: 'Workforce',
     shift: 'Shifts',
@@ -1508,5 +1528,8 @@ const enUS: typeof zhCN = {
       remark: 'Remark',
     },
   },
+  ...planningEn,
+  ...productionEn,
+  ...lineSideEn,
 }
 export default enUS

@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.process;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.wisdytech.mes.platform.BusinessException;
 import com.wisdytech.mes.platform.data.DataStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -43,6 +44,7 @@ class ProcessRefs {
     record MaterialRef(long id, String code, String name, String spec, String type, DataStatus status) {
     }
 
+    @Schema(name = "ProcessOperationRef")
     record OperationRef(long id, String code, Map<String, String> names, DataStatus status) {
     }
 

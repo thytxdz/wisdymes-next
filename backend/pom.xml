@@ -24,7 +24,12 @@
     <modules>
         <module>platform</module>
         <module>masterdata</module>
+        <module>planning</module>
+        <module>inventory</module>
+        <module>production</module>
+        <module>execution</module>
         <module>mes-server</module>
+        <module>eip</module>
     </modules>
 
     <properties>
@@ -90,6 +95,26 @@
             <dependency>
                 <groupId>com.wisdytech.mes</groupId>
                 <artifactId>masterdata</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wisdytech.mes</groupId>
+                <artifactId>planning</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wisdytech.mes</groupId>
+                <artifactId>inventory</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wisdytech.mes</groupId>
+                <artifactId>production</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wisdytech.mes</groupId>
+                <artifactId>execution</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

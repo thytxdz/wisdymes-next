@@ -91,9 +91,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_17"];
+        get: operations["list_19"];
         put?: never;
-        post: operations["create_19"];
+        post: operations["create_25"];
         delete?: never;
         options?: never;
         head?: never;
@@ -109,7 +109,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_17"];
+        post: operations["activate_19"];
         delete?: never;
         options?: never;
         head?: never;
@@ -125,7 +125,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_17"];
+        post: operations["deactivate_18"];
         delete?: never;
         options?: never;
         head?: never;
@@ -171,10 +171,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_22"];
-        put: operations["update_21"];
+        get: operations["get_27"];
+        put: operations["update_27"];
         post?: never;
-        delete: operations["delete_19"];
+        delete: operations["delete_25"];
         options?: never;
         head?: never;
         patch?: never;
@@ -228,6 +228,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/masterdata/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["view_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/masterdata/calendar/days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["saveDays"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/masterdata/calendar/downtimes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["downtimes"];
+        put?: never;
+        post: operations["createDowntime"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/masterdata/calendar/downtimes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateDowntime"];
+        post?: never;
+        delete: operations["deleteDowntime"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/masterdata/calendar/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["lines"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/masterdata/calendar/week-template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["weekTemplate"];
+        put: operations["saveWeekTemplate"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/masterdata/customers": {
         parameters: {
             query?: never;
@@ -235,9 +331,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_3"];
+        get: operations["search_8"];
         put?: never;
-        post: operations["create_18"];
+        post: operations["create_24"];
         delete?: never;
         options?: never;
         head?: never;
@@ -253,7 +349,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_16"];
+        post: operations["activate_18"];
         delete?: never;
         options?: never;
         head?: never;
@@ -269,7 +365,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_16"];
+        post: operations["deactivate_17"];
         delete?: never;
         options?: never;
         head?: never;
@@ -283,10 +379,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_21"];
-        put: operations["update_20"];
+        get: operations["get_26"];
+        put: operations["update_26"];
         post?: never;
-        delete: operations["delete_18"];
+        delete: operations["delete_24"];
         options?: never;
         head?: never;
         patch?: never;
@@ -299,9 +395,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_16"];
+        get: operations["list_18"];
         put?: never;
-        post: operations["create_17"];
+        post: operations["create_23"];
         delete?: never;
         options?: never;
         head?: never;
@@ -349,7 +445,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["importRows"];
+        post: operations["importRows_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -395,10 +491,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_20"];
-        put: operations["update_19"];
+        get: operations["get_25"];
+        put: operations["update_25"];
         post?: never;
-        delete: operations["delete_17"];
+        delete: operations["delete_23"];
         options?: never;
         head?: never;
         patch?: never;
@@ -411,9 +507,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_15"];
+        get: operations["list_17"];
         put?: never;
-        post: operations["create_16"];
+        post: operations["create_22"];
         delete?: never;
         options?: never;
         head?: never;
@@ -429,7 +525,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_15"];
+        post: operations["activate_17"];
         delete?: never;
         options?: never;
         head?: never;
@@ -445,7 +541,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_15"];
+        post: operations["deactivate_16"];
         delete?: never;
         options?: never;
         head?: never;
@@ -475,10 +571,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_19"];
-        put: operations["update_18"];
+        get: operations["get_24"];
+        put: operations["update_24"];
         post?: never;
-        delete: operations["delete_16"];
+        delete: operations["delete_22"];
         options?: never;
         head?: never;
         patch?: never;
@@ -555,9 +651,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_13"];
+        get: operations["list_15"];
         put?: never;
-        post: operations["create_14"];
+        post: operations["create_20"];
         delete?: never;
         options?: never;
         head?: never;
@@ -571,9 +667,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_14"];
+        get: operations["list_16"];
         put?: never;
-        post: operations["create_15"];
+        post: operations["create_21"];
         delete?: never;
         options?: never;
         head?: never;
@@ -589,7 +685,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_14"];
+        post: operations["activate_16"];
         delete?: never;
         options?: never;
         head?: never;
@@ -605,7 +701,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_14"];
+        post: operations["deactivate_15"];
         delete?: never;
         options?: never;
         head?: never;
@@ -635,10 +731,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_18"];
-        put: operations["update_17"];
+        get: operations["get_23"];
+        put: operations["update_23"];
         post?: never;
-        delete: operations["delete_15"];
+        delete: operations["delete_21"];
         options?: never;
         head?: never;
         patch?: never;
@@ -653,7 +749,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_13"];
+        post: operations["activate_15"];
         delete?: never;
         options?: never;
         head?: never;
@@ -685,7 +781,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_13"];
+        post: operations["deactivate_14"];
         delete?: never;
         options?: never;
         head?: never;
@@ -763,10 +859,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_17"];
-        put: operations["update_16"];
+        get: operations["get_22"];
+        put: operations["update_22"];
         post?: never;
-        delete: operations["delete_14"];
+        delete: operations["delete_20"];
         options?: never;
         head?: never;
         patch?: never;
@@ -811,7 +907,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_12"];
+        get: operations["list_14"];
         put?: never;
         post: operations["createPublic"];
         delete?: never;
@@ -829,7 +925,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_12"];
+        post: operations["activate_14"];
         delete?: never;
         options?: never;
         head?: never;
@@ -845,7 +941,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_12"];
+        post: operations["deactivate_13"];
         delete?: never;
         options?: never;
         head?: never;
@@ -907,9 +1003,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_11"];
+        get: operations["list_13"];
         put?: never;
-        post: operations["create_13"];
+        post: operations["create_19"];
         delete?: never;
         options?: never;
         head?: never;
@@ -925,7 +1021,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_11"];
+        post: operations["activate_13"];
         delete?: never;
         options?: never;
         head?: never;
@@ -941,7 +1037,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_11"];
+        post: operations["deactivate_12"];
         delete?: never;
         options?: never;
         head?: never;
@@ -955,10 +1051,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_16"];
-        put: operations["update_15"];
+        get: operations["get_21"];
+        put: operations["update_21"];
         post?: never;
-        delete: operations["delete_13"];
+        delete: operations["delete_19"];
         options?: never;
         head?: never;
         patch?: never;
@@ -971,9 +1067,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_2"];
+        get: operations["search_7"];
         put?: never;
-        post: operations["create_12"];
+        post: operations["create_18"];
         delete?: never;
         options?: never;
         head?: never;
@@ -989,7 +1085,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_10"];
+        post: operations["activate_12"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1005,7 +1101,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_10"];
+        post: operations["deactivate_11"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1067,10 +1163,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_15"];
-        put: operations["update_14"];
+        get: operations["get_20"];
+        put: operations["update_20"];
         post?: never;
-        delete: operations["delete_12"];
+        delete: operations["delete_18"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1083,9 +1179,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_10"];
+        get: operations["list_12"];
         put?: never;
-        post: operations["create_11"];
+        post: operations["create_17"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1101,7 +1197,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_9"];
+        post: operations["activate_11"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1133,7 +1229,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_9"];
+        post: operations["deactivate_10"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1195,7 +1291,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["options_3"];
+        get: operations["options_6"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1259,10 +1355,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_14"];
-        put: operations["update_13"];
+        get: operations["get_19"];
+        put: operations["update_19"];
         post?: never;
-        delete: operations["delete_11"];
+        delete: operations["delete_17"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1275,9 +1371,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_9"];
+        get: operations["list_11"];
         put?: never;
-        post: operations["create_10"];
+        post: operations["create_16"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1293,7 +1389,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_8"];
+        post: operations["activate_10"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1309,7 +1405,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_8"];
+        post: operations["deactivate_9"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1323,10 +1419,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_13"];
-        put: operations["update_12"];
+        get: operations["get_18"];
+        put: operations["update_18"];
         post?: never;
-        delete: operations["delete_10"];
+        delete: operations["delete_16"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1339,9 +1435,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_8"];
+        get: operations["list_10"];
         put?: never;
-        post: operations["create_9"];
+        post: operations["create_15"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1357,7 +1453,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_7"];
+        post: operations["activate_9"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1373,7 +1469,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_7"];
+        post: operations["deactivate_8"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1419,10 +1515,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_12"];
-        put: operations["update_11"];
+        get: operations["get_17"];
+        put: operations["update_17"];
         post?: never;
-        delete: operations["delete_9"];
+        delete: operations["delete_15"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1451,9 +1547,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_7"];
+        get: operations["list_9"];
         put?: never;
-        post: operations["create_8"];
+        post: operations["create_14"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1469,7 +1565,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_6"];
+        post: operations["activate_8"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1485,7 +1581,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_6"];
+        post: operations["deactivate_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1531,10 +1627,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_11"];
-        put: operations["update_10"];
+        get: operations["get_16"];
+        put: operations["update_16"];
         post?: never;
-        delete: operations["delete_8"];
+        delete: operations["delete_14"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1643,9 +1739,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_6"];
+        get: operations["list_8"];
         put?: never;
-        post: operations["create_7"];
+        post: operations["create_13"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1661,7 +1757,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_5"];
+        post: operations["activate_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1677,7 +1773,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_5"];
+        post: operations["deactivate_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1707,10 +1803,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_10"];
-        put: operations["update_9"];
+        get: operations["get_15"];
+        put: operations["update_15"];
         post?: never;
-        delete: operations["delete_7"];
+        delete: operations["delete_13"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1771,9 +1867,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_1"];
+        get: operations["search_6"];
         put?: never;
-        post: operations["create_6"];
+        post: operations["create_12"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1789,7 +1885,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_4"];
+        post: operations["activate_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1805,7 +1901,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_4"];
+        post: operations["deactivate_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1819,7 +1915,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["options_2"];
+        get: operations["options_5"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1851,10 +1947,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_9"];
-        put: operations["update_8"];
+        get: operations["get_14"];
+        put: operations["update_14"];
         post?: never;
-        delete: operations["delete_6"];
+        delete: operations["delete_12"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1867,9 +1963,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_5"];
+        get: operations["list_7"];
         put?: never;
-        post: operations["create_5"];
+        post: operations["create_11"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1885,7 +1981,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_3"];
+        post: operations["activate_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1901,7 +1997,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_3"];
+        post: operations["deactivate_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1947,10 +2043,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_8"];
-        put: operations["update_7"];
+        get: operations["get_13"];
+        put: operations["update_13"];
         post?: never;
-        delete: operations["delete_5"];
+        delete: operations["delete_11"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1963,9 +2059,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_4"];
+        get: operations["list_6"];
         put?: never;
-        post: operations["create_4"];
+        post: operations["create_10"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1981,7 +2077,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_2"];
+        post: operations["activate_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1997,7 +2093,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_2"];
+        post: operations["deactivate_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2011,7 +2107,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["options_1"];
+        get: operations["options_4"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2027,10 +2123,442 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_7"];
-        put: operations["update_6"];
+        get: operations["get_12"];
+        put: operations["update_12"];
         post?: never;
-        delete: operations["delete_4"];
+        delete: operations["delete_10"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_5"];
+        put?: never;
+        post: operations["create_9"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches/split": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["split"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_11"];
+        put: operations["update_11"];
+        post?: never;
+        delete: operations["delete_9"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches/{id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["complete_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches/{id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["pause"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches/{id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["release_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches/{id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches/{id}/split-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["splitOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/batches/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdraw_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_4"];
+        put?: never;
+        post: operations["create_8"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders/materials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["materials"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["products"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders/products/{id}/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["routes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_10"];
+        put: operations["update_10"];
+        post?: never;
+        delete: operations["delete_8"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders/{id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["complete_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders/{id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["release_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders/{id}/release-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["releasePreview_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/orders/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdraw_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_5"];
+        put?: never;
+        post: operations["create_7"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/plans/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["options_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/plans/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_9"];
+        put: operations["update_9"];
+        post?: never;
+        delete: operations["delete_7"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/work-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_3"];
+        put?: never;
+        post: operations["create_6"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/work-orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_8"];
+        put: operations["update_8"];
+        post?: never;
+        delete: operations["delete_6"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/work-orders/{id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/work-orders/{id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["release"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/work-orders/{id}/release-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["releasePreview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/work-orders/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdraw"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2043,7 +2571,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_21"];
+        get: operations["list_23"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2059,7 +2587,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_6"];
+        get: operations["get_7"];
         put: operations["save_2"];
         post?: never;
         delete?: never;
@@ -2107,7 +2635,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_20"];
+        get: operations["list_22"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2123,8 +2651,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_5"];
-        put: operations["update_5"];
+        get: operations["get_6"];
+        put: operations["update_7"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2155,7 +2683,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_19"];
+        get: operations["list_21"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2187,7 +2715,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["options"];
+        get: operations["options_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2221,7 +2749,7 @@ export interface paths {
         };
         get: operations["values"];
         put?: never;
-        post: operations["create_3"];
+        post: operations["create_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2237,7 +2765,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_1"];
+        post: operations["activate_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2253,7 +2781,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_1"];
+        post: operations["deactivate_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2268,9 +2796,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["update_4"];
+        put: operations["update_6"];
         post?: never;
-        delete: operations["delete_3"];
+        delete: operations["delete_5"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2283,7 +2811,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_4"];
+        get: operations["search_10"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2363,9 +2891,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["list_4"];
         put?: never;
-        post: operations["create_2"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2381,7 +2909,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate"];
+        post: operations["activate_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2397,7 +2925,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate"];
+        post: operations["deactivate_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2411,10 +2939,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_4"];
-        put: operations["update_3"];
+        get: operations["get_5"];
+        put: operations["update_5"];
         post?: never;
-        delete: operations["delete_2"];
+        delete: operations["delete_4"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2475,9 +3003,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        get: operations["list_3"];
         put?: never;
-        post: operations["create_1"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2491,10 +3019,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_3"];
-        put: operations["update_2"];
+        get: operations["get_4"];
+        put: operations["update_4"];
         post?: never;
-        delete: operations["delete_1"];
+        delete: operations["delete_3"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2571,7 +3099,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_18"];
+        get: operations["list_20"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2603,8 +3131,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_2"];
-        put: operations["update_1"];
+        get: operations["get_3"];
+        put: operations["update_3"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2619,9 +3147,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search"];
+        get: operations["search_2"];
         put?: never;
-        post: operations["create"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2635,10 +3163,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_1"];
-        put: operations["update"];
+        get: operations["get_2"];
+        put: operations["update_2"];
         post?: never;
-        delete: operations["delete"];
+        delete: operations["delete_2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2683,10 +3211,490 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get"];
+        get: operations["get_1"];
         put: operations["save"];
         post?: never;
         delete: operations["reset"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/activations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_1"];
+        put?: never;
+        post: operations["activate_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/activations/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/activations/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["candidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/activations/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/activations/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["options_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_9"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-stock/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["importRows"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-stock/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["movements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-stock/warehouses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["warehouses_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-warehouses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_2"];
+        put?: never;
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-warehouses/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["activate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-warehouses/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["deactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-warehouses/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["options"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/line-warehouses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["update_1"];
+        post?: never;
+        delete: operations["delete_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search"];
+        put?: never;
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["plan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests/return-candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["returnCandidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests/warehouses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["warehouses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests/work-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["workOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get"];
+        put: operations["update"];
+        post?: never;
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["close"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests/{id}/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["receive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/material-requests/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/eip/v1/terminal/stations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stations_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/eip/v1/terminal/stations/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["context"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/eip/v1/terminal/stations/{code}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["event"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/eip/v1/terminal/stations/{code}/passes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["passes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/eip/v1/terminal/stations/{code}/sign-off": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["signOff"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/eip/v1/terminal/stations/{code}/sign-on": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["signOn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/eip/v1/terminal/stations/{code}/wip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["wip"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2700,6 +3708,65 @@ export interface components {
             action: string;
             label: string;
             permission: string;
+        };
+        ActivateRequest: {
+            /** Format: int64 */
+            batchId: string;
+            equipmentIds: string[];
+            remark?: string;
+        };
+        ActivationCandidate: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            orderCode: string;
+            productCode: string;
+            productName: string;
+            quantity: number;
+            /** @enum {string} */
+            status: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "PAUSED" | "COMPLETED";
+            unit: string;
+        };
+        ActivationHistoryView: {
+            batchCode: string;
+            /** Format: int64 */
+            batchId: string;
+            /** @enum {string} */
+            endReason: "REPLACED" | "CANCELLED" | "BATCH_WITHDRAWN" | "BATCH_COMPLETED" | "BATCH_DELETED";
+            /** Format: date-time */
+            endedAt: string;
+            endedBy: string;
+            equipmentCode: string;
+            /** Format: int64 */
+            equipmentId: string;
+            equipmentName: string;
+            /** Format: int64 */
+            id: string;
+            line: components["schemas"]["ActivationLine"];
+            operation: components["schemas"]["ActivationOperation"];
+            remark: string;
+            /** Format: date-time */
+            startedAt: string;
+            startedBy: string;
+            workOrderCode: string;
+        };
+        ActivationLine: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        ActivationOperation: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            names: {
+                [key: string]: string;
+            };
+        };
+        ActivationOptions: {
+            lines: components["schemas"]["ActivationLine"][];
+            operations: components["schemas"]["ActivationOperation"][];
         };
         AddRoleUsers: {
             userIds: string[];
@@ -2802,6 +3869,26 @@ export interface components {
             /** @enum {string} */
             toStatus: "COMMISSIONING" | "IN_USE" | "IDLE" | "SCRAPPED" | "DISPOSED";
         };
+        BatchDetail: {
+            batch: components["schemas"]["BatchView"];
+            children: components["schemas"]["BatchView"][];
+            stepPlans: components["schemas"]["StepPlanView"][];
+        };
+        BatchInput: {
+            code?: string;
+            /** Format: int64 */
+            orderId?: string;
+            /** Format: date */
+            planEnd?: string;
+            /** Format: date */
+            planStart?: string;
+            quantity: number;
+            remark?: string;
+            /** Format: int32 */
+            version?: number;
+            /** Format: int64 */
+            workOrderId?: string;
+        };
         BatchUpdateEmployees: {
             /** Format: int64 */
             departmentId?: string;
@@ -2829,6 +3916,117 @@ export interface components {
             responsibleUserId?: string;
             /** Format: int64 */
             workshopId?: string;
+        };
+        BatchView: {
+            code: string;
+            /** Format: date-time */
+            completedAt: string;
+            completedBy: string;
+            deviation: string;
+            /** Format: int64 */
+            id: string;
+            materialChanges: components["schemas"]["MaterialChangeView"][];
+            orderCode: string;
+            /** Format: int64 */
+            orderId: string;
+            parentCode: string;
+            /** Format: int64 */
+            parentId: string;
+            /** Format: date */
+            planEnd: string;
+            /** Format: date */
+            planStart: string;
+            product: components["schemas"]["ProductRef"];
+            quantity: number;
+            /** Format: date-time */
+            releasedAt: string;
+            releasedBy: string;
+            remark: string;
+            /** @enum {string} */
+            splitReason: "PROCESS_CHANGE" | "MATERIAL_TRIAL" | "OTHER";
+            startOperationCode: string;
+            startOperationNames: {
+                [key: string]: string;
+            };
+            /** Format: date-time */
+            startedAt: string;
+            /** @enum {string} */
+            status: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "PAUSED" | "COMPLETED";
+            unit: string;
+            /** Format: int32 */
+            version: number;
+            workOrders: components["schemas"]["BatchWorkOrderView"][];
+        };
+        BatchWorkOrderView: {
+            /** Format: int32 */
+            bomLevel: number;
+            material: components["schemas"]["ProductRef"];
+            quantity: number;
+            unit: string;
+            workOrderCode: string;
+            /** Format: int64 */
+            workOrderId: string;
+        };
+        BomFormOptions: {
+            materials: components["schemas"]["BomMaterialOption"][];
+            operations: components["schemas"]["BomOperationOption"][];
+            units: components["schemas"]["BomUnitOption"][];
+        };
+        BomLineView: {
+            allowMix: boolean;
+            alternates: {
+                [key: string]: unknown;
+            }[];
+            childWorkOrderCode: string;
+            /** Format: int64 */
+            childWorkOrderId: string;
+            fixedLoss: number;
+            /** Format: int32 */
+            lineNo: number;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            materialType: string;
+            operationCode: string;
+            operationalLoss: number;
+            processLoss: number;
+            quantity: number;
+            requiredQuantity: number;
+            standardQuantity: number;
+            unit: string;
+        };
+        BomMaterialOption: {
+            bomUnit: string;
+            code: string;
+            extraUnits: string[];
+            /** Format: int64 */
+            id: string;
+            name: string;
+            spec: string;
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+            type: string;
+            unit: string;
+        };
+        BomOperationOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            names: {
+                [key: string]: string;
+            };
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
+        BomUnitOption: {
+            category: string;
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
         };
         BomView: {
             baseQuantity: number;
@@ -2887,7 +4085,7 @@ export interface components {
             id: string;
             /** @enum {string} */
             kind: "SEGMENT" | "NG";
-            lines: components["schemas"]["LineRef"][];
+            lines: components["schemas"]["RouteLineRef"][];
             /** Format: int32 */
             next: number;
             outputMaterialCode: string;
@@ -2898,7 +4096,7 @@ export interface components {
             returnOperationId: string;
             /** Format: int32 */
             sortOrder: number;
-            steps: components["schemas"]["StepView"][];
+            steps: components["schemas"]["RouteStepView"][];
             /** Format: int64 */
             targetOperationId: string;
         };
@@ -2932,6 +4130,41 @@ export interface components {
             updatedBy: string;
             /** Format: int32 */
             version: number;
+        };
+        CalendarDay: {
+            /** Format: date */
+            date: string;
+            /** Format: int32 */
+            downtimeMinutes: number;
+            /** Format: int32 */
+            plannedMinutes: number;
+            shifts: components["schemas"]["DayShift"][];
+            /** Format: int32 */
+            weekday: number;
+        };
+        CalendarLineRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        CalendarShift: {
+            code: string;
+            color: string;
+            /** Format: time-local */
+            endTime: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            /** Format: time-local */
+            startTime: string;
+        };
+        CalendarView: {
+            days: components["schemas"]["CalendarDay"][];
+            downtimes: components["schemas"]["DowntimeView"][];
+            /** Format: int64 */
+            lineId: string;
+            shifts: components["schemas"]["CalendarShift"][];
         };
         Change: {
             after: string;
@@ -2990,6 +4223,11 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
             updatedBy: string;
+            /** Format: int32 */
+            version: number;
+        };
+        CompleteRequest: {
+            shortReason: string;
             /** Format: int32 */
             version: number;
         };
@@ -3432,6 +4670,25 @@ export interface components {
             roleIds?: string[];
             username: string;
         };
+        CurrentActivation: {
+            batchCode: string;
+            /** Format: int64 */
+            batchId: string;
+            /** @enum {string} */
+            batchStatus: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "PAUSED" | "COMPLETED";
+            /** Format: int64 */
+            id: string;
+            line: components["schemas"]["ActivationLine"];
+            operation: components["schemas"]["ActivationOperation"];
+            orderCode: string;
+            productCode: string;
+            productName: string;
+            remark: string;
+            /** Format: date-time */
+            startedAt: string;
+            startedBy: string;
+            workOrderCode: string;
+        };
         CurrentShift: {
             /** Format: date-time */
             now: string;
@@ -3466,6 +4723,24 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        DayShift: {
+            /** Format: int32 */
+            downtimeMinutes: number;
+            /** Format: int32 */
+            plannedMinutes: number;
+            remark: string;
+            /** Format: int64 */
+            shiftId: string;
+            /** @enum {string} */
+            source: "TEMPLATE" | "SITE" | "LINE";
+            templateWorking: boolean;
+            working: boolean;
+        };
+        DayShiftInput: {
+            /** Format: int64 */
+            shiftId: string;
+            working: boolean;
+        };
         DictView: {
             canEdit: boolean;
             code: string;
@@ -3478,12 +4753,47 @@ export interface components {
             /** Format: int32 */
             valueCount: number;
         };
+        DowntimeInput: {
+            allLines?: boolean;
+            /** Format: date-time */
+            endAt: string;
+            lineIds?: string[];
+            reason: string;
+            remark?: string;
+            /** Format: date-time */
+            startAt: string;
+            /** Format: int32 */
+            version?: number;
+        };
+        DowntimeView: {
+            allLines: boolean;
+            /** Format: date-time */
+            endAt: string;
+            /** Format: int64 */
+            id: string;
+            lines: components["schemas"]["CalendarLineRef"][];
+            /** Format: int32 */
+            minutes: number;
+            reason: string;
+            remark: string;
+            /** Format: date-time */
+            startAt: string;
+            /** Format: int32 */
+            version: number;
+        };
         EmployeeFormOptions: {
-            departments: components["schemas"]["Ref"][];
-            operations: components["schemas"]["OperationRef"][];
-            rotationGroups: components["schemas"]["Ref"][];
-            teams: components["schemas"]["Ref"][];
-            users: components["schemas"]["Ref"][];
+            departments: components["schemas"]["WorkforceRef"][];
+            operations: components["schemas"]["WorkforceOperationRef"][];
+            rotationGroups: components["schemas"]["WorkforceRef"][];
+            teams: components["schemas"]["WorkforceRef"][];
+            users: components["schemas"]["WorkforceRef"][];
+        };
+        EmployeeImportResult: {
+            /** Format: int32 */
+            created: number;
+            errors: string[];
+            /** Format: int32 */
+            updated: number;
         };
         EmployeeRef: {
             employeeNo: string;
@@ -3563,13 +4873,41 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        EquipmentActivationView: {
+            activation: components["schemas"]["CurrentActivation"];
+            code: string;
+            /** Format: int64 */
+            equipmentId: string;
+            lines: components["schemas"]["ActivationLine"][];
+            name: string;
+            operations: components["schemas"]["ActivationOperation"][];
+        };
         EquipmentFormOptions: {
             departments: components["schemas"]["PlaceOption"][];
             envZones: components["schemas"]["PlaceOption"][];
-            models: components["schemas"]["ModelOption"][];
-            stations: components["schemas"]["StationRef"][];
+            models: components["schemas"]["EquipmentModelOption"][];
+            stations: components["schemas"]["EquipmentStationRef"][];
             users: components["schemas"]["PlaceOption"][];
             workshops: components["schemas"]["PlaceOption"][];
+        };
+        EquipmentImportResult: {
+            /** Format: int32 */
+            created: number;
+            errors: string[];
+            /** Format: int32 */
+            updated: number;
+        };
+        EquipmentModelOption: {
+            /** @enum {string} */
+            category: "PRODUCTION" | "INSPECTION" | "ENVIRONMENT" | "ENERGY" | "AUXILIARY";
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            operationIds: string[];
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+            supplierName: string;
         };
         EquipmentModelView: {
             /** Format: int32 */
@@ -3598,6 +4936,35 @@ export interface components {
             updatedBy: string;
             /** Format: int32 */
             version: number;
+        };
+        EquipmentOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            lineIds: string[];
+            /** Format: int64 */
+            modelId: string;
+            name: string;
+            operationIds: string[];
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
+        EquipmentStationRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            lineCode: string;
+            lineName: string;
+            name: string;
+            operationCode: string;
+            /** Format: int64 */
+            operationId: string;
+            operationNames: {
+                [key: string]: string;
+            };
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+            workshopName: string;
         };
         EquipmentView: {
             /** Format: date */
@@ -3635,7 +5002,7 @@ export interface components {
             responsibleUserId: string;
             responsibleUserName: string;
             serialNo: string;
-            stations: components["schemas"]["StationRef"][];
+            stations: components["schemas"]["EquipmentStationRef"][];
             /** @enum {string} */
             status: "DRAFT" | "ACTIVE" | "INACTIVE";
             supplierName: string;
@@ -3648,10 +5015,49 @@ export interface components {
             workshopId: string;
             workshopName: string;
         };
+        FeedingPointFormOptions: {
+            equipment: components["schemas"]["EquipmentOption"][];
+            lines: components["schemas"]["FeedingPointRef"][];
+            materialGroups: components["schemas"]["FeedingPointRef"][];
+            materials: components["schemas"]["FeedingPointRef"][];
+            models: components["schemas"]["FeedingPointModelOption"][];
+            operations: components["schemas"]["FeedingPointOperationRef"][];
+        };
+        FeedingPointModelOption: {
+            code: string;
+            /** Format: int32 */
+            equipmentCount: number;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            operationIds: string[];
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+            /** Format: int32 */
+            templateCount: number;
+        };
+        FeedingPointOperationRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            names: {
+                [key: string]: string;
+            };
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
+        FeedingPointRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
         FeedingPointView: {
             allowed: components["schemas"]["AllowedView"][];
             code: string;
-            equipment: components["schemas"]["Ref"][];
+            equipment: components["schemas"]["FeedingPointRef"][];
             /** Format: int64 */
             id: string;
             /** @enum {string} */
@@ -3676,12 +5082,6 @@ export interface components {
             updatedBy: string;
             /** Format: int32 */
             version: number;
-        };
-        FormOptions: {
-            lines: components["schemas"]["LineRef"][];
-            operations: components["schemas"]["OperationChoice"][];
-            products: components["schemas"]["ProductOption"][];
-            units: components["schemas"]["UnitOption"][];
         };
         FormationStepInput: {
             capacityStep?: boolean;
@@ -3750,13 +5150,6 @@ export interface components {
         ImportEmployees: {
             rows: components["schemas"]["ImportEmployeeRow"][];
         };
-        ImportResult: {
-            /** Format: int32 */
-            created: number;
-            errors: string[];
-            /** Format: int32 */
-            updated: number;
-        };
         ItemInput: {
             allowMix?: boolean;
             alternates?: components["schemas"]["AlternateInput"][];
@@ -3808,13 +5201,36 @@ export interface components {
             temperatureMax: number;
             temperatureMin: number;
         };
-        LineRef: {
+        LineOption: {
             code: string;
             /** Format: int64 */
             id: string;
             name: string;
-            /** @enum {string} */
-            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
+        LineSideLineRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        LineSideOperationRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            names: {
+                [key: string]: string;
+            };
+        };
+        LineStockImportResult: {
+            /** Format: int32 */
+            created: number;
+            errors: string[];
+            /** Format: int32 */
+            updated: number;
+        };
+        LineWarehouseOptions: {
+            lines: components["schemas"]["LineSideLineRef"][];
+            operations: components["schemas"]["LineSideOperationRef"][];
         };
         LocaleRequest: {
             locale: string;
@@ -3833,6 +5249,23 @@ export interface components {
         LoginRequest: {
             password: string;
             username: string;
+        };
+        MaterialChangeInput: {
+            /** Format: int64 */
+            fromMaterialId?: string;
+            remark?: string;
+            /** Format: int64 */
+            toMaterialId: string;
+        };
+        MaterialChangeView: {
+            fromMaterialCode: string;
+            /** Format: int64 */
+            fromMaterialId: string;
+            operationCode: string;
+            remark: string;
+            toMaterialCode: string;
+            /** Format: int64 */
+            toMaterialId: string;
         };
         MaterialGroupView: {
             code: string;
@@ -3859,6 +5292,84 @@ export interface components {
             updatedBy: string;
             /** Format: int32 */
             version: number;
+        };
+        MaterialImportResult: {
+            /** Format: int32 */
+            created: number;
+            errors: string[];
+            /** Format: int32 */
+            updated: number;
+        };
+        MaterialReceiptView: {
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: int64 */
+            lineId: string;
+            lotNo: string;
+            materialCode: string;
+            qty: number;
+        };
+        MaterialRequestDetail: {
+            lines: components["schemas"]["MaterialRequestLineView"][];
+            receipts: components["schemas"]["MaterialReceiptView"][];
+            request: components["schemas"]["MaterialRequestView"];
+        };
+        MaterialRequestLineView: {
+            /** Format: int64 */
+            id: string;
+            /** Format: int32 */
+            lineNo: number;
+            /** Format: int64 */
+            lotId: string;
+            lotNo: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            planQty: number;
+            receivedQty: number;
+            requestQty: number;
+            unit: string;
+        };
+        MaterialRequestVersion: {
+            /** Format: int32 */
+            version: number;
+        };
+        MaterialRequestView: {
+            /** Format: date-time */
+            closedAt: string;
+            closedBy: string;
+            code: string;
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            /** Format: int64 */
+            id: string;
+            reasonCode: string;
+            reasonLabel: string;
+            remark: string;
+            /** @enum {string} */
+            status: "DRAFT" | "SUBMITTED" | "CLOSED" | "CANCELLED";
+            /** Format: date-time */
+            submittedAt: string;
+            submittedBy: string;
+            /** @enum {string} */
+            type: "PICK" | "SUPPLEMENT" | "RETURN";
+            /** Format: date-time */
+            updatedAt: string;
+            updatedBy: string;
+            /** Format: int32 */
+            version: number;
+            warehouseCode: string;
+            /** Format: int64 */
+            warehouseId: string;
+            warehouseName: string;
+            workOrderCode: string;
+            /** Format: int64 */
+            workOrderId: string;
         };
         MaterialView: {
             bomUnit: string;
@@ -3988,19 +5499,6 @@ export interface components {
             /** @enum {string} */
             status: "DRAFT" | "ACTIVE" | "INACTIVE";
         };
-        ModelOption: {
-            code: string;
-            /** Format: int32 */
-            equipmentCount: number;
-            /** Format: int64 */
-            id: string;
-            name: string;
-            operationIds: string[];
-            /** @enum {string} */
-            status: "DRAFT" | "ACTIVE" | "INACTIVE";
-            /** Format: int32 */
-            templateCount: number;
-        };
         ModelSupplier: {
             code: string;
             /** Format: int64 */
@@ -4074,6 +5572,13 @@ export interface components {
             /** @enum {string} */
             routeStatus: "DRAFT" | "ACTIVE" | "INACTIVE";
         };
+        OperationImportResult: {
+            /** Format: int32 */
+            created: number;
+            errors: string[];
+            /** Format: int32 */
+            updated: number;
+        };
         OperationOption: {
             code: string;
             /** Format: int64 */
@@ -4084,16 +5589,13 @@ export interface components {
             /** @enum {string} */
             polarity: "CATHODE" | "ANODE" | "NONE";
         };
-        OperationRef: {
-            /** Format: int64 */
-            areaId: string;
-            areaName: string;
+        OperationStationRef: {
             code: string;
             /** Format: int64 */
             id: string;
-            names: {
-                [key: string]: string;
-            };
+            lineCode: string;
+            lineName: string;
+            name: string;
             /** @enum {string} */
             status: "DRAFT" | "ACTIVE" | "INACTIVE";
         };
@@ -4126,7 +5628,7 @@ export interface components {
             reportPoint: boolean;
             /** Format: int32 */
             sortOrder: number;
-            stations: components["schemas"]["StationRef"][];
+            stations: components["schemas"]["OperationStationRef"][];
             /** @enum {string} */
             status: "DRAFT" | "ACTIVE" | "INACTIVE";
             /** Format: date-time */
@@ -4142,6 +5644,89 @@ export interface components {
         OptionView: {
             label: string;
             value: string;
+        };
+        OrderDetail: {
+            batches: components["schemas"]["BatchView"][];
+            order: components["schemas"]["OrderView"];
+            workOrders: components["schemas"]["WorkOrderView"][];
+        };
+        OrderInput: {
+            code?: string;
+            /** Format: date */
+            planEnd?: string;
+            /** Format: int64 */
+            planId?: string;
+            /** Format: date */
+            planStart?: string;
+            /** Format: int64 */
+            productId: string;
+            quantity: number;
+            remark?: string;
+            /** Format: int32 */
+            version?: number;
+        };
+        OrderMaterialOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        OrderStepView: {
+            /** Format: int64 */
+            id: string;
+            operationCode: string;
+            /** Format: int64 */
+            operationId: string;
+            operationNames: {
+                [key: string]: string;
+            };
+            /** Format: int64 */
+            segmentId: string;
+            segmentKind: string;
+            /** Format: int32 */
+            segmentNo: number;
+            /** Format: int32 */
+            seq: number;
+            wipUnit: string;
+            yieldPercent: number;
+        };
+        OrderView: {
+            /** Format: int32 */
+            batchCount: number;
+            /** @enum {string} */
+            batchMode: "SINGLE" | "MANUAL";
+            batchQuantity: number;
+            code: string;
+            /** Format: date-time */
+            completedAt: string;
+            completedBy: string;
+            completedQuantity: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: int64 */
+            id: string;
+            planCode: string;
+            /** Format: date */
+            planEnd: string;
+            /** Format: int64 */
+            planId: string;
+            /** Format: date */
+            planStart: string;
+            product: components["schemas"]["ProductRef"];
+            quantity: number;
+            /** Format: date-time */
+            releasedAt: string;
+            releasedBy: string;
+            remark: string;
+            shortReason: string;
+            /** @enum {string} */
+            source: "MES" | "ERP";
+            /** @enum {string} */
+            status: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "COMPLETED";
+            /** Format: int32 */
+            version: number;
+            /** Format: int32 */
+            workOrderCount: number;
         };
         OrgUnitView: {
             code: string;
@@ -4165,8 +5750,35 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        PageResultActivationHistoryView: {
+            items: components["schemas"]["ActivationHistoryView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultBatchView: {
+            items: components["schemas"]["BatchView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
         PageResultCustomerView: {
             items: components["schemas"]["CustomerView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultEquipmentActivationView: {
+            items: components["schemas"]["EquipmentActivationView"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -4183,8 +5795,35 @@ export interface components {
             /** Format: int32 */
             total: number;
         };
+        PageResultMaterialRequestView: {
+            items: components["schemas"]["MaterialRequestView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
         PageResultMaterialView: {
             items: components["schemas"]["MaterialView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultOrderView: {
+            items: components["schemas"]["OrderView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultStockRow: {
+            items: components["schemas"]["StockRow"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -4203,6 +5842,15 @@ export interface components {
         };
         PageResultUserView: {
             items: components["schemas"]["UserView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultWorkOrderView: {
+            items: components["schemas"]["WorkOrderView"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -4287,6 +5935,69 @@ export interface components {
             name: string;
             /** @enum {string} */
             status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
+        PlanInput: {
+            code: string;
+            /** Format: date */
+            endDate: string;
+            items: components["schemas"]["PlanItemInput"][];
+            name: string;
+            remark?: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: int32 */
+            version?: number;
+        };
+        PlanItemInput: {
+            /** Format: int64 */
+            productId: string;
+            quantity: number;
+            remark?: string;
+        };
+        PlanItemView: {
+            gap: number;
+            /** Format: int64 */
+            id: string;
+            orderedQuantity: number;
+            productCode: string;
+            /** Format: int64 */
+            productId: string;
+            productName: string;
+            quantity: number;
+            remark: string;
+            unit: string;
+        };
+        PlanLine: {
+            issued: number;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            remaining: number;
+            required: number;
+            unit: string;
+        };
+        PlanOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        PlanView: {
+            code: string;
+            /** Format: date */
+            endDate: string;
+            /** Format: int64 */
+            id: string;
+            items: components["schemas"]["PlanItemView"][];
+            name: string;
+            /** Format: int32 */
+            orderCount: number;
+            remark: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: int32 */
+            version: number;
         };
         PlantUnitView: {
             address: string;
@@ -4390,6 +6101,30 @@ export interface components {
             /** @enum {string} */
             status: "DRAFT" | "ACTIVE" | "INACTIVE";
         };
+        ProductRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            spec: string;
+            unit: string;
+        };
+        ReceiveEntry: {
+            /** Format: date */
+            expiryDate?: string;
+            /** Format: int64 */
+            lineId: string;
+            lotNo: string;
+            /** Format: date */
+            mfgDate?: string;
+            quantity: number;
+            supplierLot?: string;
+        };
+        ReceiveRequest: {
+            entries: components["schemas"]["ReceiveEntry"][];
+            /** Format: int32 */
+            version: number;
+        };
         RecipeMaterialInput: {
             dryRatio?: number;
             /** @enum {string} */
@@ -4479,13 +6214,47 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
-        Ref: {
-            code: string;
+        ReleaseNode: {
+            bomRevision: string;
+            /** Format: int32 */
+            level: number;
+            material: components["schemas"]["ProductRef"];
+            path: string;
+            problems: string[];
+            quantity: number;
+            routes: components["schemas"]["RouteOption"][];
+            unit: string;
+        };
+        ReleasePreview: {
+            nodes: components["schemas"]["ReleaseNode"][];
+        };
+        ReleaseRequest: {
+            excluded: string[];
+            routes: {
+                [key: string]: string;
+            };
+            /** Format: int32 */
+            version: number;
+        };
+        RequestLineInput: {
             /** Format: int64 */
-            id: string;
-            name: string;
+            lotId?: string;
+            /** Format: int64 */
+            materialId?: string;
+            quantity: number;
+        };
+        RequestSearch: {
+            keyword: string;
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
             /** @enum {string} */
-            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+            status: "DRAFT" | "SUBMITTED" | "CLOSED" | "CANCELLED";
+            /** @enum {string} */
+            type: "PICK" | "SUPPLEMENT" | "RETURN";
+            /** Format: int64 */
+            warehouseId: string;
         };
         ResetConfig: {
             keys: string[];
@@ -4570,9 +6339,77 @@ export interface components {
             remark: string;
             /** Format: date */
             startDate: string;
-            steps: components["schemas"]["StepView"][];
+            steps: components["schemas"]["RotationStepView"][];
             /** Format: int32 */
             version: number;
+        };
+        RotationStepView: {
+            shiftColor: string;
+            teamCode: string;
+            /** Format: int64 */
+            teamId: string;
+            teamName: string;
+        };
+        RouteFormOptions: {
+            lines: components["schemas"]["RouteLineRef"][];
+            operations: components["schemas"]["OperationChoice"][];
+            products: components["schemas"]["ProductOption"][];
+            units: components["schemas"]["RouteUnitOption"][];
+        };
+        RouteLineRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
+        RouteOption: {
+            /** Format: int64 */
+            id: string;
+            names: {
+                [key: string]: string;
+            };
+            revision: string;
+        };
+        RouteStepView: {
+            cycleSeconds: number;
+            finishedFactor: number;
+            finishedUnit: string;
+            judgeable: boolean;
+            /** Format: int32 */
+            maxProcessSeconds: number;
+            /** Format: int32 */
+            maxRefeeds: number;
+            /** Format: int32 */
+            minProcessSeconds: number;
+            operationCode: string;
+            /** Format: int64 */
+            operationId: string;
+            operationNames: {
+                [key: string]: string;
+            };
+            /** @enum {string} */
+            operationPolarity: "CATHODE" | "ANODE" | "NONE";
+            /** @enum {string} */
+            operationStatus: "DRAFT" | "ACTIVE" | "INACTIVE";
+            remark: string;
+            /** Format: int32 */
+            safeTransferMinutes: number;
+            semiFactor: number;
+            semiUnit: string;
+            /** Format: int32 */
+            seq: number;
+            wipUnit: string;
+            yieldPercent: number;
+        };
+        RouteUnitOption: {
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
         };
         RouteView: {
             branches: components["schemas"]["BranchView"][];
@@ -4582,7 +6419,7 @@ export interface components {
             gaps: components["schemas"]["CoverageGap"][];
             /** Format: int64 */
             id: string;
-            lines: components["schemas"]["LineRef"][];
+            lines: components["schemas"]["RouteLineRef"][];
             missing: string[];
             names: {
                 [key: string]: string;
@@ -4612,8 +6449,38 @@ export interface components {
             /** Format: int32 */
             version?: number;
         };
+        SaveDays: {
+            dates: string[];
+            /** Format: int64 */
+            lineId?: string;
+            remark?: string;
+            shifts: components["schemas"]["DayShiftInput"][];
+        };
+        SaveLineWarehouse: {
+            activate?: boolean;
+            code: string;
+            lineIds?: string[];
+            name?: string;
+            operationIds?: string[];
+            remark?: string;
+            /** Format: int32 */
+            version?: number;
+        };
         SaveMenuOverrides: {
             rows: components["schemas"]["MenuOverrideRow"][];
+        };
+        SaveRequest: {
+            lines: components["schemas"]["RequestLineInput"][];
+            reasonCode?: string;
+            remark?: string;
+            /** @enum {string} */
+            type: "PICK" | "SUPPLEMENT" | "RETURN";
+            /** Format: int32 */
+            version?: number;
+            /** Format: int64 */
+            warehouseId: string;
+            /** Format: int64 */
+            workOrderId?: string;
         };
         SaveShifts: {
             shifts: components["schemas"]["ShiftInput"][];
@@ -4626,6 +6493,9 @@ export interface components {
         };
         SaveTemplates: {
             templates: components["schemas"]["TemplateInput"][];
+        };
+        SaveWeekTemplate: {
+            offs: components["schemas"]["WeekOff"][];
         };
         Segment: {
             /** Format: int32 */
@@ -4747,6 +6617,35 @@ export interface components {
             /** Format: date */
             validTo: string;
         };
+        SplitInput: {
+            code?: string;
+            deviation?: string;
+            materialChanges?: components["schemas"]["MaterialChangeInput"][];
+            /** Format: int64 */
+            parentId: string;
+            /** Format: date */
+            planEnd?: string;
+            /** Format: date */
+            planStart?: string;
+            quantity: number;
+            /** @enum {string} */
+            reason: "PROCESS_CHANGE" | "MATERIAL_TRIAL" | "OTHER";
+            remark?: string;
+            /** Format: int64 */
+            startOperationId: string;
+        };
+        SplitOption: {
+            bomMaterials: components["schemas"]["OrderMaterialOption"][];
+            operationCode: string;
+            /** Format: int64 */
+            operationId: string;
+            operationNames: {
+                [key: string]: string;
+            };
+            workOrderCode: string;
+            /** Format: int64 */
+            workOrderId: string;
+        };
         StandardItemInput: {
             lowerLimit?: number;
             /** Format: int64 */
@@ -4798,16 +6697,6 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
-        StationRef: {
-            code: string;
-            /** Format: int64 */
-            id: string;
-            lineCode: string;
-            lineName: string;
-            name: string;
-            /** @enum {string} */
-            status: "DRAFT" | "ACTIVE" | "INACTIVE";
-        };
         StepInput: {
             cycleSeconds?: number;
             finishedFactor?: number;
@@ -4828,36 +6717,80 @@ export interface components {
             wipUnit?: string;
             yieldPercent?: number;
         };
-        StepView: {
-            cycleSeconds: number;
-            finishedFactor: number;
-            finishedUnit: string;
-            judgeable: boolean;
-            /** Format: int32 */
-            maxProcessSeconds: number;
-            /** Format: int32 */
-            maxRefeeds: number;
-            /** Format: int32 */
-            minProcessSeconds: number;
+        StepPlanView: {
             operationCode: string;
             /** Format: int64 */
             operationId: string;
             operationNames: {
                 [key: string]: string;
             };
-            /** @enum {string} */
-            operationPolarity: "CATHODE" | "ANODE" | "NONE";
-            /** @enum {string} */
-            operationStatus: "DRAFT" | "ACTIVE" | "INACTIVE";
-            remark: string;
             /** Format: int32 */
-            safeTransferMinutes: number;
-            semiFactor: number;
-            semiUnit: string;
+            segmentNo: number;
             /** Format: int32 */
             seq: number;
-            wipUnit: string;
-            yieldPercent: number;
+            /** Format: int64 */
+            stepId: string;
+            targetQuantity: number;
+            unit: string;
+            workOrderCode: string;
+            /** Format: int64 */
+            workOrderId: string;
+        };
+        StockImportRequest: {
+            rows: components["schemas"]["StockImportRow"][];
+        };
+        StockImportRow: {
+            expiryDate: string;
+            lotNo: string;
+            materialCode: string;
+            quantity: string;
+            supplierLot: string;
+            warehouseCode: string;
+        };
+        StockMovementRow: {
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: int64 */
+            lotId: string;
+            lotNo: string;
+            qtyAfter: number;
+            qtyDelta: number;
+            reasonCode: string;
+            refDocCode: string;
+            refDocType: string;
+            remark: string;
+            /** @enum {string} */
+            type: "INIT" | "RECEIPT_TO_LINE" | "RETURN_FROM_LINE" | "ADJUST";
+            warehouseCode: string;
+            /** Format: int64 */
+            warehouseId: string;
+        };
+        StockRow: {
+            /** Format: date */
+            expiryDate: string;
+            /** Format: int64 */
+            lotId: string;
+            lotNo: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            /** Format: date */
+            mfgDate: string;
+            qty: number;
+            /** @enum {string} */
+            quality: "RELEASED" | "QUARANTINE" | "BLOCKED";
+            supplierLot: string;
+            unit: string;
+            /** Format: date-time */
+            updatedAt: string;
+            warehouseCode: string;
+            /** Format: int64 */
+            warehouseId: string;
+            warehouseName: string;
         };
         SupplierOption: {
             code: string;
@@ -4930,8 +6863,8 @@ export interface components {
         };
         TeamFormOptions: {
             employees: components["schemas"]["EmployeeRef"][];
-            lines: components["schemas"]["Ref"][];
-            operations: components["schemas"]["OperationRef"][];
+            lines: components["schemas"]["WorkforceRef"][];
+            operations: components["schemas"]["WorkforceOperationRef"][];
             shifts: components["schemas"]["ShiftView"][];
         };
         TeamView: {
@@ -4945,13 +6878,13 @@ export interface components {
             leaderId: string;
             leaderName: string;
             leaderNo: string;
-            lines: components["schemas"]["Ref"][];
+            lines: components["schemas"]["WorkforceRef"][];
             /** Format: int32 */
             memberCount: number;
             members: components["schemas"]["EmployeeRef"][];
             missing: string[];
             name: string;
-            operations: components["schemas"]["OperationRef"][];
+            operations: components["schemas"]["WorkforceOperationRef"][];
             remark: string;
             shiftCode: string;
             shiftColor: string;
@@ -4985,6 +6918,145 @@ export interface components {
             name: string;
             /** Format: int64 */
             operationId: string;
+        };
+        TerminalBatch: {
+            /** Format: date-time */
+            activatedAt: string;
+            activatedBy: string;
+            code: string;
+            id: string;
+            orderCode: string;
+            productCode: string;
+            productName: string;
+            status: string;
+        };
+        TerminalContext: {
+            counters: components["schemas"]["TerminalCounters"];
+            equipment: components["schemas"]["TerminalEquipment"][];
+            lineCode: string;
+            lineName: string;
+            operation: components["schemas"]["TerminalOperation"];
+            operator: components["schemas"]["TerminalOperator"];
+            /** Format: date */
+            productionDay: string;
+            shiftCode: string;
+            stationCode: string;
+        };
+        TerminalCounters: {
+            /** Format: int64 */
+            in: string;
+            /** Format: int64 */
+            ng: string;
+            /** Format: int64 */
+            ok: string;
+        };
+        TerminalEquipment: {
+            batch: components["schemas"]["TerminalBatch"];
+            code: string;
+            id: string;
+            name: string;
+        };
+        TerminalEventRequest: {
+            equipmentCode: string;
+            /** Format: uuid */
+            eventId: string;
+            /** @enum {string} */
+            type: "IN" | "OUT" | "PASS";
+            units: components["schemas"]["TerminalUnit"][];
+        };
+        TerminalEventResult: {
+            duplicate: boolean;
+            errorCode: string;
+            eventId: string;
+            message: string;
+            results: components["schemas"]["TerminalUnitResult"][];
+            status: string;
+        };
+        TerminalNgCode: {
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+        };
+        TerminalOperation: {
+            code: string;
+            codingPoint: boolean;
+            id: string;
+            names: {
+                [key: string]: string;
+            };
+            ngCodes: components["schemas"]["TerminalNgCode"][];
+            resultParams: components["schemas"]["TerminalParam"][];
+        };
+        TerminalOperator: {
+            employeeId: string;
+            employeeNo: string;
+            name: string;
+            /** Format: date-time */
+            signedOnAt: string;
+            teamCode: string;
+            teamName: string;
+        };
+        TerminalParam: {
+            code: string;
+            dataType: string;
+            /** Format: int32 */
+            decimals: number;
+            names: {
+                [key: string]: string;
+            };
+            required: boolean;
+            unit: string;
+        };
+        TerminalPass: {
+            batchCode: string;
+            equipmentCode: string;
+            /** Format: date-time */
+            inTime: string;
+            ngCode: string;
+            operatorName: string;
+            /** Format: date-time */
+            outTime: string;
+            result: string;
+            unitCode: string;
+        };
+        TerminalSignOn: {
+            badge: string;
+        };
+        TerminalStationOption: {
+            code: string;
+            lineCode: string;
+            lineName: string;
+            operationCode: string;
+            operationNames: {
+                [key: string]: string;
+            };
+        };
+        TerminalUnit: {
+            code: string;
+            ngCode?: string;
+            params?: {
+                [key: string]: unknown;
+            };
+            result?: string;
+        };
+        TerminalUnitResult: {
+            code: string;
+            errorCode: string;
+            message: string;
+            operation: string;
+            state: string;
+            status: string;
+        };
+        TerminalWip: {
+            batchCode: string;
+            code: string;
+            equipmentCode: string;
+            /** Format: date-time */
+            inTime: string;
+            operatorName: string;
+            productCode: string;
+            productName: string;
         };
         TimeLimitInput: {
             /** Format: int64 */
@@ -5025,14 +7097,6 @@ export interface components {
             operationCode: string;
             quantity: number;
             unit: string;
-        };
-        UnitOption: {
-            code: string;
-            names: {
-                [key: string]: string;
-            };
-            /** @enum {string} */
-            status: "DRAFT" | "ACTIVE" | "INACTIVE";
         };
         UomOption: {
             /** @enum {string} */
@@ -5486,6 +7550,139 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        VersionRequest: {
+            /** Format: int32 */
+            version: number;
+        };
+        WarehouseOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        WarehouseView: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            /** @enum {string} */
+            kind: "RAW" | "FINISHED" | "LINE_SIDE";
+            lineIds: string[];
+            missingFields: string[];
+            name: string;
+            operationIds: string[];
+            remark: string;
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+            /** Format: date-time */
+            updatedAt: string;
+            updatedBy: string;
+            /** Format: int32 */
+            version: number;
+        };
+        WeekOff: {
+            /** Format: int64 */
+            shiftId: string;
+            /** Format: int32 */
+            weekday: number;
+        };
+        WeekTemplate: {
+            offs: components["schemas"]["WeekOff"][];
+            shifts: components["schemas"]["CalendarShift"][];
+        };
+        WorkOrderDetail: {
+            batches: components["schemas"]["BatchView"][];
+            bom: components["schemas"]["BomLineView"][];
+            steps: components["schemas"]["OrderStepView"][];
+            workOrder: components["schemas"]["WorkOrderView"];
+        };
+        WorkOrderInput: {
+            code?: string;
+            /** Format: int64 */
+            materialId: string;
+            /** Format: date */
+            planEnd?: string;
+            /** Format: date */
+            planStart?: string;
+            quantity: number;
+            remark?: string;
+            /** Format: int64 */
+            routeId?: string;
+            /** Format: int32 */
+            version?: number;
+        };
+        WorkOrderOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            quantity: number;
+            status: string;
+            unit: string;
+        };
+        WorkOrderView: {
+            /** Format: int32 */
+            batchCount: number;
+            /** @enum {string} */
+            batchMode: "SINGLE" | "MANUAL";
+            /** Format: int32 */
+            bomLevel: number;
+            bomRevision: string;
+            code: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: int64 */
+            id: string;
+            material: components["schemas"]["ProductRef"];
+            orderCode: string;
+            /** Format: int64 */
+            orderId: string;
+            /** Format: int64 */
+            parentId: string;
+            /** Format: date */
+            planEnd: string;
+            /** Format: date */
+            planStart: string;
+            quantity: number;
+            remark: string;
+            routeNames: {
+                [key: string]: string;
+            };
+            routeRevision: string;
+            /** Format: int32 */
+            seq: number;
+            shortReason: string;
+            /** @enum {string} */
+            source: "MES" | "ERP";
+            /** @enum {string} */
+            status: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "COMPLETED";
+            unit: string;
+            /** Format: int32 */
+            version: number;
+        };
+        WorkforceOperationRef: {
+            /** Format: int64 */
+            areaId: string;
+            areaName: string;
+            code: string;
+            /** Format: int64 */
+            id: string;
+            names: {
+                [key: string]: string;
+            };
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
+        WorkforceRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
     };
     responses: never;
     parameters: never;
@@ -5603,7 +7800,7 @@ export interface operations {
             };
         };
     };
-    list_17: {
+    list_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -5623,7 +7820,7 @@ export interface operations {
             };
         };
     };
-    create_19: {
+    create_25: {
         parameters: {
             query?: never;
             header?: never;
@@ -5647,7 +7844,7 @@ export interface operations {
             };
         };
     };
-    activate_17: {
+    activate_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -5669,7 +7866,7 @@ export interface operations {
             };
         };
     };
-    deactivate_17: {
+    deactivate_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -5706,7 +7903,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["FormOptions"];
+                    "*/*": components["schemas"]["BomFormOptions"];
                 };
             };
         };
@@ -5733,7 +7930,7 @@ export interface operations {
             };
         };
     };
-    get_22: {
+    get_27: {
         parameters: {
             query?: never;
             header?: never;
@@ -5755,7 +7952,7 @@ export interface operations {
             };
         };
     };
-    update_21: {
+    update_27: {
         parameters: {
             query?: never;
             header?: never;
@@ -5781,7 +7978,7 @@ export interface operations {
             };
         };
     };
-    delete_19: {
+    delete_25: {
         parameters: {
             query?: never;
             header?: never;
@@ -5871,7 +8068,212 @@ export interface operations {
             };
         };
     };
-    search_3: {
+    view_1: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                lineId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CalendarView"];
+                };
+            };
+        };
+    };
+    saveDays: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveDays"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CalendarView"];
+                };
+            };
+        };
+    };
+    downtimes: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeView"][];
+                };
+            };
+        };
+    };
+    createDowntime: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DowntimeInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeView"];
+                };
+            };
+        };
+    };
+    updateDowntime: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DowntimeInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeView"];
+                };
+            };
+        };
+    };
+    deleteDowntime: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    lines: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LineOption"][];
+                };
+            };
+        };
+    };
+    weekTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WeekTemplate"];
+                };
+            };
+        };
+    };
+    saveWeekTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveWeekTemplate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WeekTemplate"];
+                };
+            };
+        };
+    };
+    search_8: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -5896,7 +8298,7 @@ export interface operations {
             };
         };
     };
-    create_18: {
+    create_24: {
         parameters: {
             query?: never;
             header?: never;
@@ -5920,7 +8322,7 @@ export interface operations {
             };
         };
     };
-    activate_16: {
+    activate_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -5942,7 +8344,7 @@ export interface operations {
             };
         };
     };
-    deactivate_16: {
+    deactivate_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -5964,7 +8366,7 @@ export interface operations {
             };
         };
     };
-    get_21: {
+    get_26: {
         parameters: {
             query?: never;
             header?: never;
@@ -5986,7 +8388,7 @@ export interface operations {
             };
         };
     };
-    update_20: {
+    update_26: {
         parameters: {
             query?: never;
             header?: never;
@@ -6012,7 +8414,7 @@ export interface operations {
             };
         };
     };
-    delete_18: {
+    delete_24: {
         parameters: {
             query?: never;
             header?: never;
@@ -6032,7 +8434,7 @@ export interface operations {
             };
         };
     };
-    list_16: {
+    list_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -6052,7 +8454,7 @@ export interface operations {
             };
         };
     };
-    create_17: {
+    create_23: {
         parameters: {
             query?: never;
             header?: never;
@@ -6118,7 +8520,7 @@ export interface operations {
             };
         };
     };
-    importRows: {
+    importRows_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -6137,7 +8539,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ImportResult"];
+                    "*/*": components["schemas"]["EmployeeImportResult"];
                 };
             };
         };
@@ -6208,7 +8610,7 @@ export interface operations {
             };
         };
     };
-    get_20: {
+    get_25: {
         parameters: {
             query?: never;
             header?: never;
@@ -6230,7 +8632,7 @@ export interface operations {
             };
         };
     };
-    update_19: {
+    update_25: {
         parameters: {
             query?: never;
             header?: never;
@@ -6256,7 +8658,7 @@ export interface operations {
             };
         };
     };
-    delete_17: {
+    delete_23: {
         parameters: {
             query?: never;
             header?: never;
@@ -6276,7 +8678,7 @@ export interface operations {
             };
         };
     };
-    list_15: {
+    list_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -6296,7 +8698,7 @@ export interface operations {
             };
         };
     };
-    create_16: {
+    create_22: {
         parameters: {
             query?: never;
             header?: never;
@@ -6320,7 +8722,7 @@ export interface operations {
             };
         };
     };
-    activate_15: {
+    activate_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -6342,7 +8744,7 @@ export interface operations {
             };
         };
     };
-    deactivate_15: {
+    deactivate_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -6384,7 +8786,7 @@ export interface operations {
             };
         };
     };
-    get_19: {
+    get_24: {
         parameters: {
             query?: never;
             header?: never;
@@ -6406,7 +8808,7 @@ export interface operations {
             };
         };
     };
-    update_18: {
+    update_24: {
         parameters: {
             query?: never;
             header?: never;
@@ -6432,7 +8834,7 @@ export interface operations {
             };
         };
     };
-    delete_16: {
+    delete_22: {
         parameters: {
             query?: never;
             header?: never;
@@ -6572,7 +8974,7 @@ export interface operations {
             };
         };
     };
-    list_13: {
+    list_15: {
         parameters: {
             query?: never;
             header?: never;
@@ -6592,7 +8994,7 @@ export interface operations {
             };
         };
     };
-    create_14: {
+    create_20: {
         parameters: {
             query?: never;
             header?: never;
@@ -6616,7 +9018,7 @@ export interface operations {
             };
         };
     };
-    list_14: {
+    list_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -6636,7 +9038,7 @@ export interface operations {
             };
         };
     };
-    create_15: {
+    create_21: {
         parameters: {
             query?: never;
             header?: never;
@@ -6660,7 +9062,7 @@ export interface operations {
             };
         };
     };
-    activate_14: {
+    activate_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -6682,7 +9084,7 @@ export interface operations {
             };
         };
     };
-    deactivate_14: {
+    deactivate_15: {
         parameters: {
             query?: never;
             header?: never;
@@ -6724,7 +9126,7 @@ export interface operations {
             };
         };
     };
-    get_18: {
+    get_23: {
         parameters: {
             query?: never;
             header?: never;
@@ -6746,7 +9148,7 @@ export interface operations {
             };
         };
     };
-    update_17: {
+    update_23: {
         parameters: {
             query?: never;
             header?: never;
@@ -6772,7 +9174,7 @@ export interface operations {
             };
         };
     };
-    delete_15: {
+    delete_21: {
         parameters: {
             query?: never;
             header?: never;
@@ -6792,7 +9194,7 @@ export interface operations {
             };
         };
     };
-    activate_13: {
+    activate_15: {
         parameters: {
             query?: never;
             header?: never;
@@ -6836,7 +9238,7 @@ export interface operations {
             };
         };
     };
-    deactivate_13: {
+    deactivate_14: {
         parameters: {
             query?: never;
             header?: never;
@@ -6922,7 +9324,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ImportResult"];
+                    "*/*": components["schemas"]["EquipmentImportResult"];
                 };
             };
         };
@@ -6947,7 +9349,7 @@ export interface operations {
             };
         };
     };
-    get_17: {
+    get_22: {
         parameters: {
             query?: never;
             header?: never;
@@ -6969,7 +9371,7 @@ export interface operations {
             };
         };
     };
-    update_16: {
+    update_22: {
         parameters: {
             query?: never;
             header?: never;
@@ -6995,7 +9397,7 @@ export interface operations {
             };
         };
     };
-    delete_14: {
+    delete_20: {
         parameters: {
             query?: never;
             header?: never;
@@ -7063,7 +9465,7 @@ export interface operations {
             };
         };
     };
-    list_12: {
+    list_14: {
         parameters: {
             query?: never;
             header?: never;
@@ -7107,7 +9509,7 @@ export interface operations {
             };
         };
     };
-    activate_12: {
+    activate_14: {
         parameters: {
             query?: never;
             header?: never;
@@ -7129,7 +9531,7 @@ export interface operations {
             };
         };
     };
-    deactivate_12: {
+    deactivate_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -7166,7 +9568,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["FormOptions"];
+                    "*/*": components["schemas"]["FeedingPointFormOptions"];
                 };
             };
         };
@@ -7265,7 +9667,7 @@ export interface operations {
             };
         };
     };
-    list_11: {
+    list_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -7285,7 +9687,7 @@ export interface operations {
             };
         };
     };
-    create_13: {
+    create_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -7309,7 +9711,7 @@ export interface operations {
             };
         };
     };
-    activate_11: {
+    activate_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -7331,7 +9733,7 @@ export interface operations {
             };
         };
     };
-    deactivate_11: {
+    deactivate_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -7353,7 +9755,7 @@ export interface operations {
             };
         };
     };
-    get_16: {
+    get_21: {
         parameters: {
             query?: never;
             header?: never;
@@ -7375,7 +9777,7 @@ export interface operations {
             };
         };
     };
-    update_15: {
+    update_21: {
         parameters: {
             query?: never;
             header?: never;
@@ -7401,7 +9803,7 @@ export interface operations {
             };
         };
     };
-    delete_13: {
+    delete_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -7421,7 +9823,7 @@ export interface operations {
             };
         };
     };
-    search_2: {
+    search_7: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -7449,7 +9851,7 @@ export interface operations {
             };
         };
     };
-    create_12: {
+    create_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -7473,7 +9875,7 @@ export interface operations {
             };
         };
     };
-    activate_10: {
+    activate_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -7495,7 +9897,7 @@ export interface operations {
             };
         };
     };
-    deactivate_10: {
+    deactivate_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -7569,7 +9971,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ImportResult"];
+                    "*/*": components["schemas"]["MaterialImportResult"];
                 };
             };
         };
@@ -7594,7 +9996,7 @@ export interface operations {
             };
         };
     };
-    get_15: {
+    get_20: {
         parameters: {
             query?: never;
             header?: never;
@@ -7616,7 +10018,7 @@ export interface operations {
             };
         };
     };
-    update_14: {
+    update_20: {
         parameters: {
             query?: never;
             header?: never;
@@ -7642,7 +10044,7 @@ export interface operations {
             };
         };
     };
-    delete_12: {
+    delete_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -7662,7 +10064,7 @@ export interface operations {
             };
         };
     };
-    list_10: {
+    list_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -7682,7 +10084,7 @@ export interface operations {
             };
         };
     };
-    create_11: {
+    create_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -7706,7 +10108,7 @@ export interface operations {
             };
         };
     };
-    activate_9: {
+    activate_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -7748,7 +10150,7 @@ export interface operations {
             };
         };
     };
-    deactivate_9: {
+    deactivate_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -7814,7 +10216,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ImportResult"];
+                    "*/*": components["schemas"]["OperationImportResult"];
                 };
             };
         };
@@ -7839,7 +10241,7 @@ export interface operations {
             };
         };
     };
-    options_3: {
+    options_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -7901,7 +10303,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ImportResult"];
+                    "*/*": components["schemas"]["OperationImportResult"];
                 };
             };
         };
@@ -7926,7 +10328,7 @@ export interface operations {
             };
         };
     };
-    get_14: {
+    get_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -7948,7 +10350,7 @@ export interface operations {
             };
         };
     };
-    update_13: {
+    update_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -7974,7 +10376,7 @@ export interface operations {
             };
         };
     };
-    delete_11: {
+    delete_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -7994,7 +10396,7 @@ export interface operations {
             };
         };
     };
-    list_9: {
+    list_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -8014,7 +10416,7 @@ export interface operations {
             };
         };
     };
-    create_10: {
+    create_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -8038,7 +10440,7 @@ export interface operations {
             };
         };
     };
-    activate_8: {
+    activate_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -8060,7 +10462,7 @@ export interface operations {
             };
         };
     };
-    deactivate_8: {
+    deactivate_9: {
         parameters: {
             query?: never;
             header?: never;
@@ -8082,7 +10484,7 @@ export interface operations {
             };
         };
     };
-    get_13: {
+    get_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -8104,7 +10506,7 @@ export interface operations {
             };
         };
     };
-    update_12: {
+    update_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -8130,7 +10532,7 @@ export interface operations {
             };
         };
     };
-    delete_10: {
+    delete_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -8150,7 +10552,7 @@ export interface operations {
             };
         };
     };
-    list_8: {
+    list_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -8170,7 +10572,7 @@ export interface operations {
             };
         };
     };
-    create_9: {
+    create_15: {
         parameters: {
             query?: never;
             header?: never;
@@ -8194,7 +10596,7 @@ export interface operations {
             };
         };
     };
-    activate_7: {
+    activate_9: {
         parameters: {
             query?: never;
             header?: never;
@@ -8216,7 +10618,7 @@ export interface operations {
             };
         };
     };
-    deactivate_7: {
+    deactivate_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -8280,7 +10682,7 @@ export interface operations {
             };
         };
     };
-    get_12: {
+    get_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -8302,7 +10704,7 @@ export interface operations {
             };
         };
     };
-    update_11: {
+    update_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -8328,7 +10730,7 @@ export interface operations {
             };
         };
     };
-    delete_9: {
+    delete_15: {
         parameters: {
             query?: never;
             header?: never;
@@ -8374,7 +10776,7 @@ export interface operations {
             };
         };
     };
-    list_7: {
+    list_9: {
         parameters: {
             query?: never;
             header?: never;
@@ -8394,7 +10796,7 @@ export interface operations {
             };
         };
     };
-    create_8: {
+    create_14: {
         parameters: {
             query?: never;
             header?: never;
@@ -8418,7 +10820,7 @@ export interface operations {
             };
         };
     };
-    activate_6: {
+    activate_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -8440,7 +10842,7 @@ export interface operations {
             };
         };
     };
-    deactivate_6: {
+    deactivate_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -8504,7 +10906,7 @@ export interface operations {
             };
         };
     };
-    get_11: {
+    get_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -8526,7 +10928,7 @@ export interface operations {
             };
         };
     };
-    update_10: {
+    update_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -8552,7 +10954,7 @@ export interface operations {
             };
         };
     };
-    delete_8: {
+    delete_14: {
         parameters: {
             query?: never;
             header?: never;
@@ -8662,7 +11064,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ImportResult"];
+                    "*/*": components["schemas"]["EmployeeImportResult"];
                 };
             };
         };
@@ -8757,7 +11159,7 @@ export interface operations {
             };
         };
     };
-    list_6: {
+    list_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -8777,7 +11179,7 @@ export interface operations {
             };
         };
     };
-    create_7: {
+    create_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -8801,7 +11203,7 @@ export interface operations {
             };
         };
     };
-    activate_5: {
+    activate_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -8823,7 +11225,7 @@ export interface operations {
             };
         };
     };
-    deactivate_5: {
+    deactivate_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -8860,12 +11262,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["FormOptions"];
+                    "*/*": components["schemas"]["RouteFormOptions"];
                 };
             };
         };
     };
-    get_10: {
+    get_15: {
         parameters: {
             query?: never;
             header?: never;
@@ -8887,7 +11289,7 @@ export interface operations {
             };
         };
     };
-    update_9: {
+    update_15: {
         parameters: {
             query?: never;
             header?: never;
@@ -8913,7 +11315,7 @@ export interface operations {
             };
         };
     };
-    delete_7: {
+    delete_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -9023,7 +11425,7 @@ export interface operations {
             };
         };
     };
-    search_1: {
+    search_6: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -9049,7 +11451,7 @@ export interface operations {
             };
         };
     };
-    create_6: {
+    create_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -9073,7 +11475,7 @@ export interface operations {
             };
         };
     };
-    activate_4: {
+    activate_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -9095,7 +11497,7 @@ export interface operations {
             };
         };
     };
-    deactivate_4: {
+    deactivate_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -9117,7 +11519,7 @@ export interface operations {
             };
         };
     };
-    options_2: {
+    options_5: {
         parameters: {
             query?: {
                 type?: "MATERIAL" | "EQUIPMENT" | "TOOLING_SPARE";
@@ -9159,7 +11561,7 @@ export interface operations {
             };
         };
     };
-    get_9: {
+    get_14: {
         parameters: {
             query?: never;
             header?: never;
@@ -9181,7 +11583,7 @@ export interface operations {
             };
         };
     };
-    update_8: {
+    update_14: {
         parameters: {
             query?: never;
             header?: never;
@@ -9207,7 +11609,7 @@ export interface operations {
             };
         };
     };
-    delete_6: {
+    delete_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -9227,7 +11629,7 @@ export interface operations {
             };
         };
     };
-    list_5: {
+    list_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -9247,7 +11649,7 @@ export interface operations {
             };
         };
     };
-    create_5: {
+    create_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -9271,7 +11673,7 @@ export interface operations {
             };
         };
     };
-    activate_3: {
+    activate_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -9293,7 +11695,7 @@ export interface operations {
             };
         };
     };
-    deactivate_3: {
+    deactivate_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -9359,7 +11761,7 @@ export interface operations {
             };
         };
     };
-    get_8: {
+    get_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -9381,7 +11783,7 @@ export interface operations {
             };
         };
     };
-    update_7: {
+    update_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -9407,7 +11809,7 @@ export interface operations {
             };
         };
     };
-    delete_5: {
+    delete_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -9427,7 +11829,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    list_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -9447,7 +11849,7 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    create_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -9471,7 +11873,7 @@ export interface operations {
             };
         };
     };
-    activate_2: {
+    activate_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -9493,7 +11895,7 @@ export interface operations {
             };
         };
     };
-    deactivate_2: {
+    deactivate_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -9515,7 +11917,7 @@ export interface operations {
             };
         };
     };
-    options_1: {
+    options_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -9535,7 +11937,7 @@ export interface operations {
             };
         };
     };
-    get_7: {
+    get_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -9557,7 +11959,7 @@ export interface operations {
             };
         };
     };
-    update_6: {
+    update_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -9583,7 +11985,7 @@ export interface operations {
             };
         };
     };
-    delete_4: {
+    delete_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -9603,7 +12005,942 @@ export interface operations {
             };
         };
     };
-    list_21: {
+    search_5: {
+        parameters: {
+            query?: {
+                keyword?: string;
+                statuses?: ("DRAFT" | "RELEASED" | "IN_PROGRESS" | "PAUSED" | "COMPLETED")[];
+                orderId?: string;
+                workOrderId?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultBatchView"];
+                };
+            };
+        };
+    };
+    create_9: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BatchInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchView"];
+                };
+            };
+        };
+    };
+    split: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SplitInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchView"];
+                };
+            };
+        };
+    };
+    get_11: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchDetail"];
+                };
+            };
+        };
+    };
+    update_11: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BatchInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchView"];
+                };
+            };
+        };
+    };
+    delete_9: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    complete_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchView"];
+                };
+            };
+        };
+    };
+    pause: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchView"];
+                };
+            };
+        };
+    };
+    release_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchView"];
+                };
+            };
+        };
+    };
+    resume: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchView"];
+                };
+            };
+        };
+    };
+    splitOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SplitOption"][];
+                };
+            };
+        };
+    };
+    withdraw_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BatchView"];
+                };
+            };
+        };
+    };
+    search_4: {
+        parameters: {
+            query?: {
+                keyword?: string;
+                productId?: string;
+                statuses?: ("DRAFT" | "RELEASED" | "IN_PROGRESS" | "COMPLETED")[];
+                planId?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultOrderView"];
+                };
+            };
+        };
+    };
+    create_8: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderView"];
+                };
+            };
+        };
+    };
+    materials: {
+        parameters: {
+            query?: {
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductRef"][];
+                };
+            };
+        };
+    };
+    products: {
+        parameters: {
+            query?: {
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductRef"][];
+                };
+            };
+        };
+    };
+    routes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RouteOption"][];
+                };
+            };
+        };
+    };
+    get_10: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderDetail"];
+                };
+            };
+        };
+    };
+    update_10: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderView"];
+                };
+            };
+        };
+    };
+    delete_8: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    complete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderView"];
+                };
+            };
+        };
+    };
+    release_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReleaseRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderDetail"];
+                };
+            };
+        };
+    };
+    releasePreview_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReleasePreview"];
+                };
+            };
+        };
+    };
+    withdraw_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderView"];
+                };
+            };
+        };
+    };
+    list_5: {
+        parameters: {
+            query?: {
+                keyword?: string;
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanView"][];
+                };
+            };
+        };
+    };
+    create_7: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanView"];
+                };
+            };
+        };
+    };
+    options_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanOption"][];
+                };
+            };
+        };
+    };
+    get_9: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanView"];
+                };
+            };
+        };
+    };
+    update_9: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanView"];
+                };
+            };
+        };
+    };
+    delete_7: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    search_3: {
+        parameters: {
+            query?: {
+                keyword?: string;
+                materialId?: string;
+                statuses?: ("DRAFT" | "RELEASED" | "IN_PROGRESS" | "COMPLETED")[];
+                orderId?: string;
+                standalone?: boolean;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultWorkOrderView"];
+                };
+            };
+        };
+    };
+    create_6: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkOrderInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkOrderView"];
+                };
+            };
+        };
+    };
+    get_8: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkOrderDetail"];
+                };
+            };
+        };
+    };
+    update_8: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkOrderInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkOrderView"];
+                };
+            };
+        };
+    };
+    delete_6: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    complete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkOrderView"];
+                };
+            };
+        };
+    };
+    release: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReleaseRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkOrderDetail"];
+                };
+            };
+        };
+    };
+    releasePreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReleasePreview"];
+                };
+            };
+        };
+    };
+    withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkOrderView"];
+                };
+            };
+        };
+    };
+    list_23: {
         parameters: {
             query?: never;
             header?: never;
@@ -9623,7 +12960,7 @@ export interface operations {
             };
         };
     };
-    get_6: {
+    get_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -9719,7 +13056,7 @@ export interface operations {
             };
         };
     };
-    list_20: {
+    list_22: {
         parameters: {
             query?: {
                 standalone?: boolean;
@@ -9741,7 +13078,7 @@ export interface operations {
             };
         };
     };
-    get_5: {
+    get_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -9763,7 +13100,7 @@ export interface operations {
             };
         };
     };
-    update_5: {
+    update_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -9815,7 +13152,7 @@ export interface operations {
             };
         };
     };
-    list_19: {
+    list_21: {
         parameters: {
             query: {
                 kind: "SYSTEM" | "BUSINESS";
@@ -9861,7 +13198,7 @@ export interface operations {
             };
         };
     };
-    options: {
+    options_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9953,7 +13290,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -9979,7 +13316,7 @@ export interface operations {
             };
         };
     };
-    activate_1: {
+    activate_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -10003,7 +13340,7 @@ export interface operations {
             };
         };
     };
-    deactivate_1: {
+    deactivate_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10027,7 +13364,7 @@ export interface operations {
             };
         };
     };
-    update_4: {
+    update_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -10054,7 +13391,7 @@ export interface operations {
             };
         };
     };
-    delete_3: {
+    delete_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -10075,7 +13412,7 @@ export interface operations {
             };
         };
     };
-    search_4: {
+    search_10: {
         parameters: {
             query?: {
                 username?: string;
@@ -10215,7 +13552,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -10235,7 +13572,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -10259,7 +13596,7 @@ export interface operations {
             };
         };
     };
-    activate: {
+    activate_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10281,7 +13618,7 @@ export interface operations {
             };
         };
     };
-    deactivate: {
+    deactivate_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -10303,7 +13640,7 @@ export interface operations {
             };
         };
     };
-    get_4: {
+    get_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -10325,7 +13662,7 @@ export interface operations {
             };
         };
     };
-    update_3: {
+    update_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -10351,7 +13688,7 @@ export interface operations {
             };
         };
     };
-    delete_2: {
+    delete_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -10435,7 +13772,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -10455,7 +13792,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -10479,7 +13816,7 @@ export interface operations {
             };
         };
     };
-    get_3: {
+    get_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -10501,7 +13838,7 @@ export interface operations {
             };
         };
     };
-    update_2: {
+    update_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -10527,7 +13864,7 @@ export interface operations {
             };
         };
     };
-    delete_1: {
+    delete_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -10688,7 +14025,7 @@ export interface operations {
             };
         };
     };
-    list_18: {
+    list_20: {
         parameters: {
             query?: never;
             header?: never;
@@ -10728,7 +14065,7 @@ export interface operations {
             };
         };
     };
-    get_2: {
+    get_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -10748,7 +14085,7 @@ export interface operations {
             };
         };
     };
-    update_1: {
+    update_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -10772,7 +14109,7 @@ export interface operations {
             };
         };
     };
-    search: {
+    search_2: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -10800,7 +14137,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    create_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10824,7 +14161,7 @@ export interface operations {
             };
         };
     };
-    get_1: {
+    get_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10846,7 +14183,7 @@ export interface operations {
             };
         };
     };
-    update: {
+    update_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10872,7 +14209,7 @@ export interface operations {
             };
         };
     };
-    delete: {
+    delete_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10936,7 +14273,7 @@ export interface operations {
             };
         };
     };
-    get: {
+    get_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -11003,6 +14340,842 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    search_1: {
+        parameters: {
+            query?: {
+                lineId?: string;
+                operationId?: string;
+                keyword?: string;
+                activated?: boolean;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultEquipmentActivationView"];
+                };
+            };
+        };
+    };
+    activate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EquipmentActivationView"][];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    candidates: {
+        parameters: {
+            query?: {
+                equipmentIds?: string[];
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ActivationCandidate"][];
+                };
+            };
+        };
+    };
+    history: {
+        parameters: {
+            query?: {
+                equipmentId?: string;
+                batchId?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultActivationHistoryView"];
+                };
+            };
+        };
+    };
+    options_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ActivationOptions"];
+                };
+            };
+        };
+    };
+    search_9: {
+        parameters: {
+            query?: {
+                warehouseId?: string;
+                keyword?: string;
+                includeZero?: boolean;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultStockRow"];
+                };
+            };
+        };
+    };
+    importRows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StockImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LineStockImportResult"];
+                };
+            };
+        };
+    };
+    movements: {
+        parameters: {
+            query: {
+                lotId: string;
+                warehouseId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StockMovementRow"][];
+                };
+            };
+        };
+    };
+    warehouses_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WarehouseOption"][];
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WarehouseView"][];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveLineWarehouse"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WarehouseView"];
+                };
+            };
+        };
+    };
+    activate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdsRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deactivate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdsRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    options: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LineWarehouseOptions"];
+                };
+            };
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveLineWarehouse"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WarehouseView"];
+                };
+            };
+        };
+    };
+    delete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    search: {
+        parameters: {
+            query: {
+                search: components["schemas"]["RequestSearch"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultMaterialRequestView"];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MaterialRequestDetail"];
+                };
+            };
+        };
+    };
+    plan: {
+        parameters: {
+            query: {
+                workOrderId: string;
+                warehouseId: string;
+                requestId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanLine"][];
+                };
+            };
+        };
+    };
+    returnCandidates: {
+        parameters: {
+            query: {
+                warehouseId: string;
+                keyword?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultStockRow"];
+                };
+            };
+        };
+    };
+    warehouses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WarehouseOption"][];
+                };
+            };
+        };
+    };
+    workOrders: {
+        parameters: {
+            query?: {
+                keyword?: string;
+                warehouseId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkOrderOption"][];
+                };
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MaterialRequestDetail"];
+                };
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MaterialRequestDetail"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    close: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaterialRequestVersion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MaterialRequestDetail"];
+                };
+            };
+        };
+    };
+    receive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceiveRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MaterialRequestDetail"];
+                };
+            };
+        };
+    };
+    submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaterialRequestVersion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MaterialRequestDetail"];
+                };
+            };
+        };
+    };
+    stations_1: {
+        parameters: {
+            query?: {
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalStationOption"][];
+                };
+            };
+        };
+    };
+    context: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalContext"];
+                };
+            };
+        };
+    };
+    event: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TerminalEventRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalEventResult"];
+                };
+            };
+        };
+    };
+    passes: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalPass"][];
+                };
+            };
+        };
+    };
+    signOff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalContext"];
+                };
+            };
+        };
+    };
+    signOn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TerminalSignOn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalContext"];
+                };
+            };
+        };
+    };
+    wip: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalWip"][];
+                };
             };
         };
     };

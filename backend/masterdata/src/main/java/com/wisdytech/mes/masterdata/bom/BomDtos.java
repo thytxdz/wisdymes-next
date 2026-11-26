@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.bom;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMax;
@@ -136,6 +137,7 @@ final class BomDtos {
      * 编辑页面要选的东西。草稿和停用的也返回，由前端标出状态；启用时才要求都是启用的。
      * 物料一次全部返回（产品 + 采购件），以后物料很多时再改成按关键字查询。
      */
+    @Schema(name = "BomFormOptions")
     record FormOptions(List<MaterialOption> materials, List<OperationOption> operations, List<UnitOption> units) {
     }
 
@@ -145,14 +147,17 @@ final class BomDtos {
      * @param bomUnit    BOM 默认单位，为空表示用基本单位
      * @param extraUnits 物料自己维护了换算的单位（跨类别，例如卷、桶）
      */
+    @Schema(name = "BomMaterialOption")
     record MaterialOption(long id, String code, String name, String spec, String type, DataStatus status,
                           String unit, String bomUnit, List<String> extraUnits) {
     }
 
+    @Schema(name = "BomOperationOption")
     record OperationOption(long id, String code, Map<String, String> names, DataStatus status) {
     }
 
     /** @param category 类别；同类别（不是包装类）的单位之间自动换算 */
+    @Schema(name = "BomUnitOption")
     record UnitOption(String code, Map<String, String> names, String category, DataStatus status) {
     }
 

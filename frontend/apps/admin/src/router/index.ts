@@ -21,6 +21,13 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { public: true } },
+    // 工位终端（2026-11-25）：全屏，不带左侧菜单；工位编码可以写在地址里，也可以第一次打开时选
+    {
+      path: '/terminal/:stationCode?',
+      name: 'terminal',
+      component: () => import('@/views/production/terminal/TerminalView.vue'),
+      meta: { title: 'nav.stationTerminal', permission: 'execution.terminal.use', key: 'production.terminal' },
+    },
     {
       path: '/',
       component: () => import('@/layouts/AdminLayout.vue'),
@@ -155,6 +162,96 @@ export const router = createRouter({
           name: 'employee',
           component: () => import('@/views/masterdata/workforce/EmployeeListView.vue'),
           meta: { title: 'nav.employee', permission: 'masterdata.employee.read', key: 'masterdata.employee' },
+        },
+        // 计划管理（2026-11-24；2026-11-25 改名）：生产计划 → 生产订单 → 生产工单（按 BOM 层级）→ 生产批次；生产日历是主数据
+        {
+          path: 'planning/plans',
+          name: 'planning-plan',
+          component: () => import('@/views/planning/plan/PlanListView.vue'),
+          meta: { title: 'nav.productionPlan', permission: 'planning.plan.read', key: 'planning.plan' },
+        },
+        {
+          path: 'planning/orders',
+          name: 'planning-order',
+          component: () => import('@/views/planning/order/OrderListView.vue'),
+          meta: { title: 'nav.productionOrder', permission: 'planning.order.read', key: 'planning.order' },
+        },
+        {
+          path: 'planning/orders/:id',
+          name: 'planning-order-detail',
+          component: () => import('@/views/planning/order/OrderDetailView.vue'),
+          meta: { title: 'nav.productionOrderDetail', permission: 'planning.order.read', key: 'planning.order' },
+        },
+        {
+          path: 'planning/work-orders',
+          name: 'work-order',
+          component: () => import('@/views/planning/workorder/WorkOrderListView.vue'),
+          meta: { title: 'nav.workOrder', permission: 'planning.workOrder.read', key: 'planning.workOrder' },
+        },
+        {
+          path: 'planning/work-orders/:id',
+          name: 'work-order-detail',
+          component: () => import('@/views/planning/workorder/WorkOrderDetailView.vue'),
+          meta: { title: 'nav.workOrderDetail', permission: 'planning.workOrder.read', key: 'planning.workOrder' },
+        },
+        {
+          path: 'planning/batches',
+          name: 'planning-batch',
+          component: () => import('@/views/planning/batch/BatchListView.vue'),
+          meta: { title: 'nav.productionBatch', permission: 'planning.batch.read', key: 'planning.batch' },
+        },
+        {
+          path: 'planning/calendar',
+          name: 'planning-calendar',
+          component: () => import('@/views/planning/calendar/CalendarView.vue'),
+          meta: { title: 'nav.productionCalendar', permission: 'masterdata.calendar.read', key: 'planning.calendar' },
+        },
+        // 生产管理（2026-11-25）：设备激活批次
+        {
+          path: 'production/activations',
+          name: 'production-activation',
+          component: () => import('@/views/production/activation/ActivationListView.vue'),
+          meta: { title: 'nav.equipmentActivation', permission: 'production.activation.read', key: 'production.activation' },
+        },
+        // 物料与线边（2026-11-26）
+        {
+          path: 'production/line-warehouses',
+          name: 'production-line-warehouse',
+          component: () => import('@/views/production/material/LineWarehouseListView.vue'),
+          meta: { title: 'nav.lineWarehouse', permission: 'production.lineWarehouse.read', key: 'production.lineWarehouse' },
+        },
+        {
+          path: 'production/material-picks',
+          name: 'production-pick',
+          component: () => import('@/views/production/material/MaterialRequestListView.vue'),
+          props: { scope: 'pick' },
+          meta: { title: 'nav.materialPick', permission: 'production.materialRequest.read', key: 'production.pick' },
+        },
+        {
+          path: 'production/material-supplements',
+          name: 'production-supplement',
+          component: () => import('@/views/production/material/MaterialRequestListView.vue'),
+          props: { scope: 'supplement' },
+          meta: { title: 'nav.materialSupplement', permission: 'production.materialRequest.read', key: 'production.supplement' },
+        },
+        {
+          path: 'production/material-returns',
+          name: 'production-return',
+          component: () => import('@/views/production/material/MaterialRequestListView.vue'),
+          props: { scope: 'return' },
+          meta: { title: 'nav.materialReturn', permission: 'production.materialRequest.read', key: 'production.return' },
+        },
+        {
+          path: 'production/line-stock',
+          name: 'production-line-stock',
+          component: () => import('@/views/production/material/LineStockView.vue'),
+          meta: { title: 'nav.lineStock', permission: 'production.lineStock.read', key: 'production.lineStock' },
+        },
+        {
+          path: 'production/terminal',
+          name: 'production-terminal',
+          component: () => import('@/views/production/terminal/TerminalLauncherView.vue'),
+          meta: { title: 'nav.stationTerminal', permission: 'execution.terminal.use', key: 'production.terminal' },
         },
         {
           path: 'masterdata/roster',

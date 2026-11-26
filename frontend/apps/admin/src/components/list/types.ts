@@ -13,6 +13,8 @@ export interface SearchField {
   label: string
   type: 'text' | 'select'
   options?: FieldOption[]
+  /** 选项的 label 是数据（例如产线名称），不是翻译键，直接显示 */
+  rawOptionLabels?: boolean
   /** 用户没有设置过时是否显示，默认显示 */
   visible?: boolean
   /** 输入框宽度（像素） */

@@ -1,0 +1,32 @@
+package com.wisdytech.mes.planning;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * 工单的工艺流程快照（下达时冻结）的公开查询接口（2026-11-25）：EIP 进出站时按它判断在制品下一道该做哪道工序。
+ * 快照下达后不再改，调用方可以长期缓存。
+ */
+public interface WorkOrderRoutes {
+
+    /** 工单的流程快照；工单不存在或已删除时为空 */
+    Optional<WorkOrderRoute> route(long workOrderId);
+
+    /**
+     * @param materialId 工单生产的物料（在制品的物料）
+     * @param steps      全部步骤，按段号、步骤顺序排好
+     */
+    record WorkOrderRoute(long workOrderId, String code, long materialId, List<RouteStep> steps) {
+    }
+
+    /**
+     * 一个步骤。
+     *
+     * @param segmentKind   SEGMENT 正常段、NG 不良处理段
+     * @param nextSegmentId 这一段做完后进入的段（为空表示本工单到此结束）
+     * @param lineIds       这一段适用的产线，空表示不限
+     */
+    record RouteStep(long id, long workOrderId, long segmentId, String segmentKind, int segmentNo,
+                     Long nextSegmentId, int seq, long operationId, String operationCode, List<Long> lineIds) {
+    }
+}

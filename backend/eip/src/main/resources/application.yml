@@ -1,0 +1,51 @@
+# 执行程序 eip（第 5.1 节）。数据库和 mes-server 是同一个；迁移只由 mes-server 做，eip 只校验
+spring:
+  application:
+    name: eip
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${WISDYMES_DB_URL:jdbc:postgresql://localhost:5432/wisdymes}
+    username: ${WISDYMES_DB_USER:wisdymes}
+    password: ${WISDYMES_DB_PASSWORD:wisdymes}
+    hikari:
+      maximum-pool-size: ${WISDYMES_EIP_DB_POOL:30}
+  flyway:
+    locations: classpath:db/migration
+    schemas: platform
+  session:
+    jdbc:
+      initialize-schema: never
+      table-name: platform.spring_session
+
+server:
+  port: ${WISDYMES_EIP_PORT:8095}
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+wisdymes:
+  eip:
+    enabled: true
+    # 上位机请求头 X-EIP-Token 要带的共享令牌，必须用环境变量配置（至少 16 个字符），没配置就不启动
+    token: ${WISDYMES_EIP_TOKEN:}
+  i18n:
+    default-locale: zh-CN
+    supported: zh-CN,en-US
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

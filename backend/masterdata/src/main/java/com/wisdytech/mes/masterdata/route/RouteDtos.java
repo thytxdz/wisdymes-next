@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.route;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.wisdytech.mes.masterdata.operation.Polarity;
 import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.Valid;
@@ -62,6 +63,7 @@ final class RouteDtos {
      * @param judgeable 工序有参与判定的产品结果参数，可以拉出 NG 分支
      * @see StepInput 各字段的含义
      */
+    @Schema(name = "RouteStepView")
     record StepView(long operationId, String operationCode, Map<String, String> operationNames,
                     Polarity operationPolarity, DataStatus operationStatus, boolean judgeable, int seq,
                     Integer safeTransferMinutes, Integer minProcessSeconds, Integer maxProcessSeconds,
@@ -70,6 +72,7 @@ final class RouteDtos {
                     String remark) {
     }
 
+    @Schema(name = "RouteLineRef")
     record LineRef(long id, String code, String name, DataStatus status) {
     }
 
@@ -189,11 +192,13 @@ final class RouteDtos {
      * 编辑页面要选的东西（有流程的新建或修改权限就能取，不要求物料、工序、工厂结构的查看权限）。
      * 草稿和停用的也返回，由前端标出状态；启用时才要求都是启用的。
      */
+    @Schema(name = "RouteFormOptions")
     record FormOptions(List<ProductOption> products, List<OperationChoice> operations, List<LineRef> lines,
                        List<UnitOption> units) {
     }
 
     /** 计量单位（步骤的在制品、半成品、成品单位） */
+    @Schema(name = "RouteUnitOption")
     record UnitOption(String code, Map<String, String> names, DataStatus status) {
     }
 

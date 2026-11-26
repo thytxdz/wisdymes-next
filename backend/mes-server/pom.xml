@@ -23,6 +23,23 @@
             <artifactId>masterdata</artifactId>
         </dependency>
         <dependency>
+            <groupId>com.wisdytech.mes</groupId>
+            <artifactId>planning</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wisdytech.mes</groupId>
+            <artifactId>inventory</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wisdytech.mes</groupId>
+            <artifactId>production</artifactId>
+        </dependency>
+        <!-- 只读：实现计划管理的 ProductionActivity 端口；进出站接口只在 eip 进程里注册 -->
+        <dependency>
+            <groupId>com.wisdytech.mes</groupId>
+            <artifactId>execution</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>

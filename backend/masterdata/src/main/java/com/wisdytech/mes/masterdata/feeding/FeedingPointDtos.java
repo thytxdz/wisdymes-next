@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.feeding;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -24,9 +25,11 @@ final class FeedingPointDtos {
 
     enum Kind { EQUIPMENT, PUBLIC }
 
+    @Schema(name = "FeedingPointRef")
     record Ref(long id, String code, String name, DataStatus status) {
     }
 
+    @Schema(name = "FeedingPointOperationRef")
     record OperationRef(long id, String code, Map<String, String> names, DataStatus status) {
     }
 
@@ -89,6 +92,7 @@ final class FeedingPointDtos {
     }
 
     /** 型号（只列生产类）：能做的工序、有几台设备、有几个模板 */
+    @Schema(name = "FeedingPointModelOption")
     record ModelOption(long id, String code, String name, List<Long> operationIds, int equipmentCount,
                        int templateCount, DataStatus status) {
     }
@@ -98,6 +102,7 @@ final class FeedingPointDtos {
                            DataStatus status) {
     }
 
+    @Schema(name = "FeedingPointFormOptions")
     record FormOptions(List<ModelOption> models, List<EquipmentOption> equipment, List<OperationRef> operations,
                        List<Ref> lines, List<Ref> materials, List<Ref> materialGroups) {
     }

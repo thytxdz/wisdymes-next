@@ -1,3 +1,7 @@
+import planningZh from './planning.zh-CN'
+import productionZh from './production.zh-CN'
+import lineSideZh from './lineSide.zh-CN'
+
 // 界面文字一律用翻译键，禁止在页面里直接写中文（见 docs/architecture 第 7.8 节）
 export default {
   app: {
@@ -95,6 +99,23 @@ export default {
     restore: '恢复默认',
   },
   nav: {
+    planning: '计划管理',
+    productionPlan: '生产计划',
+    productionOrder: '生产订单',
+    productionOrderDetail: '订单详情',
+    workOrder: '生产工单',
+    workOrderDetail: '工单详情',
+    productionBatch: '生产批次',
+    productionCalendar: '生产日历',
+    production: '生产管理',
+    equipmentActivation: '设备激活',
+    stationTerminal: '工位终端',
+    lineSideMaterial: '物料与线边',
+    lineWarehouse: '线边库',
+    materialPick: '领料申请',
+    materialSupplement: '补料申请',
+    materialReturn: '退料',
+    lineStock: '线边库存',
     feedingPoint: '上料点',
     workforce: '人员班组',
     shift: '班次管理',
@@ -1497,4 +1518,7 @@ export default {
       remark: '备注',
     },
   },
+  ...planningZh,
+  ...productionZh,
+  ...lineSideZh,
 }

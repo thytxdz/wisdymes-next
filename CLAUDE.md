@@ -14,10 +14,11 @@
 
 ## 目录
 
-- `backend/`：Maven 多模块。`platform`、`masterdata` 等业务模块是普通 jar；`mes-server`（以后还有 `eip`）是可运行程序。
+- `backend/`：Maven 多模块。`platform`、`masterdata` 等业务模块是普通 jar；`mes-server`、`eip`（设备进出站，迁移只由 mes-server 做）是可运行程序。
 - `frontend/`：pnpm 工作区。`apps/admin` 是管理端，`apps/pda`（以后加入）是手持端。
 - `docker/`：开发用的数据库。
-- `bin/`：`env.sh`（工具路径）、`gate`（门禁）、`dev-db`（开发数据库）。
+- `bin/`：`env.sh`（工具路径）、`gate`（门禁）、`dev-db`（开发数据库）、`dev-server`、`dev-eip`。
+- `tools/eip-simulator/`：设备模拟器和压测工具（JDK 直接运行，不进门禁）。
 
 ## 模块铁律（第 5.2 节）
 

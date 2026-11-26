@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.equipment;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -43,6 +44,7 @@ final class EquipmentDtos {
     }
 
     /** 工位，带它所在的产线、车间和做的工序 */
+    @Schema(name = "EquipmentStationRef")
     record StationRef(long id, String code, String name, String lineCode, String lineName, String workshopName,
                       Long operationId, String operationCode, Map<String, String> operationNames,
                       DataStatus status) {
@@ -116,6 +118,7 @@ final class EquipmentDtos {
     }
 
     /** @param operationIds 型号能做的工序（只能挂做这些工序的工位） */
+    @Schema(name = "EquipmentModelOption")
     record ModelOption(long id, String code, String name, EquipmentCategory category, String supplierName,
                        List<Long> operationIds, DataStatus status) {
     }
@@ -145,6 +148,7 @@ final class EquipmentDtos {
         MODEL, GRADE, WORKSHOP, ENV_ZONE, RESPONSIBLE_USER, DEPARTMENT
     }
 
+    @Schema(name = "EquipmentImportResult")
     record ImportResult(int created, int updated, List<String> errors) {
     }
 }

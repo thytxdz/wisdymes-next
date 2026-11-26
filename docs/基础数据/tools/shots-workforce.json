@@ -1,0 +1,157 @@
+{
+ "base": "http://localhost:5173",
+ "user": "admin",
+ "password": "<本机开发库管理员密码，见 bin/dev-server>",
+ "shots": [
+  {
+   "name": "shift-list",
+   "path": "/masterdata/shifts"
+  },
+  {
+   "name": "shift-template",
+   "path": "/masterdata/shifts",
+   "clip": ".timeline"
+  },
+  {
+   "name": "team-list",
+   "path": "/masterdata/teams"
+  },
+  {
+   "name": "team-edit",
+   "path": "/masterdata/teams",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('编辑').click()"
+   ],
+   "actionWait": 1500,
+   "clip": ".el-dialog"
+  },
+  {
+   "name": "team-generate",
+   "path": "/masterdata/teams",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('快速生成').click()",
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);const d = dlg(); setv(d.querySelector('input[data-test=\"gen-name\"]'), '涂布'); setv(d.querySelector('input[data-test=\"gen-code\"]'), 'TB')"
+   ],
+   "actionWait": 1200,
+   "clip": ".el-dialog",
+   "height": 1000
+  },
+  {
+   "name": "team-members",
+   "path": "/masterdata/teams",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);[...document.querySelectorAll('[data-test=\"member-count\"]')][2].click()"
+   ],
+   "actionWait": 1500
+  },
+  {
+   "name": "employee-list",
+   "path": "/masterdata/employees"
+  },
+  {
+   "name": "employee-edit",
+   "path": "/masterdata/employees",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('编辑').click()"
+   ],
+   "actionWait": 1500,
+   "clip": ".el-dialog"
+  },
+  {
+   "name": "employee-skills",
+   "path": "/masterdata/employees",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('编辑').click()",
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);[...dlg().querySelectorAll('.el-tabs__item')][1].click()"
+   ],
+   "actionWait": 1200,
+   "clip": ".el-dialog"
+  },
+  {
+   "name": "employee-import",
+   "path": "/masterdata/employees",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('从 Excel 粘贴').click()",
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);setv(dlg().querySelector('textarea'), \"工号\\t姓名\\t工牌卡号\\t部门编码\\t岗位\\t电话\\t入职日期\\t班组编码\\nE1021\\t马超\\tC1021\\t\\t操作工\\t\\t2026-03-02\\t\\nE1022\\t林娜\\tC1022\\t\\t操作工\\t\\t2026-03-02\\t\\nE1023\\t高原\\tC1023\\t\\t质检员\\t\\t2026/3/9\\tDEMO-HC-D\")"
+   ],
+   "actionWait": 1200,
+   "clip": ".el-dialog",
+   "height": 1100
+  },
+  {
+   "name": "employee-batch",
+   "path": "/masterdata/employees",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);[...document.querySelectorAll('.el-table__body tr')].slice(0,3).forEach(r => r.querySelector('.el-checkbox').click())",
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('批量修改').click()"
+   ],
+   "actionWait": 1200,
+   "clip": ".el-dialog"
+  },
+  {
+   "name": "employee-batch-skill",
+   "path": "/masterdata/employees",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);[...document.querySelectorAll('.el-table__body tr')].slice(0,3).forEach(r => r.querySelector('.el-checkbox').click())",
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('批量加资质').click()"
+   ],
+   "actionWait": 1200,
+   "clip": ".el-dialog"
+  },
+  {
+   "name": "employee-rules",
+   "path": "/masterdata/employees",
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('工序资质要求').click()"
+   ],
+   "actionWait": 1500,
+   "clip": ".el-dialog"
+  },
+  {
+   "name": "roster-grid",
+   "path": "/masterdata/roster",
+   "wait": 2500
+  },
+  {
+   "name": "roster-select",
+   "path": "/masterdata/roster",
+   "wait": 2500,
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);const rows = [...document.querySelectorAll('[data-test=\"roster-grid\"] tbody tr')]; const c = (r, k) => rows[r].querySelectorAll('td.cell')[k]; const f = (el, t) => el.dispatchEvent(new MouseEvent(t, { bubbles: true, button: 0 })); f(c(0, 8), 'mousedown'); f(c(2, 10), 'mousemove'); f(c(2, 10), 'mouseup');"
+   ]
+  },
+  {
+   "name": "roster-groups",
+   "path": "/masterdata/roster",
+   "wait": 2500,
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);document.querySelector('[data-test=\"groups\"]').click()"
+   ],
+   "actionWait": 1200
+  },
+  {
+   "name": "roster-group-edit",
+   "path": "/masterdata/roster",
+   "wait": 2500,
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);document.querySelector('[data-test=\"groups\"]').click()",
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('编辑', document.querySelector('.group-card')).click()"
+   ],
+   "actionWait": 1300,
+   "clip": ".el-dialog",
+   "height": 1100
+  },
+  {
+   "name": "roster-import",
+   "path": "/masterdata/roster",
+   "wait": 2500,
+   "actions": [
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);btn('从 Excel 粘贴排班').click()",
+    "const vis = (el) => el && el.offsetParent !== null; const btn = (t, root = document) => [...root.querySelectorAll('button')].find(b => b.innerText.trim() === t && vis(b)); const setv = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; const dlg = () => [...document.querySelectorAll('.el-dialog')].find(vis);setv(dlg().querySelector('textarea'), \"工号\\t姓名\\t2026-11-30\\t2026-12-01\\t2026-12-02\\nDEMO-E001\\t张伟\\t休息\\tDEMO-YT-D\\tDEMO-YT-D\\nDEMO-E004\\t刘洋\\tDEMO-YT-N\\t\\t休息\")"
+   ],
+   "actionWait": 1200,
+   "clip": ".el-dialog",
+   "height": 1100
+  }
+ ]
+}

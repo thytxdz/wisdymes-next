@@ -15,11 +15,15 @@ import java.lang.annotation.Target;
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@SpringBootTest
+// EIP 接口在测试里也注册（生产环境只有 eip 进程打开），用固定的测试令牌，见 execution/EipApiTests
+@SpringBootTest(properties = {"wisdymes.eip.enabled=true", "wisdymes.eip.token=" + IntegrationTest.EIP_TOKEN})
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 public @interface IntegrationTest {
 
     /** 数据库初始化脚本创建的管理员 admin 的默认密码（见 README）。 */
     String ADMIN_PASSWORD = "WisdyMES@2026";
+
+    /** 测试用的 EIP 令牌（请求头 X-EIP-Token） */
+    String EIP_TOKEN = "test-eip-token-0123456789";
 }

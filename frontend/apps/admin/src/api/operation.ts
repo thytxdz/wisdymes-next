@@ -22,7 +22,7 @@ export type ParamView = Omit<
   settingCode: string | null
   remark: string | null
 }
-export type StationRef = Omit<Schemas['StationRef'], 'name' | 'lineCode' | 'lineName'> & {
+export type StationRef = Omit<Schemas['OperationStationRef'], 'name' | 'lineCode' | 'lineName'> & {
   name: string | null
   lineCode: string | null
   lineName: string | null
@@ -43,7 +43,7 @@ export type ParamInput = Schemas['ParamInput']
 export type CreateOperation = Schemas['CreateOperation']
 export type UpdateOperation = Schemas['UpdateOperation']
 export type OperationOption = Schemas['OperationOption']
-export type ImportResult = Schemas['ImportResult']
+export type ImportResult = Schemas['OperationImportResult']
 export interface AreaOption {
   id: string
   code: string

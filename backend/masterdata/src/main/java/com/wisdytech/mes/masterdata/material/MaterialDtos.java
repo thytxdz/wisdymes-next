@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.material;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
@@ -131,6 +132,7 @@ final class MaterialDtos {
     /**
      * 导入结果。有任何一行出错时整批不导入，{@code created} 和 {@code updated} 都是 0。
      */
+    @Schema(name = "MaterialImportResult")
     record ImportResult(int created, int updated, List<String> errors) {
     }
 }

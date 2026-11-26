@@ -25,6 +25,6 @@ const { t } = useI18n()
     clearable
     @update:model-value="(v: unknown) => (value = v === '' ? undefined : v)"
   >
-    <el-option v-for="o in field.options" :key="String(o.value)" :value="o.value" :label="t(o.label)" />
+    <el-option v-for="o in field.options" :key="String(o.value)" :value="o.value" :label="field.rawOptionLabels ? o.label : t(o.label)" />
   </el-select>
 </template>

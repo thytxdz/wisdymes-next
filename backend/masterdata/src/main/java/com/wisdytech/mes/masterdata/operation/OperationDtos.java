@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.operation;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -79,6 +80,7 @@ final class OperationDtos {
     }
 
     /** 做这道工序的工位（只读，在工厂结构里维护）。 */
+    @Schema(name = "OperationStationRef")
     record StationRef(long id, String code, String name, String lineCode, String lineName, DataStatus status) {
     }
 
@@ -158,6 +160,7 @@ final class OperationDtos {
      * @param updated 更新了几条
      * @param errors  校验错误；有错误时整批不导入
      */
+    @Schema(name = "OperationImportResult")
     record ImportResult(int created, int updated, List<String> errors) {
     }
 }

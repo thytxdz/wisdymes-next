@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 在本机启动执行程序 eip（端口 8095）。先用 bin/dev-server 启动 mes-server（数据库迁移只由它做，eip 只校验）。
+# 上位机 / 模拟器请求头 X-EIP-Token 要带的令牌：环境变量 WISDYMES_EIP_TOKEN；没设置时用本机开发令牌（只用于开发）。
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+source "$ROOT/bin/env.sh"
+export WISDYMES_EIP_TOKEN="${WISDYMES_EIP_TOKEN:-dev-eip-token-local-only}"
+cd "$ROOT/backend"
+mvn -B -q install -DskipTests
+exec java -jar eip/target/eip-*.jar "$@"

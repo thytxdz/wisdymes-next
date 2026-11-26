@@ -9,8 +9,8 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    // 开发时把接口请求转给本机的 mes-server
-    proxy: { '/api': 'http://localhost:8080' },
+    // 开发时把接口请求转给本机的 mes-server；工位终端的 /eip 转给 eip（bin/dev-eip）
+    proxy: { '/api': 'http://localhost:8080', '/eip': 'http://localhost:8095' },
   },
   test: {
     environment: 'happy-dom',

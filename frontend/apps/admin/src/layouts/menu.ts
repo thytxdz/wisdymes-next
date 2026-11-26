@@ -71,6 +71,28 @@ export const MENU: MenuGroup[] = [
       item('masterdata.supplier', 'nav.supplier', '/masterdata/suppliers', 'masterdata.supplier.read'),
     ]),
   ]),
+  // 计划管理（2026-11-24；2026-11-25 由生产管理改名，生产管理留给生产执行和线边库）：计划、订单、工单、批次；生产日历的数据属于主数据，菜单放在这里
+  group('planning', 'nav.planning', [
+    item('planning.plan', 'nav.productionPlan', '/planning/plans', 'planning.plan.read'),
+    item('planning.order', 'nav.productionOrder', '/planning/orders', 'planning.order.read'),
+    item('planning.workOrder', 'nav.workOrder', '/planning/work-orders', 'planning.workOrder.read'),
+    item('planning.batch', 'nav.productionBatch', '/planning/batches', 'planning.batch.read'),
+    item('planning.calendar', 'nav.productionCalendar', '/planning/calendar', 'masterdata.calendar.read'),
+  ]),
+  // 生产管理（2026-11-25）：旧系统"生产执行管理"和"生产现场管理"（线边库）合并；设备激活批次、工位终端、物料与线边
+  group('production', 'nav.production', [
+    item('production.activation', 'nav.equipmentActivation', '/production/activations', 'production.activation.read'),
+    // 菜单里是入口页，工位终端本身在新标签页全屏打开（/terminal）
+    item('production.terminal', 'nav.stationTerminal', '/production/terminal', 'execution.terminal.use'),
+    // 物料与线边（2026-11-26）：线边库存归生产管理（WMS 只管原材料库和成品库），库存记在库存核心（一套账）
+    group('production.material', 'nav.lineSideMaterial', [
+      item('production.lineWarehouse', 'nav.lineWarehouse', '/production/line-warehouses', 'production.lineWarehouse.read'),
+      item('production.pick', 'nav.materialPick', '/production/material-picks', 'production.materialRequest.read'),
+      item('production.supplement', 'nav.materialSupplement', '/production/material-supplements', 'production.materialRequest.read'),
+      item('production.return', 'nav.materialReturn', '/production/material-returns', 'production.materialRequest.read'),
+      item('production.lineStock', 'nav.lineStock', '/production/line-stock', 'production.lineStock.read'),
+    ]),
+  ]),
   group('system', 'nav.system', [
     group('system.access', 'nav.access', [
       item('platform.org', 'nav.org', '/platform/org-units', 'platform.org.read'),

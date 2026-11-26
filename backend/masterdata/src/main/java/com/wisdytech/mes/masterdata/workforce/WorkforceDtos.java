@@ -1,5 +1,6 @@
 package com.wisdytech.mes.masterdata.workforce;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.wisdytech.mes.platform.data.DataStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -29,10 +30,12 @@ final class WorkforceDtos {
 
     // ---------- 引用 ----------
 
+    @Schema(name = "WorkforceRef")
     record Ref(long id, String code, String name, DataStatus status) {
     }
 
     /** 工序（名称多语言），带工段方便分组选择 */
+    @Schema(name = "WorkforceOperationRef")
     record OperationRef(long id, String code, Map<String, String> names, DataStatus status, Long areaId,
                         String areaName) {
     }
@@ -253,6 +256,7 @@ final class WorkforceDtos {
     }
 
     /** 有任何一行出错就整批不导入；errors 里每条前面带行号 */
+    @Schema(name = "EmployeeImportResult")
     record ImportResult(int created, int updated, List<String> errors) {
     }
 
@@ -284,6 +288,7 @@ final class WorkforceDtos {
                              List<StepView> steps, List<EmployeeRef> members, String remark, int version) {
     }
 
+    @Schema(name = "RotationStepView")
     record StepView(Long teamId, String teamCode, String teamName, String shiftColor) {
     }
 

@@ -321,6 +321,30 @@ class MaterialService implements MaterialCatalog {
 
     @Override
     @Transactional(readOnly = true)
+    public Optional<MaterialInfo> findById(long id) {
+        return Optional.ofNullable(mapper.selectById(id))
+                .map(m -> new MaterialInfo(m.getId(), m.getCode(), m.getName(), m.getSpec(),
+                        m.getMaterialType() == null ? null : m.getMaterialType().name(), m.getUnit(), m.getStatus()));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<MaterialInfo> searchActive(String keyword, String type, int limit) {
+        String kw = StringUtils.hasText(keyword) ? keyword.strip() : null;
+        MaterialType materialType = StringUtils.hasText(type) ? MaterialType.valueOf(type) : null;
+        return mapper.selectPage(Page.of(1, Math.max(1, Math.min(limit, 200)), false), Wrappers.<Material>lambdaQuery()
+                        .and(kw != null, w -> w.like(Material::getCode, kw).or().like(Material::getName, kw))
+                        .eq(materialType != null, Material::getMaterialType, materialType)
+                        .eq(Material::getStatus, DataStatus.ACTIVE)
+                        .orderByAsc(Material::getCode))
+                .getRecords().stream()
+                .map(m -> new MaterialInfo(m.getId(), m.getCode(), m.getName(), m.getSpec(),
+                        m.getMaterialType() == null ? null : m.getMaterialType().name(), m.getUnit(), m.getStatus()))
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<String> convertibleUnits(String materialCode) {
         Material m = byCode(materialCode);
         return units.convertibleUnits(m.getUnit(), currentConversions(m.getId()).keySet());
