@@ -111,6 +111,1596 @@
         "tags" : [ "auth-controller" ]
       }
     },
+    "/api/equipment/asset-events" : {
+      "get" : {
+        "operationId" : "search_13",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "assetType",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "assetId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "assetCode",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "eventType",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "INSTALL", "REMOVE", "SCRAP", "INSPECTION_DONE", "MAINTENANCE_DONE", "CALIBRATION_DONE", "REPAIR_REPORTED", "REPAIR_CLOSED", "REPAIR_CANCELLED" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultAssetEventView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "asset-event-controller" ]
+      }
+    },
+    "/api/equipment/care-plans" : {
+      "get" : {
+        "operationId" : "searchPlans",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "kind",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "INSPECTION", "MAINTENANCE", "CALIBRATION" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "targetType",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "targetClassId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultCarePlanView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      },
+      "post" : {
+        "operationId" : "createPlan",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CareSavePlan"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CarePlanDetail"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-plans/activate" : {
+      "post" : {
+        "operationId" : "activate_20",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-plans/assets" : {
+      "get" : {
+        "operationId" : "assets_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "type",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "classId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CareAssetOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-plans/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_19",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IdsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-plans/target-classes" : {
+      "get" : {
+        "operationId" : "targetClasses",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "type",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CareTargetClassOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-plans/{id}" : {
+      "delete" : {
+        "operationId" : "deletePlan",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      },
+      "get" : {
+        "operationId" : "getPlan",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CarePlanDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      },
+      "put" : {
+        "operationId" : "updatePlan",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CareSavePlan"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CarePlanDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-tasks" : {
+      "get" : {
+        "operationId" : "searchTasks",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "kind",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "INSPECTION", "MAINTENANCE", "CALIBRATION" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "OPEN", "PENDING_CONFIRM", "DONE", "CANCELLED" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "assetType",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "overdue",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "dueFrom",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "dueTo",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultCareTaskView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-tasks/generate" : {
+      "post" : {
+        "operationId" : "generate_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CareGenerateResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-tasks/{id}" : {
+      "get" : {
+        "operationId" : "getTask",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CareTaskDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-tasks/{id}/cancel" : {
+      "post" : {
+        "operationId" : "cancel_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CareCancelRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CareTaskDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-tasks/{id}/confirm" : {
+      "post" : {
+        "operationId" : "confirm_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CareConfirmRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CareTaskDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-tasks/{id}/execute" : {
+      "post" : {
+        "operationId" : "execute",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CareExecuteRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CareTaskDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/care-tasks/{id}/repair" : {
+      "post" : {
+        "operationId" : "repair",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CareRepairRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CareTaskDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "care-controller" ]
+      }
+    },
+    "/api/equipment/repairs" : {
+      "get" : {
+        "operationId" : "search_10",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "REPORTED", "IN_REPAIR", "OUTSOURCED", "PENDING_CONFIRM", "CLOSED", "CANCELLED" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "assetType",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "assetId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "open",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultRepairView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      },
+      "post" : {
+        "operationId" : "report",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReportRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RepairDetail"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/repairs/assets" : {
+      "get" : {
+        "operationId" : "assets",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "type",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RepairAssetOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/repairs/{id}" : {
+      "get" : {
+        "operationId" : "get_29",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RepairDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/repairs/{id}/accept" : {
+      "post" : {
+        "operationId" : "accept",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RepairVersion"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RepairDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/repairs/{id}/cancel" : {
+      "post" : {
+        "operationId" : "cancel_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RepairCancel"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RepairDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/repairs/{id}/confirm" : {
+      "post" : {
+        "operationId" : "confirm",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RepairConfirm"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RepairDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/repairs/{id}/finish" : {
+      "post" : {
+        "operationId" : "finish",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/FinishRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RepairDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/repairs/{id}/outsource" : {
+      "post" : {
+        "operationId" : "outsource",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OutsourceRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RepairDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/repairs/{id}/return" : {
+      "post" : {
+        "operationId" : "returnBack",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RepairReturn"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RepairDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/tooling" : {
+      "get" : {
+        "operationId" : "search_9",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "state",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "IDLE", "IN_USE", "REPAIR", "SCRAPPED" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "materialId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "equipmentId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultToolingView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_26",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SaveTooling"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ToolingView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling-positions" : {
+      "get" : {
+        "operationId" : "positions",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "modelId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ToolingPositionView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      },
+      "put" : {
+        "operationId" : "savePositions",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ToolingSavePositions"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ToolingPositionView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling-positions/models" : {
+      "get" : {
+        "operationId" : "models",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ToolingModelOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/equipment-options" : {
+      "get" : {
+        "operationId" : "equipmentOptions",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ToolingEquipmentOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/installations" : {
+      "get" : {
+        "operationId" : "installations",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "toolingId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "equipmentId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ToolingInstallationView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/replace" : {
+      "post" : {
+        "operationId" : "replace",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ToolingReplaceRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ToolingSlotView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/slots" : {
+      "get" : {
+        "operationId" : "slots",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "equipmentId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ToolingSlotView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/types" : {
+      "get" : {
+        "operationId" : "types_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ToolingTypeOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/{id}" : {
+      "delete" : {
+        "operationId" : "delete_26",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_28",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ToolingView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_28",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SaveTooling"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ToolingView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/{id}/install" : {
+      "post" : {
+        "operationId" : "install",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ToolingInstallRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ToolingView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/{id}/remove" : {
+      "post" : {
+        "operationId" : "remove",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ToolingRemoveRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ToolingView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
+    "/api/equipment/tooling/{id}/scrap" : {
+      "post" : {
+        "operationId" : "scrap",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ToolingScrap"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ToolingView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "tooling-controller" ]
+      }
+    },
     "/api/masterdata/boms" : {
       "get" : {
         "operationId" : "list_19",
@@ -6933,7 +8523,7 @@
     },
     "/api/platform/login-logs" : {
       "get" : {
-        "operationId" : "search_10",
+        "operationId" : "search_12",
         "parameters" : [ {
           "in" : "query",
           "name" : "username",
@@ -8306,9 +9896,312 @@
         "tags" : [ "activation-controller" ]
       }
     },
+    "/api/production/feeding/check-records" : {
+      "get" : {
+        "operationId" : "checkRecords",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "search",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/FeedCheckRecordSearch"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultFeedCheckRecordView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/check-settings" : {
+      "get" : {
+        "operationId" : "checkSettings",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/FeedCheckSetting"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/equipment-points" : {
+      "get" : {
+        "operationId" : "equipmentPoints",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "equipmentCode",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/FeedingPointContext"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/load" : {
+      "post" : {
+        "operationId" : "load",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/FeedingLoadRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FeedingLoadResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/loads" : {
+      "get" : {
+        "operationId" : "loads",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "search",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/FeedingLoadSearch"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultFeedingLoadView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/loads/{id}/adjust" : {
+      "post" : {
+        "operationId" : "adjust",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/FeedingAdjustRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FeedingLoadView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/loads/{id}/adjustments" : {
+      "get" : {
+        "operationId" : "adjustments",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/FeedingAdjustmentView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/lots" : {
+      "get" : {
+        "operationId" : "lots",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "pointCode",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "lotNo",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/FeedingLotCandidate"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/points/{code}" : {
+      "get" : {
+        "operationId" : "point",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FeedingPointContext"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
+    "/api/production/feeding/unload" : {
+      "post" : {
+        "operationId" : "unload",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/FeedingUnloadRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FeedingLoadView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "feeding-controller" ]
+      }
+    },
     "/api/production/line-stock" : {
       "get" : {
-        "operationId" : "search_9",
+        "operationId" : "search_11",
         "parameters" : [ {
           "in" : "query",
           "name" : "warehouseId",
@@ -8945,6 +10838,13 @@
           "schema" : {
             "type" : "string",
             "format" : "int64"
+          }
+        }, {
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
           }
         } ],
         "requestBody" : {
@@ -9662,6 +11562,50 @@
           "status" : {
             "type" : "string",
             "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }
+      },
+      "AssetEventView" : {
+        "type" : "object",
+        "properties" : {
+          "actor" : {
+            "type" : "string"
+          },
+          "assetCode" : {
+            "type" : "string"
+          },
+          "assetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "assetType" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          },
+          "eventType" : {
+            "type" : "string",
+            "enum" : [ "INSTALL", "REMOVE", "SCRAP", "INSPECTION_DONE", "MAINTENANCE_DONE", "CALIBRATION_DONE", "REPAIR_REPORTED", "REPAIR_CLOSED", "REPAIR_CANCELLED" ]
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "occurredAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "refCode" : {
+            "type" : "string"
+          },
+          "refId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "refType" : {
+            "type" : "string"
+          },
+          "summary" : {
+            "type" : "string"
           }
         }
       },
@@ -10489,6 +12433,670 @@
             "items" : {
               "$ref" : "#/components/schemas/CalendarShift"
             }
+          }
+        }
+      },
+      "CareAssetOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CareCancelRequest" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "reason", "version" ]
+      },
+      "CareConfirmRequest" : {
+        "type" : "object",
+        "properties" : {
+          "approved" : {
+            "type" : "boolean"
+          },
+          "note" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "approved", "version" ]
+      },
+      "CareExecuteLine" : {
+        "type" : "object",
+        "properties" : {
+          "lineId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "valueCheck" : {
+            "type" : "boolean"
+          },
+          "valueNumber" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "lineId" ]
+      },
+      "CareExecuteRequest" : {
+        "type" : "object",
+        "properties" : {
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CareExecuteLine"
+            },
+            "minItems" : 1
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "repairTitle" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "reportRepair" : {
+            "type" : "boolean"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "lines", "version" ]
+      },
+      "CareGenerateResult" : {
+        "type" : "object",
+        "properties" : {
+          "created" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "merged" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CarePlanDetail" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CarePlanItemView"
+            }
+          },
+          "overrides" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CarePlanOverrideView"
+            }
+          },
+          "plan" : {
+            "$ref" : "#/components/schemas/CarePlanView"
+          },
+          "schedules" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CareScheduleView"
+            }
+          }
+        }
+      },
+      "CarePlanItemInput" : {
+        "type" : "object",
+        "properties" : {
+          "lowerLimit" : {
+            "type" : "number"
+          },
+          "method" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "standard" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "unit" : {
+            "type" : "string",
+            "maxLength" : 32,
+            "minLength" : 0
+          },
+          "upperLimit" : {
+            "type" : "number"
+          },
+          "valueType" : {
+            "type" : "string",
+            "enum" : [ "CHECK", "NUMBER" ]
+          }
+        },
+        "required" : [ "name", "valueType" ]
+      },
+      "CarePlanItemView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lineNo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "lowerLimit" : {
+            "type" : "number"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "standard" : {
+            "type" : "string"
+          },
+          "unit" : {
+            "type" : "string"
+          },
+          "upperLimit" : {
+            "type" : "number"
+          },
+          "valueType" : {
+            "type" : "string",
+            "enum" : [ "CHECK", "NUMBER" ]
+          }
+        }
+      },
+      "CarePlanOverrideInput" : {
+        "type" : "object",
+        "properties" : {
+          "assetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "cycleDays" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 3660,
+            "minimum" : 1
+          },
+          "excluded" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "assetId" ]
+      },
+      "CarePlanOverrideView" : {
+        "type" : "object",
+        "properties" : {
+          "assetCode" : {
+            "type" : "string"
+          },
+          "assetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "cycleDays" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "excluded" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }
+      },
+      "CarePlanView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "cycleDays" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "itemCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "INSPECTION", "MAINTENANCE", "CALIBRATION" ]
+          },
+          "level" : {
+            "type" : "string"
+          },
+          "levelLabel" : {
+            "type" : "string"
+          },
+          "missingFields" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "requireConfirm" : {
+            "type" : "boolean"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "stopRequired" : {
+            "type" : "boolean"
+          },
+          "targetClassCode" : {
+            "type" : "string"
+          },
+          "targetClassId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "targetClassName" : {
+            "type" : "string"
+          },
+          "targetType" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          },
+          "triggerType" : {
+            "type" : "string",
+            "enum" : [ "SHIFT", "CALENDAR" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CareRepairRequest" : {
+        "type" : "object",
+        "properties" : {
+          "title" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "version" ]
+      },
+      "CareSavePlan" : {
+        "type" : "object",
+        "properties" : {
+          "activate" : {
+            "type" : "boolean"
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "cycleDays" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 3660,
+            "minimum" : 1
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CarePlanItemInput"
+            }
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "INSPECTION", "MAINTENANCE", "CALIBRATION" ]
+          },
+          "level" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "overrides" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CarePlanOverrideInput"
+            }
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "requireConfirm" : {
+            "type" : "boolean"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "stopRequired" : {
+            "type" : "boolean"
+          },
+          "targetClassId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "targetType" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          },
+          "triggerType" : {
+            "type" : "string",
+            "enum" : [ "SHIFT", "CALENDAR" ]
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "kind", "targetType", "triggerType" ]
+      },
+      "CareScheduleView" : {
+        "type" : "object",
+        "properties" : {
+          "assetCode" : {
+            "type" : "string"
+          },
+          "assetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lastDoneAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "nextDue" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }
+      },
+      "CareTargetClassOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CareTaskDetail" : {
+        "type" : "object",
+        "properties" : {
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CareTaskLineView"
+            }
+          },
+          "plans" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CareTaskPlanView"
+            }
+          },
+          "task" : {
+            "$ref" : "#/components/schemas/CareTaskView"
+          }
+        }
+      },
+      "CareTaskLineView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "judgement" : {
+            "type" : "string",
+            "enum" : [ "PASS", "FAIL" ]
+          },
+          "lineNo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "lowerLimit" : {
+            "type" : "number"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "planId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "standard" : {
+            "type" : "string"
+          },
+          "unit" : {
+            "type" : "string"
+          },
+          "upperLimit" : {
+            "type" : "number"
+          },
+          "valueCheck" : {
+            "type" : "boolean"
+          },
+          "valueNumber" : {
+            "type" : "number"
+          },
+          "valueType" : {
+            "type" : "string",
+            "enum" : [ "CHECK", "NUMBER" ]
+          }
+        }
+      },
+      "CareTaskPlanView" : {
+        "type" : "object",
+        "properties" : {
+          "dueDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "level" : {
+            "type" : "string"
+          },
+          "levelLabel" : {
+            "type" : "string"
+          },
+          "planCode" : {
+            "type" : "string"
+          },
+          "planId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "planName" : {
+            "type" : "string"
+          },
+          "requireConfirm" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "CareTaskView" : {
+        "type" : "object",
+        "properties" : {
+          "assetCode" : {
+            "type" : "string"
+          },
+          "assetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "assetName" : {
+            "type" : "string"
+          },
+          "assetType" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          },
+          "cancelReason" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "confirmRemark" : {
+            "type" : "string"
+          },
+          "confirmedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "confirmedBy" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "dueDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "executedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "executedBy" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "INSPECTION", "MAINTENANCE", "CALIBRATION" ]
+          },
+          "overdue" : {
+            "type" : "boolean"
+          },
+          "planNames" : {
+            "type" : "string"
+          },
+          "productionDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "repairOrderCode" : {
+            "type" : "string"
+          },
+          "repairOrderId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "result" : {
+            "type" : "string",
+            "enum" : [ "PASS", "FAIL" ]
+          },
+          "shiftCode" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "OPEN", "PENDING_CONFIRM", "DONE", "CANCELLED" ]
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
@@ -13018,6 +15626,559 @@
           }
         }
       },
+      "FeedCheckRecordSearch" : {
+        "type" : "object",
+        "properties" : {
+          "checkCode" : {
+            "type" : "string",
+            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
+          },
+          "from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "keyword" : {
+            "type" : "string"
+          },
+          "level" : {
+            "type" : "string",
+            "enum" : [ "BLOCK", "WARN" ]
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "to" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "FeedCheckRecordView" : {
+        "type" : "object",
+        "properties" : {
+          "action" : {
+            "type" : "string"
+          },
+          "batchCode" : {
+            "type" : "string"
+          },
+          "checkCode" : {
+            "type" : "string",
+            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "level" : {
+            "type" : "string",
+            "enum" : [ "BLOCK", "WARN" ]
+          },
+          "lineId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lineName" : {
+            "type" : "string"
+          },
+          "lotNo" : {
+            "type" : "string"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "pointCode" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FeedCheckSetting" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
+          },
+          "fixed" : {
+            "type" : "boolean"
+          },
+          "mode" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FeedingAdjustRequest" : {
+        "type" : "object",
+        "properties" : {
+          "mode" : {
+            "type" : "string",
+            "enum" : [ "WRITE_OFF", "TRANSFER" ]
+          },
+          "quantity" : {
+            "type" : "number",
+            "minimum" : 0
+          },
+          "reasonCode" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "mode", "quantity", "reasonCode", "version" ]
+      },
+      "FeedingAdjustmentView" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "loadId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "mode" : {
+            "type" : "string",
+            "enum" : [ "WRITE_OFF", "TRANSFER" ]
+          },
+          "qtyAfter" : {
+            "type" : "number"
+          },
+          "qtyBefore" : {
+            "type" : "number"
+          },
+          "reasonCode" : {
+            "type" : "string"
+          },
+          "reasonLabel" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FeedingAllowedMaterial" : {
+        "type" : "object",
+        "properties" : {
+          "groupCode" : {
+            "type" : "string"
+          },
+          "groupId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "groupName" : {
+            "type" : "string"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FeedingBatchRef" : {
+        "type" : "object",
+        "properties" : {
+          "batchCode" : {
+            "type" : "string"
+          },
+          "batchId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "workOrderId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }
+      },
+      "FeedingCheckResult" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
+          },
+          "level" : {
+            "type" : "string",
+            "enum" : [ "BLOCK", "WARN" ]
+          },
+          "message" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FeedingEquipmentRef" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FeedingLoadRequest" : {
+        "type" : "object",
+        "properties" : {
+          "lotNo" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "pointCode" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "previousRemaining" : {
+            "type" : "number",
+            "minimum" : 0
+          },
+          "quantity" : {
+            "type" : "number",
+            "exclusiveMinimum" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "warehouseId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "lotNo", "pointCode" ]
+      },
+      "FeedingLoadResult" : {
+        "type" : "object",
+        "properties" : {
+          "load" : {
+            "$ref" : "#/components/schemas/FeedingLoadView"
+          },
+          "replaced" : {
+            "$ref" : "#/components/schemas/FeedingLoadView"
+          },
+          "warnings" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FeedingCheckResult"
+            }
+          }
+        }
+      },
+      "FeedingLoadSearch" : {
+        "type" : "object",
+        "properties" : {
+          "from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "keyword" : {
+            "type" : "string"
+          },
+          "lineId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "LOADED", "UNLOADED" ]
+          },
+          "to" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "FeedingLoadView" : {
+        "type" : "object",
+        "properties" : {
+          "batchCode" : {
+            "type" : "string"
+          },
+          "consumedQty" : {
+            "type" : "number"
+          },
+          "currentQty" : {
+            "type" : "number"
+          },
+          "equipmentCodes" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lineId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lineName" : {
+            "type" : "string"
+          },
+          "loadedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "loadedBy" : {
+            "type" : "string"
+          },
+          "loadedQty" : {
+            "type" : "number"
+          },
+          "lotId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lotNo" : {
+            "type" : "string"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "pointCode" : {
+            "type" : "string"
+          },
+          "pointId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remainingQty" : {
+            "type" : "number"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "LOADED", "UNLOADED" ]
+          },
+          "unit" : {
+            "type" : "string"
+          },
+          "unloadedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "unloadedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "warehouseCode" : {
+            "type" : "string"
+          },
+          "warehouseId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "workOrderId" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }
+      },
+      "FeedingLotCandidate" : {
+        "type" : "object",
+        "properties" : {
+          "expiryDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "lineSideQty" : {
+            "type" : "number"
+          },
+          "lotId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lotNo" : {
+            "type" : "string"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "quality" : {
+            "type" : "string",
+            "enum" : [ "RELEASED", "QUARANTINE", "BLOCKED" ]
+          },
+          "unit" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FeedingPointContext" : {
+        "type" : "object",
+        "properties" : {
+          "allowed" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FeedingAllowedMaterial"
+            }
+          },
+          "batch" : {
+            "$ref" : "#/components/schemas/FeedingBatchRef"
+          },
+          "current" : {
+            "$ref" : "#/components/schemas/FeedingLoadView"
+          },
+          "equipment" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FeedingEquipmentRef"
+            }
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "lineCode" : {
+            "type" : "string"
+          },
+          "lineId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lineName" : {
+            "type" : "string"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "operationNames" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "pointCode" : {
+            "type" : "string"
+          },
+          "pointId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "pointName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          },
+          "warehouses" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FeedingWarehouseRef"
+            }
+          }
+        }
+      },
       "FeedingPointFormOptions" : {
         "type" : "object",
         "properties" : {
@@ -13206,6 +16367,65 @@
             "format" : "int32"
           }
         }
+      },
+      "FeedingUnloadRequest" : {
+        "type" : "object",
+        "properties" : {
+          "loadId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remaining" : {
+            "type" : "number",
+            "minimum" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "loadId" ]
+      },
+      "FeedingWarehouseRef" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FinishRequest" : {
+        "type" : "object",
+        "properties" : {
+          "cause" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "causeCode" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          },
+          "solution" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "causeCode", "solution", "version" ]
       },
       "FormationStepInput" : {
         "type" : "object",
@@ -15088,6 +18308,30 @@
           }
         }
       },
+      "OutsourceRequest" : {
+        "type" : "object",
+        "properties" : {
+          "expectedReturn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "note" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "vendor" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "vendor", "version" ]
+      },
       "PageResultActivationHistoryView" : {
         "type" : "object",
         "properties" : {
@@ -15111,6 +18355,29 @@
           }
         }
       },
+      "PageResultAssetEventView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AssetEventView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
       "PageResultBatchView" : {
         "type" : "object",
         "properties" : {
@@ -15118,6 +18385,52 @@
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/BatchView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageResultCarePlanView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CarePlanView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageResultCareTaskView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CareTaskView"
             }
           },
           "page" : {
@@ -15164,6 +18477,52 @@
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/EquipmentActivationView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageResultFeedCheckRecordView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FeedCheckRecordView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageResultFeedingLoadView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FeedingLoadView"
             }
           },
           "page" : {
@@ -15272,6 +18631,29 @@
           }
         }
       },
+      "PageResultRepairView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RepairView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
       "PageResultStockRow" : {
         "type" : "object",
         "properties" : {
@@ -15302,6 +18684,29 @@
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/SupplierView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageResultToolingView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ToolingView"
             }
           },
           "page" : {
@@ -16391,6 +19796,281 @@
           }
         }
       },
+      "RepairAssetOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          }
+        }
+      },
+      "RepairCancel" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "reason", "version" ]
+      },
+      "RepairConfirm" : {
+        "type" : "object",
+        "properties" : {
+          "approved" : {
+            "type" : "boolean"
+          },
+          "note" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "approved", "version" ]
+      },
+      "RepairDetail" : {
+        "type" : "object",
+        "properties" : {
+          "logs" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RepairLogView"
+            }
+          },
+          "order" : {
+            "$ref" : "#/components/schemas/RepairView"
+          }
+        }
+      },
+      "RepairLogView" : {
+        "type" : "object",
+        "properties" : {
+          "action" : {
+            "type" : "string",
+            "enum" : [ "REPORT", "ACCEPT", "OUTSOURCE", "RETURN", "FINISH", "CONFIRM", "REJECT", "CANCEL" ]
+          },
+          "actor" : {
+            "type" : "string"
+          },
+          "fromStatus" : {
+            "type" : "string",
+            "enum" : [ "REPORTED", "IN_REPAIR", "OUTSOURCED", "PENDING_CONFIRM", "CLOSED", "CANCELLED" ]
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "note" : {
+            "type" : "string"
+          },
+          "occurredAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "toStatus" : {
+            "type" : "string",
+            "enum" : [ "REPORTED", "IN_REPAIR", "OUTSOURCED", "PENDING_CONFIRM", "CLOSED", "CANCELLED" ]
+          }
+        }
+      },
+      "RepairReturn" : {
+        "type" : "object",
+        "properties" : {
+          "note" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "version" ]
+      },
+      "RepairVersion" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "version" ]
+      },
+      "RepairView" : {
+        "type" : "object",
+        "properties" : {
+          "acceptedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "acceptedBy" : {
+            "type" : "string"
+          },
+          "assetCode" : {
+            "type" : "string"
+          },
+          "assetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "assetName" : {
+            "type" : "string"
+          },
+          "assetType" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          },
+          "cancelReason" : {
+            "type" : "string"
+          },
+          "cause" : {
+            "type" : "string"
+          },
+          "causeCode" : {
+            "type" : "string"
+          },
+          "causeLabel" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "confirmedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "confirmedBy" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "expectedReturn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "outsourcedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "repairFinishedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "repairMinutes" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "repairStartedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "reportedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "reportedBy" : {
+            "type" : "string"
+          },
+          "responseMinutes" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "returnedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "solution" : {
+            "type" : "string"
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "MANUAL", "CARE_TASK", "TOOLING_REMOVAL" ]
+          },
+          "sourceTaskId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "REPORTED", "IN_REPAIR", "OUTSOURCED", "PENDING_CONFIRM", "CLOSED", "CANCELLED" ]
+          },
+          "stopped" : {
+            "type" : "boolean"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "urgency" : {
+            "type" : "string",
+            "enum" : [ "LOW", "NORMAL", "HIGH" ]
+          },
+          "vendor" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ReportRequest" : {
+        "type" : "object",
+        "properties" : {
+          "assetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "assetType" : {
+            "type" : "string",
+            "enum" : [ "EQUIPMENT", "TOOLING" ]
+          },
+          "description" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "stopped" : {
+            "type" : "boolean"
+          },
+          "title" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "urgency" : {
+            "type" : "string",
+            "enum" : [ "LOW", "NORMAL", "HIGH" ]
+          }
+        },
+        "required" : [ "assetId", "assetType", "title" ]
+      },
       "RequestLineInput" : {
         "type" : "object",
         "properties" : {
@@ -17154,6 +20834,50 @@
         },
         "required" : [ "templates" ]
       },
+      "SaveTooling" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "receivedDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "responsible" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          },
+          "serialNo" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "materialId" ]
+      },
       "SaveWeekTemplate" : {
         "type" : "object",
         "properties" : {
@@ -17887,7 +21611,7 @@
           },
           "type" : {
             "type" : "string",
-            "enum" : [ "INIT", "RECEIPT_TO_LINE", "RETURN_FROM_LINE", "ADJUST" ]
+            "enum" : [ "INIT", "RECEIPT_TO_LINE", "RETURN_FROM_LINE", "ADJUST", "LOAD_TO_POINT", "UNLOAD_FROM_POINT", "CONSUME_UNLOAD", "ADJUST_POINT" ]
           },
           "warehouseCode" : {
             "type" : "string"
@@ -18757,6 +22481,404 @@
           "toOperationId" : {
             "type" : "string",
             "format" : "int64"
+          }
+        }
+      },
+      "ToolingEquipmentOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "modelCode" : {
+            "type" : "string"
+          },
+          "modelId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ToolingInstallRequest" : {
+        "type" : "object",
+        "properties" : {
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "positionId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "equipmentId", "positionId", "version" ]
+      },
+      "ToolingInstallationView" : {
+        "type" : "object",
+        "properties" : {
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "installedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "installedBy" : {
+            "type" : "string"
+          },
+          "positionCode" : {
+            "type" : "string"
+          },
+          "positionId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "positionName" : {
+            "type" : "string"
+          },
+          "removeReason" : {
+            "type" : "string"
+          },
+          "removedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "removedBy" : {
+            "type" : "string"
+          },
+          "removedTo" : {
+            "type" : "string",
+            "enum" : [ "IDLE", "REPAIR", "SCRAPPED" ]
+          },
+          "toolingCode" : {
+            "type" : "string"
+          },
+          "toolingId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "toolingName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ToolingModelOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ToolingMounted" : {
+        "type" : "object",
+        "properties" : {
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "installationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "installedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "positionCode" : {
+            "type" : "string"
+          },
+          "positionId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "positionName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ToolingPositionRow" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9._-]+$"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "code", "name" ]
+      },
+      "ToolingPositionView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "modelId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ToolingRemoveRequest" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "to" : {
+            "type" : "string",
+            "enum" : [ "IDLE", "REPAIR", "SCRAPPED" ]
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "to", "version" ]
+      },
+      "ToolingReplaceRequest" : {
+        "type" : "object",
+        "properties" : {
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "newToolingId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "positionId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "reason" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "to" : {
+            "type" : "string",
+            "enum" : [ "IDLE", "REPAIR", "SCRAPPED" ]
+          }
+        },
+        "required" : [ "equipmentId", "newToolingId", "positionId", "to" ]
+      },
+      "ToolingSavePositions" : {
+        "type" : "object",
+        "properties" : {
+          "modelId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "rows" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ToolingPositionRow"
+            }
+          }
+        },
+        "required" : [ "modelId", "rows" ]
+      },
+      "ToolingScrap" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "version" ]
+      },
+      "ToolingSlotView" : {
+        "type" : "object",
+        "properties" : {
+          "installationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "installedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "positionCode" : {
+            "type" : "string"
+          },
+          "positionId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "positionName" : {
+            "type" : "string"
+          },
+          "toolingCode" : {
+            "type" : "string"
+          },
+          "toolingId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "toolingName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ToolingTypeOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "spec" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ToolingView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "mounted" : {
+            "$ref" : "#/components/schemas/ToolingMounted"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "receivedDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "responsible" : {
+            "type" : "string"
+          },
+          "serialNo" : {
+            "type" : "string"
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "IDLE", "IN_USE", "REPAIR", "SCRAPPED" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
@@ -20263,7 +24385,7 @@
           },
           "kind" : {
             "type" : "string",
-            "enum" : [ "RAW", "FINISHED", "LINE_SIDE" ]
+            "enum" : [ "RAW", "FINISHED", "LINE_SIDE", "FEEDING_POINT" ]
           },
           "lineIds" : {
             "type" : "array",

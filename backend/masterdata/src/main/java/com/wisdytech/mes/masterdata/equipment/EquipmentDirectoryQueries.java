@@ -15,6 +15,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * {@link EquipmentDirectory} 的实现：只读查询设备和它挂的工位（工位的上级是产线）。
@@ -97,5 +98,60 @@ class EquipmentDirectoryQueries implements EquipmentDirectory {
         return equipment.values().stream()
                 .map(e -> new EquipmentPlacement(e.id(), e.code(), e.name(), e.status(), List.copyOf(e.placements())))
                 .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ModelRef> activeModels(String keyword) {
+        String kw = StringUtils.hasText(keyword) ? "%" + keyword.strip().toLowerCase() + "%" : null;
+        return jdbc.sql("""
+                        select id, code, name, status from masterdata.equipment_model
+                        where not deleted and status = 'ACTIVE'
+                          and (cast(:kw as text) is null or lower(code) like :kw or lower(coalesce(name, '')) like :kw)
+                        order by code""")
+                .param("kw", kw)
+                .query((rs, i) -> new ModelRef(rs.getLong(1), rs.getString(2), rs.getString(3),
+                        DataStatus.valueOf(rs.getString(4))))
+                .list();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<ModelRef> findModel(long id) {
+        return jdbc.sql("select id, code, name, status from masterdata.equipment_model where id = :id and not deleted")
+                .param("id", id)
+                .query((rs, i) -> new ModelRef(rs.getLong(1), rs.getString(2), rs.getString(3),
+                        DataStatus.valueOf(rs.getString(4))))
+                .optional();
+    }
+
+    private static final String ASSET_SELECT = """
+            select e.id, e.code, e.name, e.model_id, m.code, e.asset_status, e.status
+            from masterdata.equipment e left join masterdata.equipment_model m on m.id = e.model_id""";
+
+    private static EquipmentAsset asset(java.sql.ResultSet rs, int i) throws java.sql.SQLException {
+        return new EquipmentAsset(rs.getLong(1), rs.getString(2), rs.getString(3), (Long) rs.getObject(4),
+                rs.getString(5), rs.getString(6), DataStatus.valueOf(rs.getString(7)));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EquipmentAsset> serviceableAssets(Long modelId, String keyword, int limit) {
+        String kw = StringUtils.hasText(keyword) ? "%" + keyword.strip().toLowerCase() + "%" : null;
+        return jdbc.sql(ASSET_SELECT + " " + """
+                         where not e.deleted and e.status = 'ACTIVE' and e.asset_status not in ('SCRAPPED', 'DISPOSED')
+                          and (cast(:m as bigint) is null or e.model_id = :m)
+                          and (cast(:kw as text) is null or lower(e.code) like :kw or lower(coalesce(e.name, '')) like :kw)
+                        order by e.code limit :limit""")
+                .param("m", modelId).param("kw", kw).param("limit", Math.max(1, Math.min(limit, 5000)))
+                .query(EquipmentDirectoryQueries::asset)
+                .list();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<EquipmentAsset> findAsset(long id) {
+        return jdbc.sql(ASSET_SELECT + " where e.id = :id and not e.deleted")
+                .param("id", id).query(EquipmentDirectoryQueries::asset).optional();
     }
 }

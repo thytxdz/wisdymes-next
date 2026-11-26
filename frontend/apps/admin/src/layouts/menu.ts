@@ -93,6 +93,24 @@ export const MENU: MenuGroup[] = [
       item('production.lineStock', 'nav.lineStock', '/production/line-stock', 'production.lineStock.read'),
     ]),
   ]),
+  // 设备运维（2026-11-26）：工装台账与装机、点检 / 保养 / 校验（同一套计划 → 任务模型）、维修工单、资产履历。
+  // 设备本身（型号、台账）在基础数据。
+  group('equipment', 'nav.equipmentOps', [
+    group('equipment.toolingGroup', 'nav.toolingMgmt', [
+      item('equipment.tooling', 'nav.tooling', '/equipment/tooling', 'equipment.tooling.read'),
+      item('equipment.toolingPosition', 'nav.toolingPosition', '/equipment/tooling-positions', 'equipment.toolingPosition.read'),
+    ]),
+    group('equipment.care', 'nav.careMgmt', [
+      item('equipment.inspectionTask', 'nav.inspectionTask', '/equipment/inspection-tasks', 'equipment.careTask.read'),
+      item('equipment.maintenanceTask', 'nav.maintenanceTask', '/equipment/maintenance-tasks', 'equipment.careTask.read'),
+      item('equipment.calibrationTask', 'nav.calibrationTask', '/equipment/calibration-tasks', 'equipment.careTask.read'),
+      item('equipment.inspectionPlan', 'nav.inspectionPlan', '/equipment/inspection-plans', 'equipment.carePlan.read'),
+      item('equipment.maintenancePlan', 'nav.maintenancePlan', '/equipment/maintenance-plans', 'equipment.carePlan.read'),
+      item('equipment.calibrationPlan', 'nav.calibrationPlan', '/equipment/calibration-plans', 'equipment.carePlan.read'),
+    ]),
+    item('equipment.repair', 'nav.repairOrder', '/equipment/repairs', 'equipment.repair.read'),
+    item('equipment.assetEvent', 'nav.assetHistory', '/equipment/asset-events', 'equipment.assetEvent.read'),
+  ]),
   group('system', 'nav.system', [
     group('system.access', 'nav.access', [
       item('platform.org', 'nav.org', '/platform/org-units', 'platform.org.read'),

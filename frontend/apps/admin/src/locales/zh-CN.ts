@@ -1,6 +1,7 @@
 import planningZh from './planning.zh-CN'
 import productionZh from './production.zh-CN'
 import lineSideZh from './lineSide.zh-CN'
+import equipmentOpsZh from './equipmentOps.zh-CN'
 
 // 界面文字一律用翻译键，禁止在页面里直接写中文（见 docs/architecture 第 7.8 节）
 export default {
@@ -134,6 +135,19 @@ export default {
     recipeEdit: '编辑配方',
     equipment: '设备管理',
     equipmentLedger: '设备台账',
+    equipmentOps: '设备运维',
+    toolingMgmt: '工装管理',
+    tooling: '工装台账',
+    toolingPosition: '工装位置',
+    careMgmt: '点检保养',
+    inspectionPlan: '点检计划',
+    inspectionTask: '点检任务',
+    maintenancePlan: '保养计划',
+    maintenanceTask: '保养任务',
+    calibrationPlan: '校验计划',
+    calibrationTask: '校验任务',
+    repairOrder: '维修工单',
+    assetHistory: '资产履历',
     equipmentModel: '设备型号',
     partner: '业务伙伴',
     customer: '客户管理',
@@ -1521,4 +1535,5 @@ export default {
   ...planningZh,
   ...productionZh,
   ...lineSideZh,
+  ...equipmentOpsZh,
 }

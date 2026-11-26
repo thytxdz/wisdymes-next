@@ -34,6 +34,10 @@
             <groupId>com.wisdytech.mes</groupId>
             <artifactId>production</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.wisdytech.mes</groupId>
+            <artifactId>equipment</artifactId>
+        </dependency>
         <!-- 只读：实现计划管理的 ProductionActivity 端口；进出站接口只在 eip 进程里注册 -->
         <dependency>
             <groupId>com.wisdytech.mes</groupId>

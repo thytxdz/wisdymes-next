@@ -84,6 +84,566 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/equipment/asset-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_13"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchPlans"];
+        put?: never;
+        post: operations["createPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-plans/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["activate_20"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-plans/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assets_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-plans/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["deactivate_19"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-plans/target-classes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["targetClasses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-plans/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPlan"];
+        put: operations["updatePlan"];
+        post?: never;
+        delete: operations["deletePlan"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchTasks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-tasks/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["generate_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-tasks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTask"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-tasks/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-tasks/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirm_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-tasks/{id}/execute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["execute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/care-tasks/{id}/repair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["repair"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_10"];
+        put?: never;
+        post: operations["report"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_29"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["finish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}/outsource": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["outsource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}/return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["returnBack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_9"];
+        put?: never;
+        post: operations["create_26"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling-positions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["positions"];
+        put: operations["savePositions"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling-positions/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["models"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/equipment-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["equipmentOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/installations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["installations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/replace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["replace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["slots"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["types_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_28"];
+        put: operations["update_28"];
+        post?: never;
+        delete: operations["delete_26"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/{id}/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["install"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/{id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["remove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/tooling/{id}/scrap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scrap"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/masterdata/boms": {
         parameters: {
             query?: never;
@@ -2811,7 +3371,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_10"];
+        get: operations["search_12"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3300,6 +3860,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/production/feeding/check-records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["checkRecords"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/check-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["checkSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/equipment-points": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["equipmentPoints"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/load": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["load"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/loads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["loads"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/loads/{id}/adjust": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["adjust"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/loads/{id}/adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["adjustments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/lots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["lots"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/points/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["point"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/feeding/unload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["unload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/production/line-stock": {
         parameters: {
             query?: never;
@@ -3307,7 +4027,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_9"];
+        get: operations["search_11"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3857,6 +4577,25 @@ export interface components {
             /** @enum {string} */
             status: "DRAFT" | "ACTIVE" | "INACTIVE";
         };
+        AssetEventView: {
+            actor: string;
+            assetCode: string;
+            /** Format: int64 */
+            assetId: string;
+            /** @enum {string} */
+            assetType: "EQUIPMENT" | "TOOLING";
+            /** @enum {string} */
+            eventType: "INSTALL" | "REMOVE" | "SCRAP" | "INSPECTION_DONE" | "MAINTENANCE_DONE" | "CALIBRATION_DONE" | "REPAIR_REPORTED" | "REPAIR_CLOSED" | "REPAIR_CANCELLED";
+            /** Format: int64 */
+            id: string;
+            /** Format: date-time */
+            occurredAt: string;
+            refCode: string;
+            /** Format: int64 */
+            refId: string;
+            refType: string;
+            summary: string;
+        };
         AssetLogView: {
             /** Format: date-time */
             changedAt: string;
@@ -4165,6 +4904,251 @@ export interface components {
             /** Format: int64 */
             lineId: string;
             shifts: components["schemas"]["CalendarShift"][];
+        };
+        CareAssetOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        CareCancelRequest: {
+            reason: string;
+            /** Format: int32 */
+            version: number;
+        };
+        CareConfirmRequest: {
+            approved: boolean;
+            note?: string;
+            /** Format: int32 */
+            version: number;
+        };
+        CareExecuteLine: {
+            /** Format: int64 */
+            lineId: string;
+            remark?: string;
+            valueCheck?: boolean;
+            valueNumber?: number;
+        };
+        CareExecuteRequest: {
+            lines: components["schemas"]["CareExecuteLine"][];
+            remark?: string;
+            repairTitle?: string;
+            reportRepair?: boolean;
+            /** Format: int32 */
+            version: number;
+        };
+        CareGenerateResult: {
+            /** Format: int32 */
+            created: number;
+            /** Format: int32 */
+            merged: number;
+        };
+        CarePlanDetail: {
+            items: components["schemas"]["CarePlanItemView"][];
+            overrides: components["schemas"]["CarePlanOverrideView"][];
+            plan: components["schemas"]["CarePlanView"];
+            schedules: components["schemas"]["CareScheduleView"][];
+        };
+        CarePlanItemInput: {
+            lowerLimit?: number;
+            method?: string;
+            name: string;
+            standard?: string;
+            unit?: string;
+            upperLimit?: number;
+            /** @enum {string} */
+            valueType: "CHECK" | "NUMBER";
+        };
+        CarePlanItemView: {
+            /** Format: int64 */
+            id: string;
+            /** Format: int32 */
+            lineNo: number;
+            lowerLimit: number;
+            method: string;
+            name: string;
+            standard: string;
+            unit: string;
+            upperLimit: number;
+            /** @enum {string} */
+            valueType: "CHECK" | "NUMBER";
+        };
+        CarePlanOverrideInput: {
+            /** Format: int64 */
+            assetId: string;
+            /** Format: int32 */
+            cycleDays?: number;
+            excluded?: boolean;
+        };
+        CarePlanOverrideView: {
+            assetCode: string;
+            /** Format: int64 */
+            assetId: string;
+            /** Format: int32 */
+            cycleDays: number;
+            excluded: boolean;
+            /** Format: int64 */
+            id: string;
+        };
+        CarePlanView: {
+            code: string;
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            /** Format: int32 */
+            cycleDays: number;
+            /** Format: int64 */
+            id: string;
+            /** Format: int32 */
+            itemCount: number;
+            /** @enum {string} */
+            kind: "INSPECTION" | "MAINTENANCE" | "CALIBRATION";
+            level: string;
+            levelLabel: string;
+            missingFields: string[];
+            name: string;
+            remark: string;
+            requireConfirm: boolean;
+            /** Format: date */
+            startDate: string;
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+            stopRequired: boolean;
+            targetClassCode: string;
+            /** Format: int64 */
+            targetClassId: string;
+            targetClassName: string;
+            /** @enum {string} */
+            targetType: "EQUIPMENT" | "TOOLING";
+            /** @enum {string} */
+            triggerType: "SHIFT" | "CALENDAR";
+            /** Format: date-time */
+            updatedAt: string;
+            updatedBy: string;
+            /** Format: int32 */
+            version: number;
+        };
+        CareRepairRequest: {
+            title?: string;
+            /** Format: int32 */
+            version: number;
+        };
+        CareSavePlan: {
+            activate?: boolean;
+            code: string;
+            /** Format: int32 */
+            cycleDays?: number;
+            items?: components["schemas"]["CarePlanItemInput"][];
+            /** @enum {string} */
+            kind: "INSPECTION" | "MAINTENANCE" | "CALIBRATION";
+            level?: string;
+            name?: string;
+            overrides?: components["schemas"]["CarePlanOverrideInput"][];
+            remark?: string;
+            requireConfirm?: boolean;
+            /** Format: date */
+            startDate?: string;
+            stopRequired?: boolean;
+            /** Format: int64 */
+            targetClassId?: string;
+            /** @enum {string} */
+            targetType: "EQUIPMENT" | "TOOLING";
+            /** @enum {string} */
+            triggerType: "SHIFT" | "CALENDAR";
+            /** Format: int32 */
+            version?: number;
+        };
+        CareScheduleView: {
+            assetCode: string;
+            /** Format: int64 */
+            assetId: string;
+            /** Format: date-time */
+            lastDoneAt: string;
+            /** Format: date */
+            nextDue: string;
+        };
+        CareTargetClassOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        CareTaskDetail: {
+            lines: components["schemas"]["CareTaskLineView"][];
+            plans: components["schemas"]["CareTaskPlanView"][];
+            task: components["schemas"]["CareTaskView"];
+        };
+        CareTaskLineView: {
+            /** Format: int64 */
+            id: string;
+            /** @enum {string} */
+            judgement: "PASS" | "FAIL";
+            /** Format: int32 */
+            lineNo: number;
+            lowerLimit: number;
+            method: string;
+            name: string;
+            /** Format: int64 */
+            planId: string;
+            remark: string;
+            standard: string;
+            unit: string;
+            upperLimit: number;
+            valueCheck: boolean;
+            valueNumber: number;
+            /** @enum {string} */
+            valueType: "CHECK" | "NUMBER";
+        };
+        CareTaskPlanView: {
+            /** Format: date */
+            dueDate: string;
+            level: string;
+            levelLabel: string;
+            planCode: string;
+            /** Format: int64 */
+            planId: string;
+            planName: string;
+            requireConfirm: boolean;
+        };
+        CareTaskView: {
+            assetCode: string;
+            /** Format: int64 */
+            assetId: string;
+            assetName: string;
+            /** @enum {string} */
+            assetType: "EQUIPMENT" | "TOOLING";
+            cancelReason: string;
+            code: string;
+            confirmRemark: string;
+            /** Format: date-time */
+            confirmedAt: string;
+            confirmedBy: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date */
+            dueDate: string;
+            /** Format: date-time */
+            executedAt: string;
+            executedBy: string;
+            /** Format: int64 */
+            id: string;
+            /** @enum {string} */
+            kind: "INSPECTION" | "MAINTENANCE" | "CALIBRATION";
+            overdue: boolean;
+            planNames: string;
+            /** Format: date */
+            productionDate: string;
+            remark: string;
+            repairOrderCode: string;
+            /** Format: int64 */
+            repairOrderId: string;
+            /** @enum {string} */
+            result: "PASS" | "FAIL";
+            shiftCode: string;
+            /** @enum {string} */
+            status: "OPEN" | "PENDING_CONFIRM" | "DONE" | "CANCELLED";
+            /** Format: int32 */
+            version: number;
         };
         Change: {
             after: string;
@@ -5015,6 +5999,225 @@ export interface components {
             workshopId: string;
             workshopName: string;
         };
+        FeedCheckRecordSearch: {
+            /** @enum {string} */
+            checkCode: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
+            /** Format: date-time */
+            from: string;
+            keyword: string;
+            /** @enum {string} */
+            level: "BLOCK" | "WARN";
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: date-time */
+            to: string;
+        };
+        FeedCheckRecordView: {
+            action: string;
+            batchCode: string;
+            /** @enum {string} */
+            checkCode: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            equipmentCode: string;
+            /** Format: int64 */
+            id: string;
+            /** @enum {string} */
+            level: "BLOCK" | "WARN";
+            /** Format: int64 */
+            lineId: string;
+            lineName: string;
+            lotNo: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            message: string;
+            operationCode: string;
+            /** Format: int64 */
+            operationId: string;
+            pointCode: string;
+        };
+        FeedCheckSetting: {
+            /** @enum {string} */
+            code: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
+            fixed: boolean;
+            mode: string;
+        };
+        FeedingAdjustRequest: {
+            /** @enum {string} */
+            mode: "WRITE_OFF" | "TRANSFER";
+            quantity: number;
+            reasonCode: string;
+            remark?: string;
+            /** Format: int32 */
+            version: number;
+        };
+        FeedingAdjustmentView: {
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: int64 */
+            loadId: string;
+            /** @enum {string} */
+            mode: "WRITE_OFF" | "TRANSFER";
+            qtyAfter: number;
+            qtyBefore: number;
+            reasonCode: string;
+            reasonLabel: string;
+            remark: string;
+        };
+        FeedingAllowedMaterial: {
+            groupCode: string;
+            /** Format: int64 */
+            groupId: string;
+            groupName: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+        };
+        FeedingBatchRef: {
+            batchCode: string;
+            /** Format: int64 */
+            batchId: string;
+            equipmentCode: string;
+            /** Format: int64 */
+            equipmentId: string;
+            /** Format: int64 */
+            workOrderId: string;
+        };
+        FeedingCheckResult: {
+            /** @enum {string} */
+            code: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
+            /** @enum {string} */
+            level: "BLOCK" | "WARN";
+            message: string;
+        };
+        FeedingEquipmentRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        FeedingLoadRequest: {
+            lotNo: string;
+            /** Format: int64 */
+            materialId?: string;
+            pointCode: string;
+            previousRemaining?: number;
+            quantity?: number;
+            remark?: string;
+            /** Format: int64 */
+            warehouseId?: string;
+        };
+        FeedingLoadResult: {
+            load: components["schemas"]["FeedingLoadView"];
+            replaced: components["schemas"]["FeedingLoadView"];
+            warnings: components["schemas"]["FeedingCheckResult"][];
+        };
+        FeedingLoadSearch: {
+            /** Format: date-time */
+            from: string;
+            keyword: string;
+            /** Format: int64 */
+            lineId: string;
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** @enum {string} */
+            status: "LOADED" | "UNLOADED";
+            /** Format: date-time */
+            to: string;
+        };
+        FeedingLoadView: {
+            batchCode: string;
+            consumedQty: number;
+            currentQty: number;
+            equipmentCodes: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: int64 */
+            lineId: string;
+            lineName: string;
+            /** Format: date-time */
+            loadedAt: string;
+            loadedBy: string;
+            loadedQty: number;
+            /** Format: int64 */
+            lotId: string;
+            lotNo: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            operationCode: string;
+            /** Format: int64 */
+            operationId: string;
+            pointCode: string;
+            /** Format: int64 */
+            pointId: string;
+            remainingQty: number;
+            remark: string;
+            /** @enum {string} */
+            status: "LOADED" | "UNLOADED";
+            unit: string;
+            /** Format: date-time */
+            unloadedAt: string;
+            unloadedBy: string;
+            /** Format: int32 */
+            version: number;
+            warehouseCode: string;
+            /** Format: int64 */
+            warehouseId: string;
+            /** Format: int64 */
+            workOrderId: string;
+        };
+        FeedingLotCandidate: {
+            /** Format: date */
+            expiryDate: string;
+            lineSideQty: number;
+            /** Format: int64 */
+            lotId: string;
+            lotNo: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            /** @enum {string} */
+            quality: "RELEASED" | "QUARANTINE" | "BLOCKED";
+            unit: string;
+        };
+        FeedingPointContext: {
+            allowed: components["schemas"]["FeedingAllowedMaterial"][];
+            batch: components["schemas"]["FeedingBatchRef"];
+            current: components["schemas"]["FeedingLoadView"];
+            equipment: components["schemas"]["FeedingEquipmentRef"][];
+            kind: string;
+            lineCode: string;
+            /** Format: int64 */
+            lineId: string;
+            lineName: string;
+            operationCode: string;
+            /** Format: int64 */
+            operationId: string;
+            operationNames: {
+                [key: string]: string;
+            };
+            pointCode: string;
+            /** Format: int64 */
+            pointId: string;
+            pointName: string;
+            /** @enum {string} */
+            status: "DRAFT" | "ACTIVE" | "INACTIVE";
+            warehouses: components["schemas"]["FeedingWarehouseRef"][];
+        };
         FeedingPointFormOptions: {
             equipment: components["schemas"]["EquipmentOption"][];
             lines: components["schemas"]["FeedingPointRef"][];
@@ -5080,6 +6283,25 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
             updatedBy: string;
+            /** Format: int32 */
+            version: number;
+        };
+        FeedingUnloadRequest: {
+            /** Format: int64 */
+            loadId: string;
+            remaining?: number;
+            remark?: string;
+        };
+        FeedingWarehouseRef: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        FinishRequest: {
+            cause?: string;
+            causeCode: string;
+            solution: string;
             /** Format: int32 */
             version: number;
         };
@@ -5750,6 +6972,14 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        OutsourceRequest: {
+            /** Format: date */
+            expectedReturn?: string;
+            note?: string;
+            vendor: string;
+            /** Format: int32 */
+            version: number;
+        };
         PageResultActivationHistoryView: {
             items: components["schemas"]["ActivationHistoryView"][];
             /** Format: int32 */
@@ -5759,8 +6989,35 @@ export interface components {
             /** Format: int32 */
             total: number;
         };
+        PageResultAssetEventView: {
+            items: components["schemas"]["AssetEventView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
         PageResultBatchView: {
             items: components["schemas"]["BatchView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultCarePlanView: {
+            items: components["schemas"]["CarePlanView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultCareTaskView: {
+            items: components["schemas"]["CareTaskView"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -5779,6 +7036,24 @@ export interface components {
         };
         PageResultEquipmentActivationView: {
             items: components["schemas"]["EquipmentActivationView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultFeedCheckRecordView: {
+            items: components["schemas"]["FeedCheckRecordView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultFeedingLoadView: {
+            items: components["schemas"]["FeedingLoadView"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -5822,6 +7097,15 @@ export interface components {
             /** Format: int32 */
             total: number;
         };
+        PageResultRepairView: {
+            items: components["schemas"]["RepairView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
         PageResultStockRow: {
             items: components["schemas"]["StockRow"][];
             /** Format: int32 */
@@ -5833,6 +7117,15 @@ export interface components {
         };
         PageResultSupplierView: {
             items: components["schemas"]["SupplierView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultToolingView: {
+            items: components["schemas"]["ToolingView"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -6236,6 +7529,116 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        RepairAssetOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            type: "EQUIPMENT" | "TOOLING";
+        };
+        RepairCancel: {
+            reason: string;
+            /** Format: int32 */
+            version: number;
+        };
+        RepairConfirm: {
+            approved: boolean;
+            note?: string;
+            /** Format: int32 */
+            version: number;
+        };
+        RepairDetail: {
+            logs: components["schemas"]["RepairLogView"][];
+            order: components["schemas"]["RepairView"];
+        };
+        RepairLogView: {
+            /** @enum {string} */
+            action: "REPORT" | "ACCEPT" | "OUTSOURCE" | "RETURN" | "FINISH" | "CONFIRM" | "REJECT" | "CANCEL";
+            actor: string;
+            /** @enum {string} */
+            fromStatus: "REPORTED" | "IN_REPAIR" | "OUTSOURCED" | "PENDING_CONFIRM" | "CLOSED" | "CANCELLED";
+            /** Format: int64 */
+            id: string;
+            note: string;
+            /** Format: date-time */
+            occurredAt: string;
+            /** @enum {string} */
+            toStatus: "REPORTED" | "IN_REPAIR" | "OUTSOURCED" | "PENDING_CONFIRM" | "CLOSED" | "CANCELLED";
+        };
+        RepairReturn: {
+            note?: string;
+            /** Format: int32 */
+            version: number;
+        };
+        RepairVersion: {
+            /** Format: int32 */
+            version: number;
+        };
+        RepairView: {
+            /** Format: date-time */
+            acceptedAt: string;
+            acceptedBy: string;
+            assetCode: string;
+            /** Format: int64 */
+            assetId: string;
+            assetName: string;
+            /** @enum {string} */
+            assetType: "EQUIPMENT" | "TOOLING";
+            cancelReason: string;
+            cause: string;
+            causeCode: string;
+            causeLabel: string;
+            code: string;
+            /** Format: date-time */
+            confirmedAt: string;
+            confirmedBy: string;
+            description: string;
+            /** Format: date */
+            expectedReturn: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: date-time */
+            outsourcedAt: string;
+            /** Format: date-time */
+            repairFinishedAt: string;
+            /** Format: int64 */
+            repairMinutes: string;
+            /** Format: date-time */
+            repairStartedAt: string;
+            /** Format: date-time */
+            reportedAt: string;
+            reportedBy: string;
+            /** Format: int64 */
+            responseMinutes: string;
+            /** Format: date-time */
+            returnedAt: string;
+            solution: string;
+            /** @enum {string} */
+            source: "MANUAL" | "CARE_TASK" | "TOOLING_REMOVAL";
+            /** Format: int64 */
+            sourceTaskId: string;
+            /** @enum {string} */
+            status: "REPORTED" | "IN_REPAIR" | "OUTSOURCED" | "PENDING_CONFIRM" | "CLOSED" | "CANCELLED";
+            stopped: boolean;
+            title: string;
+            /** @enum {string} */
+            urgency: "LOW" | "NORMAL" | "HIGH";
+            vendor: string;
+            /** Format: int32 */
+            version: number;
+        };
+        ReportRequest: {
+            /** Format: int64 */
+            assetId: string;
+            /** @enum {string} */
+            assetType: "EQUIPMENT" | "TOOLING";
+            description?: string;
+            stopped?: boolean;
+            title: string;
+            /** @enum {string} */
+            urgency?: "LOW" | "NORMAL" | "HIGH";
+        };
         RequestLineInput: {
             /** Format: int64 */
             lotId?: string;
@@ -6493,6 +7896,19 @@ export interface components {
         };
         SaveTemplates: {
             templates: components["schemas"]["TemplateInput"][];
+        };
+        SaveTooling: {
+            code: string;
+            /** Format: int64 */
+            materialId: string;
+            name?: string;
+            /** Format: date */
+            receivedDate?: string;
+            remark?: string;
+            responsible?: string;
+            serialNo?: string;
+            /** Format: int32 */
+            version?: number;
         };
         SaveWeekTemplate: {
             offs: components["schemas"]["WeekOff"][];
@@ -6763,7 +8179,7 @@ export interface components {
             refDocType: string;
             remark: string;
             /** @enum {string} */
-            type: "INIT" | "RECEIPT_TO_LINE" | "RETURN_FROM_LINE" | "ADJUST";
+            type: "INIT" | "RECEIPT_TO_LINE" | "RETURN_FROM_LINE" | "ADJUST" | "LOAD_TO_POINT" | "UNLOAD_FROM_POINT" | "CONSUME_UNLOAD" | "ADJUST_POINT";
             warehouseCode: string;
             /** Format: int64 */
             warehouseId: string;
@@ -7081,6 +8497,165 @@ export interface components {
             toOperationCode: string;
             /** Format: int64 */
             toOperationId: string;
+        };
+        ToolingEquipmentOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            modelCode: string;
+            /** Format: int64 */
+            modelId: string;
+            name: string;
+        };
+        ToolingInstallRequest: {
+            /** Format: int64 */
+            equipmentId: string;
+            /** Format: int64 */
+            positionId: string;
+            /** Format: int32 */
+            version: number;
+        };
+        ToolingInstallationView: {
+            equipmentCode: string;
+            /** Format: int64 */
+            equipmentId: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: date-time */
+            installedAt: string;
+            installedBy: string;
+            positionCode: string;
+            /** Format: int64 */
+            positionId: string;
+            positionName: string;
+            removeReason: string;
+            /** Format: date-time */
+            removedAt: string;
+            removedBy: string;
+            /** @enum {string} */
+            removedTo: "IDLE" | "REPAIR" | "SCRAPPED";
+            toolingCode: string;
+            /** Format: int64 */
+            toolingId: string;
+            toolingName: string;
+        };
+        ToolingModelOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        ToolingMounted: {
+            equipmentCode: string;
+            /** Format: int64 */
+            equipmentId: string;
+            /** Format: int64 */
+            installationId: string;
+            /** Format: date-time */
+            installedAt: string;
+            positionCode: string;
+            /** Format: int64 */
+            positionId: string;
+            positionName: string;
+        };
+        ToolingPositionRow: {
+            code: string;
+            /** Format: int64 */
+            id?: string;
+            name: string;
+            remark?: string;
+            /** Format: int32 */
+            sortOrder?: number;
+            /** Format: int32 */
+            version?: number;
+        };
+        ToolingPositionView: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: int64 */
+            modelId: string;
+            name: string;
+            remark: string;
+            /** Format: int32 */
+            sortOrder: number;
+            /** Format: int32 */
+            version: number;
+        };
+        ToolingRemoveRequest: {
+            reason?: string;
+            /** @enum {string} */
+            to: "IDLE" | "REPAIR" | "SCRAPPED";
+            /** Format: int32 */
+            version: number;
+        };
+        ToolingReplaceRequest: {
+            /** Format: int64 */
+            equipmentId: string;
+            /** Format: int64 */
+            newToolingId: string;
+            /** Format: int64 */
+            positionId: string;
+            reason?: string;
+            /** @enum {string} */
+            to: "IDLE" | "REPAIR" | "SCRAPPED";
+        };
+        ToolingSavePositions: {
+            /** Format: int64 */
+            modelId: string;
+            rows: components["schemas"]["ToolingPositionRow"][];
+        };
+        ToolingScrap: {
+            reason?: string;
+            /** Format: int32 */
+            version: number;
+        };
+        ToolingSlotView: {
+            /** Format: int64 */
+            installationId: string;
+            /** Format: date-time */
+            installedAt: string;
+            positionCode: string;
+            /** Format: int64 */
+            positionId: string;
+            positionName: string;
+            toolingCode: string;
+            /** Format: int64 */
+            toolingId: string;
+            toolingName: string;
+        };
+        ToolingTypeOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            spec: string;
+        };
+        ToolingView: {
+            code: string;
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            /** Format: int64 */
+            id: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            mounted: components["schemas"]["ToolingMounted"];
+            name: string;
+            /** Format: date */
+            receivedDate: string;
+            remark: string;
+            responsible: string;
+            serialNo: string;
+            /** @enum {string} */
+            state: "IDLE" | "IN_USE" | "REPAIR" | "SCRAPPED";
+            /** Format: date-time */
+            updatedAt: string;
+            updatedBy: string;
+            /** Format: int32 */
+            version: number;
         };
         TreeNode: {
             /** Format: int64 */
@@ -7565,7 +9140,7 @@ export interface components {
             /** Format: int64 */
             id: string;
             /** @enum {string} */
-            kind: "RAW" | "FINISHED" | "LINE_SIDE";
+            kind: "RAW" | "FINISHED" | "LINE_SIDE" | "FEEDING_POINT";
             lineIds: string[];
             missingFields: string[];
             name: string;
@@ -7796,6 +9371,1054 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PasswordRules"];
+                };
+            };
+        };
+    };
+    search_13: {
+        parameters: {
+            query?: {
+                assetType?: "EQUIPMENT" | "TOOLING";
+                assetId?: string;
+                assetCode?: string;
+                eventType?: "INSTALL" | "REMOVE" | "SCRAP" | "INSPECTION_DONE" | "MAINTENANCE_DONE" | "CALIBRATION_DONE" | "REPAIR_REPORTED" | "REPAIR_CLOSED" | "REPAIR_CANCELLED";
+                from?: string;
+                to?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultAssetEventView"];
+                };
+            };
+        };
+    };
+    searchPlans: {
+        parameters: {
+            query?: {
+                kind?: "INSPECTION" | "MAINTENANCE" | "CALIBRATION";
+                status?: "DRAFT" | "ACTIVE" | "INACTIVE";
+                targetType?: "EQUIPMENT" | "TOOLING";
+                targetClassId?: string;
+                keyword?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultCarePlanView"];
+                };
+            };
+        };
+    };
+    createPlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CareSavePlan"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CarePlanDetail"];
+                };
+            };
+        };
+    };
+    activate_20: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdsRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    assets_1: {
+        parameters: {
+            query: {
+                type: "EQUIPMENT" | "TOOLING";
+                classId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CareAssetOption"][];
+                };
+            };
+        };
+    };
+    deactivate_19: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdsRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    targetClasses: {
+        parameters: {
+            query: {
+                type: "EQUIPMENT" | "TOOLING";
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CareTargetClassOption"][];
+                };
+            };
+        };
+    };
+    getPlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CarePlanDetail"];
+                };
+            };
+        };
+    };
+    updatePlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CareSavePlan"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CarePlanDetail"];
+                };
+            };
+        };
+    };
+    deletePlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    searchTasks: {
+        parameters: {
+            query?: {
+                kind?: "INSPECTION" | "MAINTENANCE" | "CALIBRATION";
+                status?: "OPEN" | "PENDING_CONFIRM" | "DONE" | "CANCELLED";
+                assetType?: "EQUIPMENT" | "TOOLING";
+                keyword?: string;
+                overdue?: boolean;
+                dueFrom?: string;
+                dueTo?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultCareTaskView"];
+                };
+            };
+        };
+    };
+    generate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CareGenerateResult"];
+                };
+            };
+        };
+    };
+    getTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CareTaskDetail"];
+                };
+            };
+        };
+    };
+    cancel_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CareCancelRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CareTaskDetail"];
+                };
+            };
+        };
+    };
+    confirm_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CareConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CareTaskDetail"];
+                };
+            };
+        };
+    };
+    execute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CareExecuteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CareTaskDetail"];
+                };
+            };
+        };
+    };
+    repair: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CareRepairRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CareTaskDetail"];
+                };
+            };
+        };
+    };
+    search_10: {
+        parameters: {
+            query?: {
+                status?: "REPORTED" | "IN_REPAIR" | "OUTSOURCED" | "PENDING_CONFIRM" | "CLOSED" | "CANCELLED";
+                assetType?: "EQUIPMENT" | "TOOLING";
+                assetId?: string;
+                keyword?: string;
+                open?: boolean;
+                from?: string;
+                to?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultRepairView"];
+                };
+            };
+        };
+    };
+    report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    assets: {
+        parameters: {
+            query?: {
+                type?: "EQUIPMENT" | "TOOLING";
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairAssetOption"][];
+                };
+            };
+        };
+    };
+    get_29: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RepairVersion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    cancel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RepairCancel"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RepairConfirm"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    finish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FinishRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    outsource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutsourceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    returnBack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RepairReturn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    search_9: {
+        parameters: {
+            query?: {
+                keyword?: string;
+                state?: "IDLE" | "IN_USE" | "REPAIR" | "SCRAPPED";
+                materialId?: string;
+                equipmentId?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultToolingView"];
+                };
+            };
+        };
+    };
+    create_26: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveTooling"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingView"];
+                };
+            };
+        };
+    };
+    positions: {
+        parameters: {
+            query: {
+                modelId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingPositionView"][];
+                };
+            };
+        };
+    };
+    savePositions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ToolingSavePositions"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingPositionView"][];
+                };
+            };
+        };
+    };
+    models: {
+        parameters: {
+            query?: {
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingModelOption"][];
+                };
+            };
+        };
+    };
+    equipmentOptions: {
+        parameters: {
+            query?: {
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingEquipmentOption"][];
+                };
+            };
+        };
+    };
+    installations: {
+        parameters: {
+            query?: {
+                toolingId?: string;
+                equipmentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingInstallationView"][];
+                };
+            };
+        };
+    };
+    replace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ToolingReplaceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingSlotView"][];
+                };
+            };
+        };
+    };
+    slots: {
+        parameters: {
+            query: {
+                equipmentId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingSlotView"][];
+                };
+            };
+        };
+    };
+    types_1: {
+        parameters: {
+            query?: {
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingTypeOption"][];
+                };
+            };
+        };
+    };
+    get_28: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingView"];
+                };
+            };
+        };
+    };
+    update_28: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveTooling"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingView"];
+                };
+            };
+        };
+    };
+    delete_26: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    install: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ToolingInstallRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingView"];
+                };
+            };
+        };
+    };
+    remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ToolingRemoveRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingView"];
+                };
+            };
+        };
+    };
+    scrap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ToolingScrap"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolingView"];
                 };
             };
         };
@@ -13412,7 +16035,7 @@ export interface operations {
             };
         };
     };
-    search_10: {
+    search_12: {
         parameters: {
             query?: {
                 username?: string;
@@ -14484,7 +17107,238 @@ export interface operations {
             };
         };
     };
-    search_9: {
+    checkRecords: {
+        parameters: {
+            query: {
+                search: components["schemas"]["FeedCheckRecordSearch"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultFeedCheckRecordView"];
+                };
+            };
+        };
+    };
+    checkSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedCheckSetting"][];
+                };
+            };
+        };
+    };
+    equipmentPoints: {
+        parameters: {
+            query: {
+                equipmentCode: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedingPointContext"][];
+                };
+            };
+        };
+    };
+    load: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedingLoadRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedingLoadResult"];
+                };
+            };
+        };
+    };
+    loads: {
+        parameters: {
+            query: {
+                search: components["schemas"]["FeedingLoadSearch"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultFeedingLoadView"];
+                };
+            };
+        };
+    };
+    adjust: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedingAdjustRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedingLoadView"];
+                };
+            };
+        };
+    };
+    adjustments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedingAdjustmentView"][];
+                };
+            };
+        };
+    };
+    lots: {
+        parameters: {
+            query: {
+                pointCode: string;
+                lotNo: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedingLotCandidate"][];
+                };
+            };
+        };
+    };
+    point: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedingPointContext"];
+                };
+            };
+        };
+    };
+    unload: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedingUnloadRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedingLoadView"];
+                };
+            };
+        };
+    };
+    search_11: {
         parameters: {
             query?: {
                 warehouseId?: string;
@@ -14966,7 +17820,9 @@ export interface operations {
     receive: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
             path: {
                 id: string;
             };

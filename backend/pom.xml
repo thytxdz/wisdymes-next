@@ -28,6 +28,7 @@
         <module>inventory</module>
         <module>production</module>
         <module>execution</module>
+        <module>equipment</module>
         <module>mes-server</module>
         <module>eip</module>
     </modules>
@@ -115,6 +116,11 @@
             <dependency>
                 <groupId>com.wisdytech.mes</groupId>
                 <artifactId>execution</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wisdytech.mes</groupId>
+                <artifactId>equipment</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

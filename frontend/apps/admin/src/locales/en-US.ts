@@ -2,6 +2,7 @@ import type zhCN from './zh-CN'
 import planningEn from './planning.en-US'
 import productionEn from './production.en-US'
 import lineSideEn from './lineSide.en-US'
+import equipmentOpsEn from './equipmentOps.en-US'
 
 // 英文语言包必须和中文语言包的结构完全一致，少一个键类型检查就会报错
 const enUS: typeof zhCN = {
@@ -137,6 +138,19 @@ const enUS: typeof zhCN = {
     recipeEdit: 'Edit recipe',
     equipment: 'Equipment Mgmt',
     equipmentLedger: 'Equip Register',
+    equipmentOps: 'Equipment Ops',
+    toolingMgmt: 'Tooling',
+    tooling: 'Tooling Register',
+    toolingPosition: 'Tooling Positions',
+    careMgmt: 'Inspect & Maint',
+    inspectionPlan: 'Inspection Plans',
+    inspectionTask: 'Inspection Tasks',
+    maintenancePlan: 'Maint Plans',
+    maintenanceTask: 'Maint Tasks',
+    calibrationPlan: 'Calib Plans',
+    calibrationTask: 'Calib Tasks',
+    repairOrder: 'Repair Orders',
+    assetHistory: 'Asset History',
     equipmentModel: 'Equip Models',
     partner: 'Partner Mgmt',
     customer: 'Customer Mgmt',
@@ -1531,5 +1545,6 @@ const enUS: typeof zhCN = {
   ...planningEn,
   ...productionEn,
   ...lineSideEn,
+  ...equipmentOpsEn,
 }
 export default enUS
