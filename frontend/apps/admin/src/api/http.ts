@@ -31,6 +31,8 @@ interface RequestOptions {
   query?: Query
   /** 普通对象按 JSON 发送；FormData 按文件上传发送 */
   body?: unknown
+  /** 额外的请求头，例如防重复提交的 Idempotency-Key */
+  headers?: Record<string, string>
 }
 
 function xsrfToken(): string | undefined {
@@ -51,7 +53,7 @@ function buildUrl(path: string, query?: Query): string {
 }
 
 async function send(method: string, path: string, options: RequestOptions = {}): Promise<Response> {
-  const headers: Record<string, string> = { 'Accept-Language': i18n.global.locale.value }
+  const headers: Record<string, string> = { ...options.headers, 'Accept-Language': i18n.global.locale.value }
   let body: BodyInit | undefined
   if (options.body instanceof FormData) {
     body = options.body

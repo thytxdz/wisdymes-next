@@ -34,7 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @IntegrationTest
 class TerminalApiTests {
 
-    private static final String TERMINAL = "/eip/v1/terminal/stations/";
+    private static final String TERMINAL = "/api/execution/terminal/stations/";
     private static final String EVENTS = "/eip/v1/events";
     private static final String ORDERS = "/api/planning/orders";
     private static final String ACTIVATIONS = "/api/production/activations";
@@ -236,7 +236,7 @@ class TerminalApiTests {
                 .with(user("nobody").authorities(() -> "planning.order.read"))).andReturn().getResponse();
         assertThat(forbidden.getStatus()).isEqualTo(403);
 
-        JsonNode stations = body(terminal(get("/eip/v1/terminal/stations").param("keyword", windStation)), 200);
+        JsonNode stations = body(terminal(get("/api/execution/terminal/stations").param("keyword", windStation)), 200);
         assertThat(stations.size()).isEqualTo(1);
         assertThat(stations.get(0).get("code").asString()).isEqualTo(windStation);
         assertThat(errorCode(terminal(get(TERMINAL + "NO-SUCH-STATION")), 404))

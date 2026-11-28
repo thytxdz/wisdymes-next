@@ -32,6 +32,14 @@ public interface Warehouses {
     void changeStatus(List<Long> ids, DataStatus next);
 
     /**
+     * 上料点对应的库存位置（2026-11-26）：没有就建一个（类型 {@link WarehouseKind#FEEDING_POINT}，启用状态，
+     * 编码 = "@" + 上料点编码），返回仓库 ID。上料点改了编码、名称时同步过来。
+     *
+     * @param feedingPointId 主数据里上料点的 ID
+     */
+    long feedingPointLocation(long feedingPointId, String pointCode, String pointName);
+
+    /**
      * @param lineIds      线边库服务的产线
      * @param operationIds 线边库服务的工序（领料时只算这些工序的 BOM 需求）
      */

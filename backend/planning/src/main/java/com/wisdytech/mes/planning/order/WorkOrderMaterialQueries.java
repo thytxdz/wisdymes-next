@@ -66,4 +66,17 @@ class WorkOrderMaterialQueries implements WorkOrderMaterials {
                         rs.getString(9)))
                 .list();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean consumes(long workOrderId, Long operationId, long materialId) {
+        return jdbc.sql("""
+                        select exists (select 1 from planning.work_order_bom b
+                        where b.work_order_id = :w and b.child_work_order_id is null
+                          and (cast(:op as bigint) is null or b.operation_id is null or b.operation_id = :op)
+                          and (b.material_id = :m or exists (select 1 from jsonb_array_elements(b.alternates) a
+                                where a ->> 'materialId' = cast(:m as text))))""")
+                .param("w", workOrderId).param("op", operationId).param("m", materialId)
+                .query(Boolean.class).single();
+    }
 }

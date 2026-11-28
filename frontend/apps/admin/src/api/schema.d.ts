@@ -91,7 +91,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_13"];
+        get: operations["search_15"];
         put?: never;
         post?: never;
         delete?: never;
@@ -315,7 +315,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_10"];
+        get: operations["search_12"];
         put?: never;
         post: operations["report"];
         delete?: never;
@@ -347,7 +347,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_29"];
+        get: operations["get_31"];
         put?: never;
         post?: never;
         delete?: never;
@@ -459,9 +459,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_9"];
+        get: operations["search_11"];
         put?: never;
-        post: operations["create_26"];
+        post: operations["create_28"];
         delete?: never;
         options?: never;
         head?: never;
@@ -644,6 +644,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/execution/terminal/stations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stations_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/execution/terminal/stations/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["context"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/execution/terminal/stations/{code}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["event"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/execution/terminal/stations/{code}/passes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["passes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/execution/terminal/stations/{code}/sign-off": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["signOff"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/execution/terminal/stations/{code}/sign-on": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["signOn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/execution/terminal/stations/{code}/wip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["wip"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/masterdata/boms": {
         parameters: {
             query?: never;
@@ -653,7 +765,7 @@ export interface paths {
         };
         get: operations["list_19"];
         put?: never;
-        post: operations["create_25"];
+        post: operations["create_27"];
         delete?: never;
         options?: never;
         head?: never;
@@ -891,9 +1003,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_8"];
+        get: operations["search_10"];
         put?: never;
-        post: operations["create_24"];
+        post: operations["create_26"];
         delete?: never;
         options?: never;
         head?: never;
@@ -957,7 +1069,7 @@ export interface paths {
         };
         get: operations["list_18"];
         put?: never;
-        post: operations["create_23"];
+        post: operations["create_25"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1069,7 +1181,7 @@ export interface paths {
         };
         get: operations["list_17"];
         put?: never;
-        post: operations["create_22"];
+        post: operations["create_24"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1213,7 +1325,7 @@ export interface paths {
         };
         get: operations["list_15"];
         put?: never;
-        post: operations["create_20"];
+        post: operations["create_22"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1229,7 +1341,7 @@ export interface paths {
         };
         get: operations["list_16"];
         put?: never;
-        post: operations["create_21"];
+        post: operations["create_23"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1565,7 +1677,7 @@ export interface paths {
         };
         get: operations["list_13"];
         put?: never;
-        post: operations["create_19"];
+        post: operations["create_21"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1627,9 +1739,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_7"];
+        get: operations["search_9"];
         put?: never;
-        post: operations["create_18"];
+        post: operations["create_20"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1741,7 +1853,7 @@ export interface paths {
         };
         get: operations["list_12"];
         put?: never;
-        post: operations["create_17"];
+        post: operations["create_19"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1933,7 +2045,7 @@ export interface paths {
         };
         get: operations["list_11"];
         put?: never;
-        post: operations["create_16"];
+        post: operations["create_18"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1997,7 +2109,7 @@ export interface paths {
         };
         get: operations["list_10"];
         put?: never;
-        post: operations["create_15"];
+        post: operations["create_17"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2109,7 +2221,7 @@ export interface paths {
         };
         get: operations["list_9"];
         put?: never;
-        post: operations["create_14"];
+        post: operations["create_16"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2301,7 +2413,7 @@ export interface paths {
         };
         get: operations["list_8"];
         put?: never;
-        post: operations["create_13"];
+        post: operations["create_15"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2427,9 +2539,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_6"];
+        get: operations["search_8"];
         put?: never;
-        post: operations["create_12"];
+        post: operations["create_14"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2525,7 +2637,7 @@ export interface paths {
         };
         get: operations["list_7"];
         put?: never;
-        post: operations["create_11"];
+        post: operations["create_13"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2621,7 +2733,7 @@ export interface paths {
         };
         get: operations["list_6"];
         put?: never;
-        post: operations["create_10"];
+        post: operations["create_12"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2699,9 +2811,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_5"];
+        get: operations["search_7"];
         put?: never;
-        post: operations["create_9"];
+        post: operations["create_11"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2781,7 +2893,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["release_2"];
+        post: operations["release_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2843,9 +2955,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_4"];
+        get: operations["search_6"];
         put?: never;
-        post: operations["create_8"];
+        post: operations["create_10"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2941,7 +3053,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["release_1"];
+        post: operations["release_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2989,7 +3101,7 @@ export interface paths {
         };
         get: operations["list_5"];
         put?: never;
-        post: operations["create_7"];
+        post: operations["create_9"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3035,9 +3147,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_3"];
+        get: operations["search_5"];
         put?: never;
-        post: operations["create_6"];
+        post: operations["create_8"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3085,7 +3197,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["release"];
+        post: operations["release_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3309,7 +3421,7 @@ export interface paths {
         };
         get: operations["values"];
         put?: never;
-        post: operations["create_5"];
+        post: operations["create_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3371,7 +3483,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_12"];
+        get: operations["search_14"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3453,7 +3565,7 @@ export interface paths {
         };
         get: operations["list_4"];
         put?: never;
-        post: operations["create_4"];
+        post: operations["create_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3565,7 +3677,7 @@ export interface paths {
         };
         get: operations["list_3"];
         put?: never;
-        post: operations["create_3"];
+        post: operations["create_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3707,9 +3819,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_2"];
+        get: operations["search_4"];
         put?: never;
-        post: operations["create_2"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3787,7 +3899,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_1"];
+        get: operations["search_3"];
         put?: never;
         post: operations["activate_1"];
         delete?: never;
@@ -3979,7 +4091,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["lots"];
+        get: operations["lots_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4027,7 +4139,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_11"];
+        get: operations["search_13"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4093,7 +4205,7 @@ export interface paths {
         };
         get: operations["list_2"];
         put?: never;
-        post: operations["create_1"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4171,9 +4283,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search"];
+        get: operations["search_2"];
         put?: never;
-        post: operations["create"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4308,14 +4420,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/eip/v1/terminal/stations": {
+    "/api/quality/dispositions": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["stations_1"];
+        get: operations["search_1"];
+        put?: never;
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/dispositions/pending-lots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["pendingLots"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4324,14 +4452,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/eip/v1/terminal/stations/{code}": {
+    "/api/quality/dispositions/pending-units": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["context"];
+        get: operations["pendingUnits"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4340,7 +4468,151 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/eip/v1/terminal/stations/{code}/events": {
+    "/api/quality/dispositions/rework-targets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reworkTargets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/dispositions/units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["units"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/dispositions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_30"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/holds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search"];
+        put?: never;
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/holds/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["batches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/holds/equipment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["equipment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/holds/lots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["lots"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/holds/operations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["operations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/holds/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_29"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quality/holds/{id}/release": {
         parameters: {
             query?: never;
             header?: never;
@@ -4349,71 +4621,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["event"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/eip/v1/terminal/stations/{code}/passes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["passes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/eip/v1/terminal/stations/{code}/sign-off": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["signOff"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/eip/v1/terminal/stations/{code}/sign-on": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["signOn"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/eip/v1/terminal/stations/{code}/wip": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["wip"];
-        put?: never;
-        post?: never;
+        post: operations["release"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5737,6 +5945,88 @@ export interface components {
             /** Format: int32 */
             valueCount: number;
         };
+        DispositionCreateRequest: {
+            /** @enum {string} */
+            action: "REWORK" | "RETEST" | "CONCESSION" | "SCRAP";
+            /** Format: int64 */
+            holdId?: string;
+            lotIds?: string[];
+            reasonCode?: string;
+            remark?: string;
+            /** Format: int64 */
+            targetOperationId?: string;
+            /** @enum {string} */
+            targetType: "UNIT" | "MATERIAL_LOT";
+            unitCodes?: string[];
+        };
+        DispositionDetail: {
+            disposition: components["schemas"]["DispositionView"];
+            items: components["schemas"]["DispositionItemView"][];
+        };
+        DispositionItemView: {
+            batchCode: string;
+            /** Format: int64 */
+            id: string;
+            materialCode: string;
+            materialName: string;
+            ngCode: string;
+            operationCode: string;
+            scrapQty: number;
+            stateAfter: string;
+            stateBefore: string;
+            targetCode: string;
+            /** Format: int64 */
+            targetId: string;
+            targetOperationCode: string;
+        };
+        DispositionReworkTarget: {
+            current: boolean;
+            /** Format: int32 */
+            maxRefeeds: number;
+            operationCode: string;
+            /** Format: int64 */
+            operationId: string;
+            /** Format: int32 */
+            refeeds: number;
+            /** Format: int32 */
+            seq: number;
+        };
+        DispositionUnit: {
+            actions: ("REWORK" | "RETEST" | "CONCESSION" | "SCRAP")[];
+            batchCode: string;
+            code: string;
+            held: boolean;
+            /** Format: int64 */
+            id: string;
+            lastResult: string;
+            /** Format: date-time */
+            lastTime: string;
+            materialCode: string;
+            materialName: string;
+            ngCode: string;
+            operationCode: string;
+            state: string;
+        };
+        DispositionView: {
+            /** @enum {string} */
+            action: "REWORK" | "RETEST" | "CONCESSION" | "SCRAP";
+            code: string;
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            holdCode: string;
+            /** Format: int64 */
+            holdId: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: int32 */
+            itemCount: number;
+            reasonCode: string;
+            reasonLabel: string;
+            remark: string;
+            /** @enum {string} */
+            targetType: "UNIT" | "MATERIAL_LOT";
+        };
         DowntimeInput: {
             allLines?: boolean;
             /** Format: date-time */
@@ -6001,7 +6291,7 @@ export interface components {
         };
         FeedCheckRecordSearch: {
             /** @enum {string} */
-            checkCode: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
+            checkCode: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "NOT_BLOCKED" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
             /** Format: date-time */
             from: string;
             keyword: string;
@@ -6018,7 +6308,7 @@ export interface components {
             action: string;
             batchCode: string;
             /** @enum {string} */
-            checkCode: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
+            checkCode: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "NOT_BLOCKED" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
             /** Format: date-time */
             createdAt: string;
             createdBy: string;
@@ -6043,7 +6333,7 @@ export interface components {
         };
         FeedCheckSetting: {
             /** @enum {string} */
-            code: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
+            code: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "NOT_BLOCKED" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
             fixed: boolean;
             mode: string;
         };
@@ -6094,7 +6384,7 @@ export interface components {
         };
         FeedingCheckResult: {
             /** @enum {string} */
-            code: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
+            code: "LOT_IN_LINE_STOCK" | "STOCK_ENOUGH" | "NOT_BLOCKED" | "QUALITY_RELEASED" | "NOT_EXPIRED" | "POINT_MATERIAL" | "ACTIVE_BATCH" | "BOM_MATERIAL";
             /** @enum {string} */
             level: "BLOCK" | "WARN";
             message: string;
@@ -6345,6 +6635,83 @@ export interface components {
             actions: components["schemas"]["ActionNode"][];
             code: string;
             label: string;
+        };
+        HoldCreateRequest: {
+            batchIds?: string[];
+            /** Format: int64 */
+            blockOperationId?: string;
+            description?: string;
+            lotIds?: string[];
+            reasonCode: string;
+            unitCodes?: string[];
+            window?: components["schemas"]["HoldEquipmentWindow"];
+        };
+        HoldDetail: {
+            hold: components["schemas"]["HoldView"];
+            items: components["schemas"]["HoldItemView"][];
+        };
+        HoldEquipmentWindow: {
+            /** Format: int64 */
+            equipmentId: string;
+            /** Format: date-time */
+            from: string;
+            /** Format: date-time */
+            to: string;
+        };
+        HoldItemView: {
+            batchCode: string;
+            currentState: string;
+            dispositionCode: string;
+            /** Format: int64 */
+            dispositionId: string;
+            /** Format: int64 */
+            id: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            operationCode: string;
+            releaseRemark: string;
+            /** Format: date-time */
+            releasedAt: string;
+            releasedBy: string;
+            /** @enum {string} */
+            status: "HELD" | "RELEASED" | "DISPOSED";
+            targetCode: string;
+            /** Format: int64 */
+            targetId: string;
+            /** @enum {string} */
+            targetType: "UNIT" | "BATCH" | "MATERIAL_LOT";
+        };
+        HoldReleaseRequest: {
+            itemIds: string[];
+            remark: string;
+        };
+        HoldView: {
+            blockOperationCode: string;
+            /** Format: int64 */
+            blockOperationId: string;
+            /** Format: date-time */
+            closedAt: string;
+            code: string;
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            description: string;
+            /** Format: int32 */
+            heldCount: number;
+            /** Format: int64 */
+            id: string;
+            /** Format: int32 */
+            itemCount: number;
+            reasonCode: string;
+            reasonLabel: string;
+            scopeNote: string;
+            source: string;
+            /** @enum {string} */
+            status: "OPEN" | "CLOSED";
+            /** Format: int32 */
+            version: number;
         };
         IdsRequest: {
             ids: string[];
@@ -7034,6 +7401,24 @@ export interface components {
             /** Format: int32 */
             total: number;
         };
+        PageResultDispositionUnit: {
+            items: components["schemas"]["DispositionUnit"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultDispositionView: {
+            items: components["schemas"]["DispositionView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
         PageResultEquipmentActivationView: {
             items: components["schemas"]["EquipmentActivationView"][];
             /** Format: int32 */
@@ -7054,6 +7439,15 @@ export interface components {
         };
         PageResultFeedingLoadView: {
             items: components["schemas"]["FeedingLoadView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
+        PageResultHoldView: {
+            items: components["schemas"]["HoldView"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -7401,6 +7795,40 @@ export interface components {
             name: string;
             spec: string;
             unit: string;
+        };
+        QualityBatchOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            productCode: string;
+            productName: string;
+            status: string;
+        };
+        QualityEquipmentOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
+        QualityLotOption: {
+            /** Format: int64 */
+            id: string;
+            lotNo: string;
+            materialCode: string;
+            /** Format: int64 */
+            materialId: string;
+            materialName: string;
+            qty: number;
+            quality: string;
+            unit: string;
+        };
+        QualityOperationOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            names: {
+                [key: string]: string;
+            };
         };
         ReceiveEntry: {
             /** Format: date */
@@ -8179,7 +8607,7 @@ export interface components {
             refDocType: string;
             remark: string;
             /** @enum {string} */
-            type: "INIT" | "RECEIPT_TO_LINE" | "RETURN_FROM_LINE" | "ADJUST" | "LOAD_TO_POINT" | "UNLOAD_FROM_POINT" | "CONSUME_UNLOAD" | "ADJUST_POINT";
+            type: "INIT" | "RECEIPT_TO_LINE" | "RETURN_FROM_LINE" | "ADJUST" | "LOAD_TO_POINT" | "UNLOAD_FROM_POINT" | "CONSUME_UNLOAD" | "ADJUST_POINT" | "QUALITY_SCRAP";
             warehouseCode: string;
             /** Format: int64 */
             warehouseId: string;
@@ -9375,7 +9803,7 @@ export interface operations {
             };
         };
     };
-    search_13: {
+    search_15: {
         parameters: {
             query?: {
                 assetType?: "EQUIPMENT" | "TOOLING";
@@ -9790,7 +10218,7 @@ export interface operations {
             };
         };
     };
-    search_10: {
+    search_12: {
         parameters: {
             query?: {
                 status?: "REPORTED" | "IN_REPAIR" | "OUTSOURCED" | "PENDING_CONFIRM" | "CLOSED" | "CANCELLED";
@@ -9867,7 +10295,7 @@ export interface operations {
             };
         };
     };
-    get_29: {
+    get_31: {
         parameters: {
             query?: never;
             header?: never;
@@ -10045,7 +10473,7 @@ export interface operations {
             };
         };
     };
-    search_9: {
+    search_11: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -10072,7 +10500,7 @@ export interface operations {
             };
         };
     };
-    create_26: {
+    create_28: {
         parameters: {
             query?: never;
             header?: never;
@@ -10423,6 +10851,170 @@ export interface operations {
             };
         };
     };
+    stations_1: {
+        parameters: {
+            query?: {
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalStationOption"][];
+                };
+            };
+        };
+    };
+    context: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalContext"];
+                };
+            };
+        };
+    };
+    event: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TerminalEventRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalEventResult"];
+                };
+            };
+        };
+    };
+    passes: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalPass"][];
+                };
+            };
+        };
+    };
+    signOff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalContext"];
+                };
+            };
+        };
+    };
+    signOn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TerminalSignOn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalContext"];
+                };
+            };
+        };
+    };
+    wip: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TerminalWip"][];
+                };
+            };
+        };
+    };
     list_19: {
         parameters: {
             query?: never;
@@ -10443,7 +11035,7 @@ export interface operations {
             };
         };
     };
-    create_25: {
+    create_27: {
         parameters: {
             query?: never;
             header?: never;
@@ -10896,7 +11488,7 @@ export interface operations {
             };
         };
     };
-    search_8: {
+    search_10: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -10921,7 +11513,7 @@ export interface operations {
             };
         };
     };
-    create_24: {
+    create_26: {
         parameters: {
             query?: never;
             header?: never;
@@ -11077,7 +11669,7 @@ export interface operations {
             };
         };
     };
-    create_23: {
+    create_25: {
         parameters: {
             query?: never;
             header?: never;
@@ -11321,7 +11913,7 @@ export interface operations {
             };
         };
     };
-    create_22: {
+    create_24: {
         parameters: {
             query?: never;
             header?: never;
@@ -11617,7 +12209,7 @@ export interface operations {
             };
         };
     };
-    create_20: {
+    create_22: {
         parameters: {
             query?: never;
             header?: never;
@@ -11661,7 +12253,7 @@ export interface operations {
             };
         };
     };
-    create_21: {
+    create_23: {
         parameters: {
             query?: never;
             header?: never;
@@ -12310,7 +12902,7 @@ export interface operations {
             };
         };
     };
-    create_19: {
+    create_21: {
         parameters: {
             query?: never;
             header?: never;
@@ -12446,7 +13038,7 @@ export interface operations {
             };
         };
     };
-    search_7: {
+    search_9: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -12474,7 +13066,7 @@ export interface operations {
             };
         };
     };
-    create_18: {
+    create_20: {
         parameters: {
             query?: never;
             header?: never;
@@ -12707,7 +13299,7 @@ export interface operations {
             };
         };
     };
-    create_17: {
+    create_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -13039,7 +13631,7 @@ export interface operations {
             };
         };
     };
-    create_16: {
+    create_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -13195,7 +13787,7 @@ export interface operations {
             };
         };
     };
-    create_15: {
+    create_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -13419,7 +14011,7 @@ export interface operations {
             };
         };
     };
-    create_14: {
+    create_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -13802,7 +14394,7 @@ export interface operations {
             };
         };
     };
-    create_13: {
+    create_15: {
         parameters: {
             query?: never;
             header?: never;
@@ -14048,7 +14640,7 @@ export interface operations {
             };
         };
     };
-    search_6: {
+    search_8: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -14074,7 +14666,7 @@ export interface operations {
             };
         };
     };
-    create_12: {
+    create_14: {
         parameters: {
             query?: never;
             header?: never;
@@ -14272,7 +14864,7 @@ export interface operations {
             };
         };
     };
-    create_11: {
+    create_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -14472,7 +15064,7 @@ export interface operations {
             };
         };
     };
-    create_10: {
+    create_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -14628,7 +15220,7 @@ export interface operations {
             };
         };
     };
-    search_5: {
+    search_7: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -14655,7 +15247,7 @@ export interface operations {
             };
         };
     };
-    create_9: {
+    create_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -14823,7 +15415,7 @@ export interface operations {
             };
         };
     };
-    release_2: {
+    release_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -14923,7 +15515,7 @@ export interface operations {
             };
         };
     };
-    search_4: {
+    search_6: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -14950,7 +15542,7 @@ export interface operations {
             };
         };
     };
-    create_8: {
+    create_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -15134,7 +15726,7 @@ export interface operations {
             };
         };
     };
-    release_1: {
+    release_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15231,7 +15823,7 @@ export interface operations {
             };
         };
     };
-    create_7: {
+    create_9: {
         parameters: {
             query?: never;
             header?: never;
@@ -15343,7 +15935,7 @@ export interface operations {
             };
         };
     };
-    search_3: {
+    search_5: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -15371,7 +15963,7 @@ export interface operations {
             };
         };
     };
-    create_6: {
+    create_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -15489,7 +16081,7 @@ export interface operations {
             };
         };
     };
-    release: {
+    release_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -15913,7 +16505,7 @@ export interface operations {
             };
         };
     };
-    create_5: {
+    create_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -16035,7 +16627,7 @@ export interface operations {
             };
         };
     };
-    search_12: {
+    search_14: {
         parameters: {
             query?: {
                 username?: string;
@@ -16195,7 +16787,7 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    create_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -16415,7 +17007,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -16732,7 +17324,7 @@ export interface operations {
             };
         };
     };
-    search_2: {
+    search_4: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -16760,7 +17352,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -16966,7 +17558,7 @@ export interface operations {
             };
         };
     };
-    search_1: {
+    search_3: {
         parameters: {
             query?: {
                 lineId?: string;
@@ -17267,7 +17859,7 @@ export interface operations {
             };
         };
     };
-    lots: {
+    lots_1: {
         parameters: {
             query: {
                 pointCode: string;
@@ -17338,7 +17930,7 @@ export interface operations {
             };
         };
     };
-    search_11: {
+    search_13: {
         parameters: {
             query?: {
                 warehouseId?: string;
@@ -17451,7 +18043,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -17585,7 +18177,7 @@ export interface operations {
             };
         };
     };
-    search: {
+    search_2: {
         parameters: {
             query: {
                 search: components["schemas"]["RequestSearch"];
@@ -17607,7 +18199,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    create_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -17871,7 +18463,218 @@ export interface operations {
             };
         };
     };
-    stations_1: {
+    search_1: {
+        parameters: {
+            query?: {
+                targetType?: "UNIT" | "MATERIAL_LOT";
+                action?: "REWORK" | "RETEST" | "CONCESSION" | "SCRAP";
+                keyword?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultDispositionView"];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DispositionCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DispositionDetail"];
+                };
+            };
+        };
+    };
+    pendingLots: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HoldItemView"][];
+                };
+            };
+        };
+    };
+    pendingUnits: {
+        parameters: {
+            query?: {
+                operationId?: string;
+                batchId?: string;
+                keyword?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultDispositionUnit"];
+                };
+            };
+        };
+    };
+    reworkTargets: {
+        parameters: {
+            query: {
+                code: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DispositionReworkTarget"][];
+                };
+            };
+        };
+    };
+    units: {
+        parameters: {
+            query: {
+                codes: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DispositionUnit"][];
+                };
+            };
+        };
+    };
+    get_30: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DispositionDetail"];
+                };
+            };
+        };
+    };
+    search: {
+        parameters: {
+            query?: {
+                status?: "OPEN" | "CLOSED";
+                keyword?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultHoldView"];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HoldCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HoldDetail"];
+                };
+            };
+        };
+    };
+    batches: {
         parameters: {
             query?: {
                 keyword?: string;
@@ -17888,67 +18691,81 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["TerminalStationOption"][];
+                    "*/*": components["schemas"]["QualityBatchOption"][];
                 };
             };
         };
     };
-    context: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                code: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["TerminalContext"];
-                };
-            };
-        };
-    };
-    event: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                code: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TerminalEventRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["TerminalEventResult"];
-                };
-            };
-        };
-    };
-    passes: {
+    equipment: {
         parameters: {
             query?: {
-                limit?: number;
+                keyword?: string;
             };
             header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["QualityEquipmentOption"][];
+                };
+            };
+        };
+    };
+    lots: {
+        parameters: {
+            query: {
+                lotNo: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["QualityLotOption"][];
+                };
+            };
+        };
+    };
+    operations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["QualityOperationOption"][];
+                };
+            };
+        };
+    };
+    get_29: {
+        parameters: {
+            query?: never;
+            header?: never;
             path: {
-                code: string;
+                id: string;
             };
             cookie?: never;
         };
@@ -17960,45 +18777,23 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["TerminalPass"][];
+                    "*/*": components["schemas"]["HoldDetail"];
                 };
             };
         };
     };
-    signOff: {
+    release: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                code: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["TerminalContext"];
-                };
-            };
-        };
-    };
-    signOn: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                code: string;
+                id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TerminalSignOn"];
+                "application/json": components["schemas"]["HoldReleaseRequest"];
             };
         };
         responses: {
@@ -18008,29 +18803,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["TerminalContext"];
-                };
-            };
-        };
-    };
-    wip: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                code: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["TerminalWip"][];
+                    "*/*": components["schemas"]["HoldDetail"];
                 };
             };
         };

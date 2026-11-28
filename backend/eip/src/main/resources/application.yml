@@ -14,6 +14,9 @@ spring:
   flyway:
     locations: classpath:db/migration
     schemas: platform
+    # eip 不包含所有模块（例如设备运维 equipment），库里有它不认识的迁移是正常的，不算校验失败（2026-11-26）。
+    # 它自己包含的模块的迁移仍然要和库里一致；比库里旧（future）时也照常启动
+    ignore-migration-patterns: "*:missing,*:future"
   session:
     jdbc:
       initialize-schema: never
@@ -36,6 +39,9 @@ springdoc:
     enabled: false
 
 wisdymes:
+  # 工位终端是手动的生产执行，只在 mes-server 提供（2026-11-26）；eip 只做设备集成
+  terminal:
+    enabled: false
   eip:
     enabled: true
     # 上位机请求头 X-EIP-Token 要带的共享令牌，必须用环境变量配置（至少 16 个字符），没配置就不启动

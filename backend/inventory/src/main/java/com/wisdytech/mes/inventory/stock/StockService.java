@@ -219,6 +219,14 @@ class StockService implements StockPosting, StockQueries {
                 .map(r -> withMaterials(List.of(r)).getFirst());
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<StockRow> stockOfLot(long lotId) {
+        List<RawStock> rows = jdbc.sql(STOCK_SELECT + " where s.lot_id = :l and s.qty > 0 order by s.warehouse_id")
+                .param("l", lotId).query(StockService::raw).list();
+        return withMaterials(rows);
+    }
+
     private List<StockRow> withMaterials(List<RawStock> rows) {
         Map<Long, Optional<MaterialInfo>> cache = new HashMap<>();
         return rows.stream().map(r -> {
@@ -240,6 +248,22 @@ class StockService implements StockPosting, StockQueries {
                         select id, material_id, lot_no, supplier_lot, mfg_date, expiry_date, quality_status
                         from inventory.material_lot where id in (:ids)""")
                 .param("ids", lotIds)
+                .query((rs, i) -> new LotInfo(rs.getLong(1), rs.getLong(2), rs.getString(3), rs.getString(4),
+                        rs.getObject(5, LocalDate.class), rs.getObject(6, LocalDate.class),
+                        LotQuality.valueOf(rs.getString(7))))
+                .list();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<LotInfo> lotsByNo(String lotNo) {
+        if (!StringUtils.hasText(lotNo)) {
+            return List.of();
+        }
+        return jdbc.sql("""
+                        select id, material_id, lot_no, supplier_lot, mfg_date, expiry_date, quality_status
+                        from inventory.material_lot where upper(lot_no) = upper(:n) order by material_id""")
+                .param("n", lotNo.strip())
                 .query((rs, i) -> new LotInfo(rs.getLong(1), rs.getLong(2), rs.getString(3), rs.getString(4),
                         rs.getObject(5, LocalDate.class), rs.getObject(6, LocalDate.class),
                         LotQuality.valueOf(rs.getString(7))))

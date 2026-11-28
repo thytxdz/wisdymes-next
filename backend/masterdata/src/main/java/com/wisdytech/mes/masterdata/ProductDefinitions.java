@@ -72,9 +72,10 @@ public interface ProductDefinitions {
      * @param wipUnit       在制品主单位
      * @param semiUnit      折算成本段半成品的单位；1 个 wipUnit = semiFactor 个 semiUnit
      * @param finishedUnit  折算成成品的单位；1 个 wipUnit = finishedFactor 个 finishedUnit
+     * @param maxRefeeds    工序复投次数：同一个在制品返工回到这一步最多几次；为空表示没有设置（不限制）
      */
     record RouteStep(long operationId, String operationCode, Map<String, String> operationNames, int seq,
                      BigDecimal yieldPercent, String wipUnit, String semiUnit, BigDecimal semiFactor,
-                     String finishedUnit, BigDecimal finishedFactor) {
+                     String finishedUnit, BigDecimal finishedFactor, Integer maxRefeeds) {
     }
 }

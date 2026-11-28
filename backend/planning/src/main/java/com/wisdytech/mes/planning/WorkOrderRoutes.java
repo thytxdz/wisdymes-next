@@ -25,8 +25,10 @@ public interface WorkOrderRoutes {
      * @param segmentKind   SEGMENT 正常段、NG 不良处理段
      * @param nextSegmentId 这一段做完后进入的段（为空表示本工单到此结束）
      * @param lineIds       这一段适用的产线，空表示不限
+     * @param maxRefeeds    工序复投次数（返工回到这一步最多几次）；为空表示不限制（2026-11-26 加，之前下达的工单为空）
      */
     record RouteStep(long id, long workOrderId, long segmentId, String segmentKind, int segmentNo,
-                     Long nextSegmentId, int seq, long operationId, String operationCode, List<Long> lineIds) {
+                     Long nextSegmentId, int seq, long operationId, String operationCode, List<Long> lineIds,
+                     Integer maxRefeeds) {
     }
 }

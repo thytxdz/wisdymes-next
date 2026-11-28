@@ -1,4 +1,4 @@
-# 前端工作区：管理端（admin）和手持端（pda，后续加入）共用一套依赖和公共代码
+# 前端工作区：管理端（admin）和移动端（mobile：PDA、手机、平板，2026-11-26 加入）共用一套依赖
 packages:
   - apps/*
 minimumReleaseAgeExclude:

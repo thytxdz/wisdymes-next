@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// 工位终端（2026-11-25）：工位工控机上全屏打开的"手动上位机"。进站、出站、一步过站都按设备事件交给 eip 处理，
-// 规则和设备完全一样。扫码枪友好：扫码框一直有焦点，回车提交；成功、被拒绝用颜色和声音提示。
+// 工位终端（2026-11-25）：工位工控机上全屏打开的"手动上位机"。进站、出站、一步过站都按设备事件交给 execution 模块
+// （在 mes-server 里，2026-11-26 起不经过 eip），规则和设备完全一样。扫码枪友好：扫码框一直有焦点，回车提交；成功、被拒绝用颜色和声音提示。
 // 没有人登录时扫码框用来刷工牌；工位、设备、过站方式记在这台电脑的浏览器里。
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -20,6 +20,7 @@ import { useSessionStore } from '@/stores/session'
 import { showError } from '@/utils/feedback'
 import ResultDialog from './ResultDialog.vue'
 import TerminalActivateDialog from './TerminalActivateDialog.vue'
+import FeedingPanel from './FeedingPanel.vue'
 import { beep, loadPrefs, needsResultDialog, newEventId, savePrefs, toneOf, type Tone } from './terminalModel'
 
 const { t, locale } = useI18n()
@@ -44,6 +45,7 @@ const resultDialog = ref(false)
 const resultUnit = ref('')
 const resultType = ref<TerminalEventType>('OUT')
 const activateDialog = ref(false)
+const feedingDialog = ref(false)
 
 interface Banner {
   tone: Tone
@@ -106,6 +108,13 @@ const mode = computed<TerminalEventType>({
   },
 })
 const badgeMode = computed(() => !!context.value && (!context.value.operator || switchingOperator.value))
+// 上料面板（2026-11-26）：有上料权限才显示
+const canFeed = computed(() => session.can('production.feeding.read') || session.can('production.feeding.use'))
+
+function onFeedingMessage(tone: Tone, title: string, lines: string[]) {
+  banner.value = { tone, title, lines }
+}
+
 const canActivate = computed(
   () => session.can('production.activation.activate') && session.can('production.activation.read'),
 )
@@ -133,7 +142,7 @@ async function load() {
 
 function focusScan() {
   void nextTick(() => {
-    if (!resultDialog.value && !activateDialog.value && !ngChooser.value) scanInput.value?.focus()
+    if (!resultDialog.value && !activateDialog.value && !ngChooser.value && !feedingDialog.value) scanInput.value?.focus()
   })
 }
 
@@ -265,8 +274,8 @@ onMounted(() => {
   timer = setInterval(() => void load(), 30_000)
 })
 onBeforeUnmount(() => clearInterval(timer))
-watch([resultDialog, activateDialog, ngChooser], ([a, b, c]) => {
-  if (!a && !b && !c) focusScan()
+watch([resultDialog, activateDialog, ngChooser, feedingDialog], ([a, b, c, f]) => {
+  if (!a && !b && !c && !f) focusScan()
 })
 </script>
 
@@ -405,6 +414,13 @@ watch([resultDialog, activateDialog, ngChooser], ([a, b, c]) => {
         <div class="banner-title">{{ banner.title }}</div>
         <div v-for="(line, i) in banner.lines" :key="i" class="banner-line">{{ line }}</div>
       </div>
+
+      <FeedingPanel
+        v-if="canFeed && equipmentCode"
+        :equipment-code="equipmentCode"
+        @dialog="feedingDialog = $event"
+        @message="onFeedingMessage"
+      />
 
       <div class="lists">
         <div class="panel">

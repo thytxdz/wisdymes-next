@@ -1,5 +1,5 @@
-// 工位终端接口（2026-11-25）。这些接口由 eip 进程提供（路径 /eip/v1/terminal，开发时 Vite 转给 eip，
-// 生产环境由 nginx 转发），用的是 mes-server 登录得到的同一个会话。
+// 工位终端接口（2026-11-25；2026-11-26 搬到 mes-server）：路径 /api/execution/terminal，和其他管理端接口一样。
+// 工位终端是手动的生产执行，不依赖设备集成平台 eip。
 // 类型全部来自后端生成的 schema.d.ts；可能为空的字段这里改正。
 import type { components } from './schema'
 import { request } from './http'
@@ -40,7 +40,7 @@ export type TerminalPass = Nullable<
   'batchCode' | 'equipmentCode' | 'outTime' | 'result' | 'ngCode' | 'operatorName'
 >
 
-const STATIONS = '/eip/v1/terminal/stations'
+const STATIONS = '/api/execution/terminal/stations'
 const station = (code: string) => `${STATIONS}/${encodeURIComponent(code)}`
 
 export const terminalApi = {

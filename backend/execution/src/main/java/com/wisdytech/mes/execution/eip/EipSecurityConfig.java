@@ -29,8 +29,7 @@ import java.security.MessageDigest;
  * EIP 设备接口的访问控制（2026-11-25 第一版）：{@code /eip/v1/events} 不用登录会话和防伪令牌，改为请求头
  * {@code X-EIP-Token} 带一个共享令牌（配置 {@code wisdymes.eip.token}，没配置就不能启动）。
  * <p>
- * 工位终端 {@code /eip/v1/terminal/**} 不在这里：它是浏览器里的页面，用平台的登录会话（会话存在数据库里，
- * mes-server 登录的会话 eip 也认）和防伪令牌，权限 {@code execution.terminal.use}。
+ * 工位终端不在 eip 里：2026-11-26 搬到 mes-server（{@code /api/execution/terminal}），eip 只做设备集成。
  * <p>
  * TODO 按设备或上位机分别发放密钥、可以吊销，和设备接入规范（第 6.6 节）一起做。
  */
@@ -49,7 +48,7 @@ class EipSecurityConfig {
                     "wisdymes.eip.token（环境变量 WISDYMES_EIP_TOKEN）必须配置，至少 16 个字符");
         }
         byte[] expected = token.getBytes(StandardCharsets.UTF_8);
-        // 只管设备事件接口；工位终端 /eip/v1/terminal/** 走平台的登录会话和防伪令牌（SecurityConfig）
+        // 只管设备事件接口
         http.securityMatcher("/eip/v1/events")
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

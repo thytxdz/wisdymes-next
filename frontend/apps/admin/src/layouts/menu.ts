@@ -91,6 +91,9 @@ export const MENU: MenuGroup[] = [
       item('production.supplement', 'nav.materialSupplement', '/production/material-supplements', 'production.materialRequest.read'),
       item('production.return', 'nav.materialReturn', '/production/material-returns', 'production.materialRequest.read'),
       item('production.lineStock', 'nav.lineStock', '/production/line-stock', 'production.lineStock.read'),
+      item('production.feedingStock', 'nav.feedingStock', '/production/feeding-stock', 'production.feeding.read'),
+      item('production.feedingRecord', 'nav.feedingRecord', '/production/feeding-records', 'production.feeding.read'),
+      item('production.feedCheck', 'nav.feedCheckRecord', '/production/feed-checks', 'production.feedCheck.read'),
     ]),
   ]),
   // 设备运维（2026-11-26）：工装台账与装机、点检 / 保养 / 校验（同一套计划 → 任务模型）、维修工单、资产履历。
@@ -110,6 +113,11 @@ export const MENU: MenuGroup[] = [
     ]),
     item('equipment.repair', 'nav.repairOrder', '/equipment/repairs', 'equipment.repair.read'),
     item('equipment.assetEvent', 'nav.assetHistory', '/equipment/asset-events', 'equipment.assetEvent.read'),
+  ]),
+  // 质量管理（2026-11-26）：框架以控制计划为核心；第 1 批是冻结单（代替旧 MARKING）和不良品处置
+  group('quality', 'nav.quality', [
+    item('quality.hold', 'nav.qualityHold', '/quality/holds', 'quality.hold.read'),
+    item('quality.disposition', 'nav.qualityDisposition', '/quality/dispositions', 'quality.disposition.read'),
   ]),
   group('system', 'nav.system', [
     group('system.access', 'nav.access', [

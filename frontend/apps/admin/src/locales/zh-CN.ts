@@ -2,6 +2,7 @@ import planningZh from './planning.zh-CN'
 import productionZh from './production.zh-CN'
 import lineSideZh from './lineSide.zh-CN'
 import equipmentOpsZh from './equipmentOps.zh-CN'
+import qualityZh from './quality.zh-CN'
 
 // 界面文字一律用翻译键，禁止在页面里直接写中文（见 docs/architecture 第 7.8 节）
 export default {
@@ -117,6 +118,9 @@ export default {
     materialSupplement: '补料申请',
     materialReturn: '退料',
     lineStock: '线边库存',
+    feedingStock: '上料点库存',
+    feedingRecord: '投料记录',
+    feedCheckRecord: '投料拦截记录',
     feedingPoint: '上料点',
     workforce: '人员班组',
     shift: '班次管理',
@@ -148,6 +152,9 @@ export default {
     calibrationTask: '校验任务',
     repairOrder: '维修工单',
     assetHistory: '资产履历',
+    quality: '质量管理',
+    qualityHold: '冻结单',
+    qualityDisposition: '不良品处置',
     equipmentModel: '设备型号',
     partner: '业务伙伴',
     customer: '客户管理',
@@ -1536,4 +1543,5 @@ export default {
   ...productionZh,
   ...lineSideZh,
   ...equipmentOpsZh,
+  ...qualityZh,
 }

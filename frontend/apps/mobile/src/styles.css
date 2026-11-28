@@ -1,0 +1,26 @@
+/* 移动端的全局样式（2026-11-26）：按钮大、字大，戴手套也能点 */
+:root {
+  --van-primary-color: #2f5fd0;
+  --van-button-large-height: 56px;
+  --van-button-default-font-size: 17px;
+  --van-cell-font-size: 16px;
+  --van-field-label-width: 7em;
+}
+html,
+body {
+  margin: 0;
+  background: #f5f7fb;
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.muted {
+  color: var(--van-gray-6);
+}

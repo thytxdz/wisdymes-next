@@ -9,7 +9,8 @@
  * 数据库：只写 {@code inventory} schema。
  * <p>
  * 对其他模块公开的内容只有本包里的类型：{@link com.wisdytech.mes.inventory.Warehouses}（仓库维护）、
- * {@link com.wisdytech.mes.inventory.StockPosting}（过账）、{@link com.wisdytech.mes.inventory.StockQueries}（查询）。
+ * {@link com.wisdytech.mes.inventory.StockPosting}（过账）、{@link com.wisdytech.mes.inventory.StockQueries}（查询）、
+ * {@link com.wisdytech.mes.inventory.LotQualityControl}（批次质量状态，只给质量模块用，2026-11-26）。
  */
 @org.springframework.modulith.ApplicationModule(displayName = "库存核心",
         allowedDependencies = {"platform", "platform :: data", "masterdata"})

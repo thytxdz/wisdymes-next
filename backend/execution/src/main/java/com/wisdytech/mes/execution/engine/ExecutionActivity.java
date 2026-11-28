@@ -16,7 +16,7 @@ import java.util.Map;
  * 计划管理 {@link ProductionActivity} 端口的生产执行实现（2026-11-25）：
  * <ul>
  *   <li>撤回订单、工单、批次前：有在制品就不能撤回；</li>
- *   <li>批次完工前：还有没做完的在制品（等下一道、进站中、NG 等处置）就不能完工；</li>
+ *   <li>批次完工前：还有没做完的在制品（等下一道、进站中、NG 等处置）就不能完工；已报废的不算（2026-11-26）；</li>
  *   <li>工单的合格产出 = 本工单流程做完（DONE）的在制品个数。</li>
  * </ul>
  */
@@ -49,7 +49,7 @@ class ExecutionActivity implements ProductionActivity {
         List<String> items = new ArrayList<>();
         jdbc.sql("""
                         select state, count(*) from execution.unit
-                        where batch_id = :b and state <> 'DONE' group by state order by state""")
+                        where batch_id = :b and state not in ('DONE', 'SCRAPPED') group by state order by state""")
                 .param("b", batchId)
                 .query((rs, i) -> items.add(text("execution.activity.open." + rs.getString(1), rs.getLong(2))))
                 .list();

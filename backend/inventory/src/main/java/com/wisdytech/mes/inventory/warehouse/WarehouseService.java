@@ -216,6 +216,33 @@ class WarehouseService implements Warehouses {
         }
     }
 
+    @Override
+    @Transactional
+    public long feedingPointLocation(long feedingPointId, String pointCode, String pointName) {
+        String code = "@" + pointCode.strip();
+        Optional<Long> existing = jdbc.sql("""
+                        select id from inventory.warehouse where feeding_point_id = :p and not deleted""")
+                .param("p", feedingPointId).query(Long.class).optional();
+        String user = CurrentUser.username();
+        if (existing.isPresent()) {
+            jdbc.sql("""
+                            update inventory.warehouse set code = :c, name = :n, updated_by = :u, updated_at = now()
+                            where id = :id and (code <> :c or coalesce(name, '') <> coalesce(:n, ''))""")
+                    .param("c", code).param("n", text(pointName)).param("u", user).param("id", existing.get())
+                    .update();
+            return existing.get();
+        }
+        return jdbc.sql("""
+                        insert into inventory.warehouse (code, name, kind, status, feeding_point_id, created_by,
+                            created_at, updated_by, updated_at)
+                        values (:c, :n, 'FEEDING_POINT', 'ACTIVE', :p, :u, now(), :u, now())
+                        on conflict (feeding_point_id) where feeding_point_id is not null and not deleted
+                        do update set updated_at = inventory.warehouse.updated_at
+                        returning id""")
+                .param("c", code).param("n", text(pointName)).param("p", feedingPointId).param("u", user)
+                .query(Long.class).single();
+    }
+
     // ---------- 校验 ----------
 
     private WarehouseView load(long id) {

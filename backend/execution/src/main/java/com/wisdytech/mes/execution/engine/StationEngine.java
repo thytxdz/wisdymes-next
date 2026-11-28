@@ -4,6 +4,7 @@ import com.wisdytech.mes.execution.engine.EventModels.Rejected;
 import com.wisdytech.mes.execution.engine.EventModels.Station;
 import com.wisdytech.mes.execution.engine.EventModels.UnitCommand;
 import com.wisdytech.mes.execution.engine.EventModels.UnitOutcome;
+import com.wisdytech.mes.execution.UnitHolds;
 import com.wisdytech.mes.execution.engine.ShopFloorSnapshot.Route;
 import com.wisdytech.mes.masterdata.OperationCatalog.OperationRule;
 import com.wisdytech.mes.planning.BatchDirectory.BatchState;
@@ -30,6 +31,8 @@ import java.util.concurrent.ConcurrentHashMap;
  *       通知计划管理把批次改成"生产中"。</li>
  *   <li>进站，条码认识：在制品必须在"等下一道"；这台设备的工序必须是流程里的下一道（同一段里的下一步），产线对得上；
  *       批次不能是暂停、已完工。同一个工位重复进站算成功（设备重发）。在制品保持自己的批次。</li>
+ *   <li>冻结（2026-11-26）：进站前问质量模块的 {@link UnitHolds}，被冻结单拦住就拒绝（新诞生的按批次、工单判断）；
+ *       返工、复测指定了下一步（{@code next_step_id}）时按指定的步骤校验，进站后清空。已报废的不能进站。</li>
  *   <li>出站：在制品必须在这个工位进站了还没出站。OK → 下一道或本段做完（DONE）；NG 要带工序登记过的 NG 代码
  *       → 等处置（HOLD_NG）。结果参数原样保存。</li>
  * </ul>
@@ -41,35 +44,39 @@ class StationEngine {
     static final String IN_PROCESS = "IN_PROCESS";
     static final String HOLD_NG = "HOLD_NG";
     static final String DONE = "DONE";
+    static final String SCRAPPED = "SCRAPPED";
 
     private final JdbcClient jdbc;
     private final ShopFloorSnapshot snapshot;
     private final EquipmentActivations activations;
     private final BatchLifecycle lifecycle;
+    private final UnitHolds holds;
     /** 已经通知过开工的批次（本进程内），避免每颗电芯都去更新计划 */
     private final Set<Long> startedBatches = ConcurrentHashMap.newKeySet();
 
     StationEngine(JdbcClient jdbc, ShopFloorSnapshot snapshot, EquipmentActivations activations,
-                  BatchLifecycle lifecycle) {
+                  BatchLifecycle lifecycle, UnitHolds holds) {
         this.jdbc = jdbc;
+        this.holds = holds;
         this.snapshot = snapshot;
         this.activations = activations;
         this.lifecycle = lifecycle;
     }
 
     record UnitRow(long id, String code, long materialId, long batchId, long workOrderId, long stepId,
-                   long operationId, String state, Long stationId, Long passId, OffsetDateTime passInTime) {
+                   long operationId, String state, Long stationId, Long passId, OffsetDateTime passInTime,
+                   Long nextStepId) {
     }
 
     private Optional<UnitRow> lock(String code) {
         return jdbc.sql("""
                         select id, code, material_id, batch_id, work_order_id, step_id, operation_id, state,
-                               station_id, pass_id, pass_in_time
+                               station_id, pass_id, pass_in_time, next_step_id
                         from execution.unit where code = :code for update""")
                 .param("code", code)
                 .query((rs, i) -> new UnitRow(rs.getLong(1), rs.getString(2), rs.getLong(3), rs.getLong(4),
                         rs.getLong(5), rs.getLong(6), rs.getLong(7), rs.getString(8), (Long) rs.getObject(9),
-                        (Long) rs.getObject(10), rs.getObject(11, OffsetDateTime.class)))
+                        (Long) rs.getObject(10), rs.getObject(11, OffsetDateTime.class), (Long) rs.getObject(12)))
                 .optional();
     }
 
@@ -85,6 +92,7 @@ class StationEngine {
         switch (u.state()) {
             case HOLD_NG -> throw new Rejected("execution.unitOnHold", code);
             case DONE -> throw new Rejected("execution.unitDone", code);
+            case SCRAPPED -> throw new Rejected("execution.unitScrapped", code);
             case IN_PROCESS -> {
                 if (u.stationId() != null && u.stationId() == st.stationId()) {
                     return UnitOutcome.ok(code, IN_PROCESS, st.operationCode());
@@ -97,7 +105,8 @@ class StationEngine {
         Route route = snapshot.route(u.workOrderId());
         RouteStep current = route.step(u.stepId())
                 .orElseThrow(() -> new Rejected("execution.routeMissing", code));
-        RouteStep expected = route.next(current)
+        // 返工、复测指定了下一步时按指定的走，否则按流程的下一步
+        RouteStep expected = (u.nextStepId() != null ? route.step(u.nextStepId()) : route.next(current))
                 .orElseThrow(() -> new Rejected("execution.unitDone", code));
         if (expected.operationId() != st.operationId()) {
             throw new Rejected("execution.wrongOperation", code, st.operationCode(), expected.operationCode());
@@ -105,13 +114,14 @@ class StationEngine {
         if (!expected.lineIds().isEmpty() && !expected.lineIds().contains(st.lineId())) {
             throw new Rejected("execution.wrongLine", code, expected.operationCode());
         }
+        requireNotHeld(u.id(), u.batchId(), u.workOrderId(), expected, code);
         requireOpen(u.batchId(), code);
 
         long passId = insertPass(st, u.id(), code, u.workOrderId(), u.batchId(), expected);
         jdbc.sql("""
                         update execution.unit set state = 'IN_PROCESS', step_id = :step, operation_id = :op,
                             line_id = :line, station_id = :station, equipment_id = :eq, pass_id = :pass,
-                            pass_in_time = :t, updated_at = now(), version = version + 1
+                            pass_in_time = :t, next_step_id = null, updated_at = now(), version = version + 1
                         where id = :id""")
                 .param("step", expected.id()).param("op", expected.operationId()).param("line", st.lineId())
                 .param("station", st.stationId()).param("eq", st.equipmentId()).param("pass", passId)
@@ -132,6 +142,7 @@ class StationEngine {
         if (!(op != null && op.codingPoint()) && !route.isFirstOfSegment(step)) {
             throw new Rejected("execution.unknownUnit", code, st.operationCode());
         }
+        requireNotHeld(null, active.batchId(), active.workOrderId(), step, code);
         long materialId = route.materialId();
         Long unitId = jdbc.sql("""
                         insert into execution.unit (code, material_id, batch_id, work_order_id, step_id, operation_id,
@@ -239,6 +250,12 @@ class StationEngine {
     }
 
     // ---------- 公共 ----------
+
+    private void requireNotHeld(Long unitId, long batchId, long workOrderId, RouteStep step, String code) {
+        holds.blocking(unitId, batchId, workOrderId, step.operationId()).ifPresent(hold -> {
+            throw new Rejected("execution.unitHeld", code, hold);
+        });
+    }
 
     private void requireOpen(long batchId, String code) {
         BatchState state = snapshot.batchState(batchId).orElse(null);

@@ -109,8 +109,12 @@ export const materialRequestApi = {
   remove: (id: string) => request<void>('DELETE', `${REQUESTS}/${id}`),
   submit: (id: string, version: number) =>
     request<MaterialRequestDetail>('POST', `${REQUESTS}/${id}/submit`, { body: { version } }),
-  receive: (id: string, version: number, entries: ReceiveEntry[]) =>
-    request<MaterialRequestDetail>('POST', `${REQUESTS}/${id}/receive`, { body: { version, entries } }),
+  /** requestId：防重复提交的请求号（网络断了重试时用同一个），可以不传 */
+  receive: (id: string, version: number, entries: ReceiveEntry[], requestId?: string) =>
+    request<MaterialRequestDetail>('POST', `${REQUESTS}/${id}/receive`, {
+      body: { version, entries },
+      headers: requestId ? { 'Idempotency-Key': requestId } : undefined,
+    }),
   close: (id: string, version: number) =>
     request<MaterialRequestDetail>('POST', `${REQUESTS}/${id}/close`, { body: { version } }),
 }

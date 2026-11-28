@@ -39,13 +39,14 @@ class WorkOrderRouteQueries implements WorkOrderRoutes {
         }
         List<RouteStep> steps = q.jdbc().sql("""
                         select s.id, s.work_order_id, s.segment_id, s.segment_kind, s.segment_no, s.next_segment_id,
-                               s.seq, s.operation_id, s.operation_code, s.line_ids::text
+                               s.seq, s.operation_id, s.operation_code, s.line_ids::text, s.max_refeeds
                         from planning.work_order_step s
                         where s.work_order_id = :wo order by s.segment_no, s.seq""")
                 .param("wo", workOrderId)
                 .query((rs, i) -> new RouteStep(rs.getLong(1), rs.getLong(2), rs.getLong(3), rs.getString(4),
                         rs.getInt(5), (Long) rs.getObject(6), rs.getInt(7), rs.getLong(8), rs.getString(9),
-                        rs.getString(10) == null ? List.of() : json.readValue(rs.getString(10), IDS)))
+                        rs.getString(10) == null ? List.of() : json.readValue(rs.getString(10), IDS),
+                        (Integer) rs.getObject(11)))
                 .list();
         WorkOrderRoute h = head.get();
         return Optional.of(new WorkOrderRoute(h.workOrderId(), h.code(), h.materialId(), steps));

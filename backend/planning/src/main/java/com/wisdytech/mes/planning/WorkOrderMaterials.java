@@ -27,6 +27,12 @@ public interface WorkOrderMaterials {
     List<MaterialNeed> needs(long workOrderId);
 
     /**
+     * 上料校验用（2026-11-26）：工单 BOM 快照里有没有这个物料（主料或替代料）在这道工序投入。
+     * BOM 行没选工序的也算（任何工序都能投）；operationId 为空时不看工序。
+     */
+    boolean consumes(long workOrderId, Long operationId, long materialId);
+
+    /**
      * @param status    DRAFT、RELEASED、IN_PROGRESS、COMPLETED
      * @param materialId 工单生产的物料
      */

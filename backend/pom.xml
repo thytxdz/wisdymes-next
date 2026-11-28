@@ -29,6 +29,7 @@
         <module>production</module>
         <module>execution</module>
         <module>equipment</module>
+        <module>quality</module>
         <module>mes-server</module>
         <module>eip</module>
     </modules>
@@ -111,6 +112,11 @@
             <dependency>
                 <groupId>com.wisdytech.mes</groupId>
                 <artifactId>production</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wisdytech.mes</groupId>
+                <artifactId>quality</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

@@ -265,9 +265,9 @@ class ReleaseEngine {
                                 insert into planning.work_order_step (work_order_id, segment_id, segment_kind,
                                     segment_no, next_segment_id, output_material_id, line_ids, seq, operation_id,
                                     operation_code, operation_names, yield_percent, wip_unit, semi_unit, semi_factor,
-                                    finished_unit, finished_factor)
+                                    finished_unit, finished_factor, max_refeeds)
                                 values (:wo, :seg, :kind, :segNo, :next, :out, cast(:lines as jsonb), :seq, :op, :opCode,
-                                    cast(:names as jsonb), :yield, :wip, :semi, :semiF, :fin, :finF)""")
+                                    cast(:names as jsonb), :yield, :wip, :semi, :semiF, :fin, :finF, :refeeds)""")
                         .param("wo", workOrderId).param("seg", segment.id()).param("kind", segment.kind())
                         .param("segNo", segmentNo).param("next", segment.nextSegmentId())
                         .param("out", segment.outputMaterialId()).param("lines", q.toJson(segment.lineIds()))
@@ -275,6 +275,7 @@ class ReleaseEngine {
                         .param("names", q.toJson(step.operationNames())).param("yield", step.yieldPercent())
                         .param("wip", step.wipUnit()).param("semi", step.semiUnit()).param("semiF", step.semiFactor())
                         .param("fin", step.finishedUnit()).param("finF", step.finishedFactor())
+                        .param("refeeds", step.maxRefeeds())
                         .update();
             }
         }

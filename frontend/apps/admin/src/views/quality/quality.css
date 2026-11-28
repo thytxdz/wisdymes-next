@@ -1,0 +1,38 @@
+/* 质量管理页面共用样式（2026-11-26，和设备运维一致） */
+.block {
+  margin-block-end: 12px;
+}
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-block-end: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.grow {
+  flex: 1;
+}
+.small {
+  width: 130px;
+}
+.mid {
+  width: 220px;
+}
+.wide {
+  width: 100%;
+}
+.pagination {
+  margin-block-start: 12px;
+  justify-content: flex-end;
+}
+.muted {
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+.danger {
+  color: var(--el-color-danger);
+}
+.section-title {
+  font-weight: 600;
+  margin-block: 16px 8px;
+}

@@ -11,6 +11,7 @@ import com.wisdytech.mes.production.material.MaterialDtos.SaveRequest;
 import com.wisdytech.mes.production.material.MaterialDtos.VersionRequest;
 import com.wisdytech.mes.production.material.MaterialDtos.WarehouseOption;
 import com.wisdytech.mes.production.material.MaterialDtos.WorkOrderOption;
+import com.wisdytech.mes.production.support.Idempotency;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -43,9 +45,11 @@ import static com.wisdytech.mes.production.activation.ProductionDeclarations.MAT
 class MaterialRequestController {
 
     private final MaterialRequestService service;
+    private final Idempotency idempotency;
 
-    MaterialRequestController(MaterialRequestService service) {
+    MaterialRequestController(MaterialRequestService service, Idempotency idempotency) {
         this.service = service;
+        this.idempotency = idempotency;
     }
 
     @GetMapping
@@ -121,8 +125,12 @@ class MaterialRequestController {
 
     @PostMapping("/{id}/receive")
     @PreAuthorize("hasAuthority('" + MATERIAL_REQUEST_RECEIVE + "')")
-    RequestDetail receive(@PathVariable long id, @Valid @RequestBody ReceiveRequest request) {
-        return service.receive(id, request);
+    RequestDetail receive(@PathVariable long id,
+                          @RequestHeader(name = Idempotency.HEADER, required = false) String key,
+                          @Valid @RequestBody ReceiveRequest request) {
+        // 带请求号时防重复提交：网络断了重试不会重复收料
+        return idempotency.run(key, "material-request.receive", RequestDetail.class,
+                () -> service.receive(id, request));
     }
 
     @PostMapping("/{id}/close")

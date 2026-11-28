@@ -23,6 +23,12 @@ public interface StockQueries {
     /** 批次（按 ID），找不到的不返回 */
     List<LotInfo> lots(Collection<Long> lotIds);
 
+    /** 按批次号找批次（不区分大小写，可能有几个物料用同一个批次号），按物料排序 */
+    List<LotInfo> lotsByNo(String lotNo);
+
+    /** 一个批次在各个仓库里的库存（结存大于 0 的），2026-11-26 质量报废用 */
+    List<StockRow> stockOfLot(long lotId);
+
     /** 一个批次的流水，新的在前；warehouseId 为空时看全部仓库，最多 500 条 */
     List<MovementRow> movements(long lotId, Long warehouseId);
 

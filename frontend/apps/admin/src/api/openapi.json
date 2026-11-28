@@ -113,7 +113,7 @@
     },
     "/api/equipment/asset-events" : {
       "get" : {
-        "operationId" : "search_13",
+        "operationId" : "search_15",
         "parameters" : [ {
           "in" : "query",
           "name" : "assetType",
@@ -774,7 +774,7 @@
     },
     "/api/equipment/repairs" : {
       "get" : {
-        "operationId" : "search_10",
+        "operationId" : "search_12",
         "parameters" : [ {
           "in" : "query",
           "name" : "status",
@@ -926,7 +926,7 @@
     },
     "/api/equipment/repairs/{id}" : {
       "get" : {
-        "operationId" : "get_29",
+        "operationId" : "get_31",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -1175,7 +1175,7 @@
     },
     "/api/equipment/tooling" : {
       "get" : {
-        "operationId" : "search_9",
+        "operationId" : "search_11",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -1239,7 +1239,7 @@
         "tags" : [ "tooling-controller" ]
       },
       "post" : {
-        "operationId" : "create_26",
+        "operationId" : "create_28",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -1701,6 +1701,226 @@
         "tags" : [ "tooling-controller" ]
       }
     },
+    "/api/execution/terminal/stations" : {
+      "get" : {
+        "operationId" : "stations_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TerminalStationOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "terminal-controller" ]
+      }
+    },
+    "/api/execution/terminal/stations/{code}" : {
+      "get" : {
+        "operationId" : "context",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TerminalContext"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "terminal-controller" ]
+      }
+    },
+    "/api/execution/terminal/stations/{code}/events" : {
+      "post" : {
+        "operationId" : "event",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TerminalEventRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TerminalEventResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "terminal-controller" ]
+      }
+    },
+    "/api/execution/terminal/stations/{code}/passes" : {
+      "get" : {
+        "operationId" : "passes",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 50
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TerminalPass"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "terminal-controller" ]
+      }
+    },
+    "/api/execution/terminal/stations/{code}/sign-off" : {
+      "post" : {
+        "operationId" : "signOff",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TerminalContext"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "terminal-controller" ]
+      }
+    },
+    "/api/execution/terminal/stations/{code}/sign-on" : {
+      "post" : {
+        "operationId" : "signOn",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TerminalSignOn"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TerminalContext"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "terminal-controller" ]
+      }
+    },
+    "/api/execution/terminal/stations/{code}/wip" : {
+      "get" : {
+        "operationId" : "wip",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TerminalWip"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "terminal-controller" ]
+      }
+    },
     "/api/masterdata/boms" : {
       "get" : {
         "operationId" : "list_19",
@@ -1722,7 +1942,7 @@
         "tags" : [ "bom-controller" ]
       },
       "post" : {
-        "operationId" : "create_25",
+        "operationId" : "create_27",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -2272,7 +2492,7 @@
     },
     "/api/masterdata/customers" : {
       "get" : {
-        "operationId" : "search_8",
+        "operationId" : "search_10",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -2323,7 +2543,7 @@
         "tags" : [ "customer-controller" ]
       },
       "post" : {
-        "operationId" : "create_24",
+        "operationId" : "create_26",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -2492,7 +2712,7 @@
         "tags" : [ "employee-controller" ]
       },
       "post" : {
-        "operationId" : "create_23",
+        "operationId" : "create_25",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -2757,7 +2977,7 @@
         "tags" : [ "env-zone-controller" ]
       },
       "post" : {
-        "operationId" : "create_22",
+        "operationId" : "create_24",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3131,7 +3351,7 @@
         "tags" : [ "equipment-controller" ]
       },
       "post" : {
-        "operationId" : "create_20",
+        "operationId" : "create_22",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3178,7 +3398,7 @@
         "tags" : [ "equipment-model-controller" ]
       },
       "post" : {
-        "operationId" : "create_21",
+        "operationId" : "create_23",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3904,7 +4124,7 @@
         "tags" : [ "material-group-controller" ]
       },
       "post" : {
-        "operationId" : "create_19",
+        "operationId" : "create_21",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -4054,7 +4274,7 @@
     },
     "/api/masterdata/materials" : {
       "get" : {
-        "operationId" : "search_7",
+        "operationId" : "search_9",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -4132,7 +4352,7 @@
         "tags" : [ "material-controller" ]
       },
       "post" : {
-        "operationId" : "create_18",
+        "operationId" : "create_20",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -4444,7 +4664,7 @@
         "tags" : [ "operation-controller" ]
       },
       "post" : {
-        "operationId" : "create_17",
+        "operationId" : "create_19",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -4808,7 +5028,7 @@
         "tags" : [ "plant-controller" ]
       },
       "post" : {
-        "operationId" : "create_16",
+        "operationId" : "create_18",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -4977,7 +5197,7 @@
         "tags" : [ "process-standard-controller" ]
       },
       "post" : {
-        "operationId" : "create_15",
+        "operationId" : "create_17",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -5231,7 +5451,7 @@
         "tags" : [ "recipe-controller" ]
       },
       "post" : {
-        "operationId" : "create_14",
+        "operationId" : "create_16",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -5671,7 +5891,7 @@
         "tags" : [ "route-controller" ]
       },
       "post" : {
-        "operationId" : "create_13",
+        "operationId" : "create_15",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -5944,7 +6164,7 @@
     },
     "/api/masterdata/suppliers" : {
       "get" : {
-        "operationId" : "search_6",
+        "operationId" : "search_8",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -6003,7 +6223,7 @@
         "tags" : [ "supplier-controller" ]
       },
       "post" : {
-        "operationId" : "create_12",
+        "operationId" : "create_14",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -6223,7 +6443,7 @@
         "tags" : [ "team-controller" ]
       },
       "post" : {
-        "operationId" : "create_11",
+        "operationId" : "create_13",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -6441,7 +6661,7 @@
         "tags" : [ "uom-controller" ]
       },
       "post" : {
-        "operationId" : "create_10",
+        "operationId" : "create_12",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -6612,7 +6832,7 @@
     },
     "/api/planning/batches" : {
       "get" : {
-        "operationId" : "search_5",
+        "operationId" : "search_7",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -6679,7 +6899,7 @@
         "tags" : [ "batch-controller" ]
       },
       "post" : {
-        "operationId" : "create_9",
+        "operationId" : "create_11",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -6889,7 +7109,7 @@
     },
     "/api/planning/batches/{id}/release" : {
       "post" : {
-        "operationId" : "release_2",
+        "operationId" : "release_3",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -7030,7 +7250,7 @@
     },
     "/api/planning/orders" : {
       "get" : {
-        "operationId" : "search_4",
+        "operationId" : "search_6",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -7097,7 +7317,7 @@
         "tags" : [ "order-controller" ]
       },
       "post" : {
-        "operationId" : "create_8",
+        "operationId" : "create_10",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -7330,7 +7550,7 @@
     },
     "/api/planning/orders/{id}/release" : {
       "post" : {
-        "operationId" : "release_1",
+        "operationId" : "release_2",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -7466,7 +7686,7 @@
         "tags" : [ "plan-controller" ]
       },
       "post" : {
-        "operationId" : "create_7",
+        "operationId" : "create_9",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -7595,7 +7815,7 @@
     },
     "/api/planning/work-orders" : {
       "get" : {
-        "operationId" : "search_3",
+        "operationId" : "search_5",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -7669,7 +7889,7 @@
         "tags" : [ "work-order-controller" ]
       },
       "post" : {
-        "operationId" : "create_6",
+        "operationId" : "create_8",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -7814,7 +8034,7 @@
     },
     "/api/planning/work-orders/{id}/release" : {
       "post" : {
-        "operationId" : "release",
+        "operationId" : "release_1",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -8360,7 +8580,7 @@
         "tags" : [ "dict-controller" ]
       },
       "post" : {
-        "operationId" : "create_5",
+        "operationId" : "create_7",
         "parameters" : [ {
           "in" : "path",
           "name" : "code",
@@ -8523,7 +8743,7 @@
     },
     "/api/platform/login-logs" : {
       "get" : {
-        "operationId" : "search_12",
+        "operationId" : "search_14",
         "parameters" : [ {
           "in" : "query",
           "name" : "username",
@@ -8747,7 +8967,7 @@
         "tags" : [ "org-unit-controller" ]
       },
       "post" : {
-        "operationId" : "create_4",
+        "operationId" : "create_6",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -8991,7 +9211,7 @@
         "tags" : [ "role-controller" ]
       },
       "post" : {
-        "operationId" : "create_3",
+        "operationId" : "create_5",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -9368,7 +9588,7 @@
     },
     "/api/platform/users" : {
       "get" : {
-        "operationId" : "search_2",
+        "operationId" : "search_4",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -9441,7 +9661,7 @@
         "tags" : [ "user-controller" ]
       },
       "post" : {
-        "operationId" : "create_2",
+        "operationId" : "create_4",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -9674,7 +9894,7 @@
     },
     "/api/production/activations" : {
       "get" : {
-        "operationId" : "search_1",
+        "operationId" : "search_3",
         "parameters" : [ {
           "in" : "query",
           "name" : "lineId",
@@ -10103,7 +10323,7 @@
     },
     "/api/production/feeding/lots" : {
       "get" : {
-        "operationId" : "lots",
+        "operationId" : "lots_1",
         "parameters" : [ {
           "in" : "query",
           "name" : "pointCode",
@@ -10201,7 +10421,7 @@
     },
     "/api/production/line-stock" : {
       "get" : {
-        "operationId" : "search_11",
+        "operationId" : "search_13",
         "parameters" : [ {
           "in" : "query",
           "name" : "warehouseId",
@@ -10364,7 +10584,7 @@
         "tags" : [ "line-warehouse-controller" ]
       },
       "post" : {
-        "operationId" : "create_1",
+        "operationId" : "create_3",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -10507,7 +10727,7 @@
     },
     "/api/production/material-requests" : {
       "get" : {
-        "operationId" : "search",
+        "operationId" : "search_2",
         "parameters" : [ {
           "in" : "query",
           "name" : "search",
@@ -10531,7 +10751,7 @@
         "tags" : [ "material-request-controller" ]
       },
       "post" : {
-        "operationId" : "create",
+        "operationId" : "create_2",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -10909,9 +11129,336 @@
         "tags" : [ "material-request-controller" ]
       }
     },
-    "/eip/v1/terminal/stations" : {
+    "/api/quality/dispositions" : {
       "get" : {
-        "operationId" : "stations_1",
+        "operationId" : "search_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "targetType",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "UNIT", "MATERIAL_LOT" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "action",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "REWORK", "RETEST", "CONCESSION", "SCRAP" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultDispositionView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "disposition-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DispositionCreateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DispositionDetail"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "disposition-controller" ]
+      }
+    },
+    "/api/quality/dispositions/pending-lots" : {
+      "get" : {
+        "operationId" : "pendingLots",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/HoldItemView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "disposition-controller" ]
+      }
+    },
+    "/api/quality/dispositions/pending-units" : {
+      "get" : {
+        "operationId" : "pendingUnits",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "operationId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "batchId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultDispositionUnit"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "disposition-controller" ]
+      }
+    },
+    "/api/quality/dispositions/rework-targets" : {
+      "get" : {
+        "operationId" : "reworkTargets",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DispositionReworkTarget"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "disposition-controller" ]
+      }
+    },
+    "/api/quality/dispositions/units" : {
+      "get" : {
+        "operationId" : "units",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "codes",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DispositionUnit"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "disposition-controller" ]
+      }
+    },
+    "/api/quality/dispositions/{id}" : {
+      "get" : {
+        "operationId" : "get_30",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DispositionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "disposition-controller" ]
+      }
+    },
+    "/api/quality/holds" : {
+      "get" : {
+        "operationId" : "search",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "OPEN", "CLOSED" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultHoldView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "hold-controller" ]
+      },
+      "post" : {
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/HoldCreateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HoldDetail"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "hold-controller" ]
+      }
+    },
+    "/api/quality/holds/batches" : {
+      "get" : {
+        "operationId" : "batches",
         "parameters" : [ {
           "in" : "query",
           "name" : "keyword",
@@ -10927,7 +11474,7 @@
                 "schema" : {
                   "type" : "array",
                   "items" : {
-                    "$ref" : "#/components/schemas/TerminalStationOption"
+                    "$ref" : "#/components/schemas/QualityBatchOption"
                   }
                 }
               }
@@ -10935,89 +11482,18 @@
             "description" : "OK"
           }
         },
-        "tags" : [ "terminal-controller" ]
+        "tags" : [ "hold-controller" ]
       }
     },
-    "/eip/v1/terminal/stations/{code}" : {
+    "/api/quality/holds/equipment" : {
       "get" : {
-        "operationId" : "context",
+        "operationId" : "equipment",
         "parameters" : [ {
-          "in" : "path",
-          "name" : "code",
-          "required" : true,
-          "schema" : {
-            "type" : "string"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/TerminalContext"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "terminal-controller" ]
-      }
-    },
-    "/eip/v1/terminal/stations/{code}/events" : {
-      "post" : {
-        "operationId" : "event",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "code",
-          "required" : true,
-          "schema" : {
-            "type" : "string"
-          }
-        } ],
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/TerminalEventRequest"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/TerminalEventResult"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "terminal-controller" ]
-      }
-    },
-    "/eip/v1/terminal/stations/{code}/passes" : {
-      "get" : {
-        "operationId" : "passes",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "code",
-          "required" : true,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
           "in" : "query",
-          "name" : "limit",
+          "name" : "keyword",
           "required" : false,
           "schema" : {
-            "type" : "integer",
-            "format" : "int32",
-            "default" : 50
+            "type" : "string"
           }
         } ],
         "responses" : {
@@ -11027,7 +11503,7 @@
                 "schema" : {
                   "type" : "array",
                   "items" : {
-                    "$ref" : "#/components/schemas/TerminalPass"
+                    "$ref" : "#/components/schemas/QualityEquipmentOption"
                   }
                 }
               }
@@ -11035,15 +11511,15 @@
             "description" : "OK"
           }
         },
-        "tags" : [ "terminal-controller" ]
+        "tags" : [ "hold-controller" ]
       }
     },
-    "/eip/v1/terminal/stations/{code}/sign-off" : {
-      "post" : {
-        "operationId" : "signOff",
+    "/api/quality/holds/lots" : {
+      "get" : {
+        "operationId" : "lots",
         "parameters" : [ {
-          "in" : "path",
-          "name" : "code",
+          "in" : "query",
+          "name" : "lotNo",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -11054,32 +11530,84 @@
             "content" : {
               "*/*" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/TerminalContext"
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/QualityLotOption"
+                  }
                 }
               }
             },
             "description" : "OK"
           }
         },
-        "tags" : [ "terminal-controller" ]
+        "tags" : [ "hold-controller" ]
       }
     },
-    "/eip/v1/terminal/stations/{code}/sign-on" : {
-      "post" : {
-        "operationId" : "signOn",
+    "/api/quality/holds/operations" : {
+      "get" : {
+        "operationId" : "operations",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/QualityOperationOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "hold-controller" ]
+      }
+    },
+    "/api/quality/holds/{id}" : {
+      "get" : {
+        "operationId" : "get_29",
         "parameters" : [ {
           "in" : "path",
-          "name" : "code",
+          "name" : "id",
           "required" : true,
           "schema" : {
-            "type" : "string"
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HoldDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "hold-controller" ]
+      }
+    },
+    "/api/quality/holds/{id}/release" : {
+      "post" : {
+        "operationId" : "release",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
           }
         } ],
         "requestBody" : {
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/TerminalSignOn"
+                "$ref" : "#/components/schemas/HoldReleaseRequest"
               }
             }
           },
@@ -11090,43 +11618,14 @@
             "content" : {
               "*/*" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/TerminalContext"
+                  "$ref" : "#/components/schemas/HoldDetail"
                 }
               }
             },
             "description" : "OK"
           }
         },
-        "tags" : [ "terminal-controller" ]
-      }
-    },
-    "/eip/v1/terminal/stations/{code}/wip" : {
-      "get" : {
-        "operationId" : "wip",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "code",
-          "required" : true,
-          "schema" : {
-            "type" : "string"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "type" : "array",
-                  "items" : {
-                    "$ref" : "#/components/schemas/TerminalWip"
-                  }
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "terminal-controller" ]
+        "tags" : [ "hold-controller" ]
       }
     }
   },
@@ -14917,6 +15416,233 @@
           }
         }
       },
+      "DispositionCreateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "action" : {
+            "type" : "string",
+            "enum" : [ "REWORK", "RETEST", "CONCESSION", "SCRAP" ]
+          },
+          "holdId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lotIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "maxItems" : 200,
+            "minItems" : 0
+          },
+          "reasonCode" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "targetOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "targetType" : {
+            "type" : "string",
+            "enum" : [ "UNIT", "MATERIAL_LOT" ]
+          },
+          "unitCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            },
+            "maxItems" : 2000,
+            "minItems" : 0
+          }
+        },
+        "required" : [ "action", "targetType" ]
+      },
+      "DispositionDetail" : {
+        "type" : "object",
+        "properties" : {
+          "disposition" : {
+            "$ref" : "#/components/schemas/DispositionView"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DispositionItemView"
+            }
+          }
+        }
+      },
+      "DispositionItemView" : {
+        "type" : "object",
+        "properties" : {
+          "batchCode" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "ngCode" : {
+            "type" : "string"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "scrapQty" : {
+            "type" : "number"
+          },
+          "stateAfter" : {
+            "type" : "string"
+          },
+          "stateBefore" : {
+            "type" : "string"
+          },
+          "targetCode" : {
+            "type" : "string"
+          },
+          "targetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "targetOperationCode" : {
+            "type" : "string"
+          }
+        }
+      },
+      "DispositionReworkTarget" : {
+        "type" : "object",
+        "properties" : {
+          "current" : {
+            "type" : "boolean"
+          },
+          "maxRefeeds" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "refeeds" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "seq" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "DispositionUnit" : {
+        "type" : "object",
+        "properties" : {
+          "actions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "REWORK", "RETEST", "CONCESSION", "SCRAP" ]
+            }
+          },
+          "batchCode" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "held" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lastResult" : {
+            "type" : "string"
+          },
+          "lastTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "ngCode" : {
+            "type" : "string"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "state" : {
+            "type" : "string"
+          }
+        }
+      },
+      "DispositionView" : {
+        "type" : "object",
+        "properties" : {
+          "action" : {
+            "type" : "string",
+            "enum" : [ "REWORK", "RETEST", "CONCESSION", "SCRAP" ]
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "holdCode" : {
+            "type" : "string"
+          },
+          "holdId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "itemCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reasonCode" : {
+            "type" : "string"
+          },
+          "reasonLabel" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "targetType" : {
+            "type" : "string",
+            "enum" : [ "UNIT", "MATERIAL_LOT" ]
+          }
+        }
+      },
       "DowntimeInput" : {
         "type" : "object",
         "properties" : {
@@ -15631,7 +16357,7 @@
         "properties" : {
           "checkCode" : {
             "type" : "string",
-            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
+            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "NOT_BLOCKED", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
           },
           "from" : {
             "type" : "string",
@@ -15669,7 +16395,7 @@
           },
           "checkCode" : {
             "type" : "string",
-            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
+            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "NOT_BLOCKED", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
           },
           "createdAt" : {
             "type" : "string",
@@ -15729,7 +16455,7 @@
         "properties" : {
           "code" : {
             "type" : "string",
-            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
+            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "NOT_BLOCKED", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
           },
           "fixed" : {
             "type" : "boolean"
@@ -15858,7 +16584,7 @@
         "properties" : {
           "code" : {
             "type" : "string",
-            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
+            "enum" : [ "LOT_IN_LINE_STOCK", "STOCK_ENOUGH", "NOT_BLOCKED", "QUALITY_RELEASED", "NOT_EXPIRED", "POINT_MATERIAL", "ACTIVE_BATCH", "BOM_MATERIAL" ]
           },
           "level" : {
             "type" : "string",
@@ -16573,6 +17299,227 @@
           },
           "label" : {
             "type" : "string"
+          }
+        }
+      },
+      "HoldCreateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "batchIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "maxItems" : 200,
+            "minItems" : 0
+          },
+          "blockOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "description" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "lotIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "maxItems" : 200,
+            "minItems" : 0
+          },
+          "reasonCode" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          },
+          "unitCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            },
+            "maxItems" : 5000,
+            "minItems" : 0
+          },
+          "window" : {
+            "$ref" : "#/components/schemas/HoldEquipmentWindow"
+          }
+        },
+        "required" : [ "reasonCode" ]
+      },
+      "HoldDetail" : {
+        "type" : "object",
+        "properties" : {
+          "hold" : {
+            "$ref" : "#/components/schemas/HoldView"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/HoldItemView"
+            }
+          }
+        }
+      },
+      "HoldEquipmentWindow" : {
+        "type" : "object",
+        "properties" : {
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "to" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "equipmentId", "from", "to" ]
+      },
+      "HoldItemView" : {
+        "type" : "object",
+        "properties" : {
+          "batchCode" : {
+            "type" : "string"
+          },
+          "currentState" : {
+            "type" : "string"
+          },
+          "dispositionCode" : {
+            "type" : "string"
+          },
+          "dispositionId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "releaseRemark" : {
+            "type" : "string"
+          },
+          "releasedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "releasedBy" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "HELD", "RELEASED", "DISPOSED" ]
+          },
+          "targetCode" : {
+            "type" : "string"
+          },
+          "targetId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "targetType" : {
+            "type" : "string",
+            "enum" : [ "UNIT", "BATCH", "MATERIAL_LOT" ]
+          }
+        }
+      },
+      "HoldReleaseRequest" : {
+        "type" : "object",
+        "properties" : {
+          "itemIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "minItems" : 1
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "itemIds", "remark" ]
+      },
+      "HoldView" : {
+        "type" : "object",
+        "properties" : {
+          "blockOperationCode" : {
+            "type" : "string"
+          },
+          "blockOperationId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "closedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "heldCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "itemCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reasonCode" : {
+            "type" : "string"
+          },
+          "reasonLabel" : {
+            "type" : "string"
+          },
+          "scopeNote" : {
+            "type" : "string"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "OPEN", "CLOSED" ]
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
@@ -18470,6 +19417,52 @@
           }
         }
       },
+      "PageResultDispositionUnit" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DispositionUnit"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageResultDispositionView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DispositionView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
       "PageResultEquipmentActivationView" : {
         "type" : "object",
         "properties" : {
@@ -18523,6 +19516,29 @@
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/FeedingLoadView"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageResultHoldView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/HoldView"
             }
           },
           "page" : {
@@ -19426,6 +20442,91 @@
           },
           "unit" : {
             "type" : "string"
+          }
+        }
+      },
+      "QualityBatchOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "productCode" : {
+            "type" : "string"
+          },
+          "productName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        }
+      },
+      "QualityEquipmentOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "QualityLotOption" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lotNo" : {
+            "type" : "string"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "qty" : {
+            "type" : "number"
+          },
+          "quality" : {
+            "type" : "string"
+          },
+          "unit" : {
+            "type" : "string"
+          }
+        }
+      },
+      "QualityOperationOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
           }
         }
       },
@@ -21611,7 +22712,7 @@
           },
           "type" : {
             "type" : "string",
-            "enum" : [ "INIT", "RECEIPT_TO_LINE", "RETURN_FROM_LINE", "ADJUST", "LOAD_TO_POINT", "UNLOAD_FROM_POINT", "CONSUME_UNLOAD", "ADJUST_POINT" ]
+            "enum" : [ "INIT", "RECEIPT_TO_LINE", "RETURN_FROM_LINE", "ADJUST", "LOAD_TO_POINT", "UNLOAD_FROM_POINT", "CONSUME_UNLOAD", "ADJUST_POINT", "QUALITY_SCRAP" ]
           },
           "warehouseCode" : {
             "type" : "string"

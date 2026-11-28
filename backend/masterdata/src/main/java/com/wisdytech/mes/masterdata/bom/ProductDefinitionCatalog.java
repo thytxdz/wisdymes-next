@@ -120,14 +120,14 @@ class ProductDefinitionCatalog implements ProductDefinitions {
         Map<Long, List<RouteStep>> steps = new HashMap<>();
         jdbc.sql("""
                         select s.branch_id, s.operation_id, o.code, o.names::text, s.seq, s.yield_percent, s.wip_unit,
-                               s.semi_unit, s.semi_factor, s.finished_unit, s.finished_factor
+                               s.semi_unit, s.semi_factor, s.finished_unit, s.finished_factor, s.max_refeeds
                         from masterdata.route_step s join masterdata.operation o on o.id = s.operation_id
                         where s.route_id = :id order by s.branch_id, s.seq""")
                 .param("id", routeId)
                 .query((rs, i) -> steps.computeIfAbsent(rs.getLong(1), k -> new ArrayList<>())
                         .add(new RouteStep(rs.getLong(2), rs.getString(3), names(rs.getString(4)), rs.getInt(5),
                                 rs.getBigDecimal(6), rs.getString(7), rs.getString(8), rs.getBigDecimal(9),
-                                rs.getString(10), rs.getBigDecimal(11))))
+                                rs.getString(10), rs.getBigDecimal(11), (Integer) rs.getObject(12))))
                 .list();
         Map<Long, RouteSegment> segments = new LinkedHashMap<>();
         jdbc.sql("""

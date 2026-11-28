@@ -1,4 +1,4 @@
-package com.wisdytech.mes.execution.eip;
+package com.wisdytech.mes.execution.web;
 
 import com.wisdytech.mes.execution.engine.EventModels.EventOutcome;
 import com.wisdytech.mes.execution.engine.EventModels.UnitOutcome;
@@ -28,14 +28,15 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * 工位终端的接口（2026-11-25）。只在 eip 进程里注册：执行数据只由 eip 写（第 5.2 节）。
- * 浏览器经 nginx（开发时经 Vite）把 {@code /eip/} 转给 eip，用 mes-server 登录得到的会话（会话存在数据库里）。
+ * 工位终端的接口（2026-11-25；2026-11-26 从 eip 搬到 mes-server）。工位终端是手动的生产执行，不依赖设备集成平台 eip：
+ * 接口在 mes-server 的 {@code /api/execution/terminal}，用平台的登录会话和防伪令牌。规则和设备事件一样，
+ * 都交给 execution 模块的 {@code StationEngine}（execution 的表只由 execution 模块写，第 5.2 节）。
  * <p>
- * 这些接口出现在管理端的接口文档里（测试时 mes-server 也打开 EIP），前端才有类型；生产环境的 mes-server 不提供它们。
+ * eip 进程不注册这些接口（eip 的配置里 {@code wisdymes.terminal.enabled=false}）。
  */
 @RestController
-@RequestMapping("/eip/v1/terminal")
-@ConditionalOnProperty(name = "wisdymes.eip.enabled", havingValue = "true")
+@RequestMapping("/api/execution/terminal")
+@ConditionalOnProperty(name = "wisdymes.terminal.enabled", havingValue = "true", matchIfMissing = true)
 @PreAuthorize("hasAuthority('execution.terminal.use')")
 class TerminalController {
 

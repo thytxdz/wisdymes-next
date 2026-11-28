@@ -247,6 +247,27 @@ export const router = createRouter({
           component: () => import('@/views/production/material/LineStockView.vue'),
           meta: { title: 'nav.lineStock', permission: 'production.lineStock.read', key: 'production.lineStock' },
         },
+        // 上料（2026-11-26）：上料点库存、投料记录、投料拦截记录
+        {
+          path: 'production/feeding-stock',
+          name: 'production-feeding-stock',
+          component: () => import('@/views/production/feeding/FeedingLoadListView.vue'),
+          props: { scope: 'current' },
+          meta: { title: 'nav.feedingStock', permission: 'production.feeding.read', key: 'production.feedingStock' },
+        },
+        {
+          path: 'production/feeding-records',
+          name: 'production-feeding-record',
+          component: () => import('@/views/production/feeding/FeedingLoadListView.vue'),
+          props: { scope: 'history' },
+          meta: { title: 'nav.feedingRecord', permission: 'production.feeding.read', key: 'production.feedingRecord' },
+        },
+        {
+          path: 'production/feed-checks',
+          name: 'production-feed-check',
+          component: () => import('@/views/production/feeding/FeedCheckRecordView.vue'),
+          meta: { title: 'nav.feedCheckRecord', permission: 'production.feedCheck.read', key: 'production.feedCheck' },
+        },
         {
           path: 'equipment/tooling',
           name: 'equipment-tooling',
@@ -306,6 +327,18 @@ export const router = createRouter({
           name: 'equipment-repair',
           component: () => import('@/views/equipment/RepairListView.vue'),
           meta: { title: 'nav.repairOrder', permission: 'equipment.repair.read', key: 'equipment.repair' },
+        },
+        {
+          path: 'quality/holds',
+          name: 'quality-hold',
+          component: () => import('@/views/quality/HoldListView.vue'),
+          meta: { title: 'nav.qualityHold', permission: 'quality.hold.read', key: 'quality.hold' },
+        },
+        {
+          path: 'quality/dispositions',
+          name: 'quality-disposition',
+          component: () => import('@/views/quality/DispositionView.vue'),
+          meta: { title: 'nav.qualityDisposition', permission: 'quality.disposition.read', key: 'quality.disposition' },
         },
         {
           path: 'equipment/asset-events',
