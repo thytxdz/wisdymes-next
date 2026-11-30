@@ -38,6 +38,11 @@
             <groupId>com.wisdytech.mes</groupId>
             <artifactId>quality</artifactId>
         </dependency>
+        <!-- 设备状态上报（2026-11-29）：/eip/v1/equipment-states -->
+        <dependency>
+            <groupId>com.wisdytech.mes</groupId>
+            <artifactId>equipment</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>

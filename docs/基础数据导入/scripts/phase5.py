@@ -50,7 +50,7 @@ if step=='route':
      {'kind':'SEGMENT','lineIds':[U['M1-A']],'next':4,'outputMaterialId':MAT['CV13-A-ROLL'],
       'steps':[s('A-GLUE','kg',48*60),s('A-MIX','kg',48*60),s('A-COAT','m',168*60),s('A-RS','m',48*60),s('A-DIE','m')]},
      {'kind':'SEGMENT','lineIds':[U['M1-ASSY']],'next':5,
-      'steps':[s(o,'EA') for o in ['WIND','XRAY','HPRESS','PAIR','USW','SOFT','MYLAR','CODE','INSERT','TOPW','HIPOT','HE1','BAKE','INJ1']]},
+      'steps':[s(o,'EA') for o in ['WIND','XRAY','HPRESS','PAIR','USW','SOFT','MYLAR','INSERT','TOPW','HIPOT','HE1','BAKE','INJ1']]},
      {'kind':'SEGMENT','lineIds':[U['M1-FORM']],
       'steps':[s(o,'EA') for o in ['SOAK','PRECH','OCV1','INJ2','PIN','HE2','AGING','OCV2','GRADE','OCV3','DCIR','FILM','SORT']]}]
     C('POST','/api/masterdata/routes',{'productId':PRODUCT,'revision':'A','names':zh('CV13 方形铝壳电芯工艺流程','CV13 Prismatic Cell Route'),

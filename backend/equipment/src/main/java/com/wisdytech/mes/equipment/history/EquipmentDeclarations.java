@@ -59,6 +59,22 @@ public class EquipmentDeclarations {
 
     public static final String HISTORY_READ = "equipment.assetEvent.read";
 
+    /** 停机记录（2026-11-29）：create / edit / delete 只对人工补录的记录；classify 选原因、转维修 */
+    public static final String DOWNTIME = "equipment.downtime";
+    public static final String DOWNTIME_READ = DOWNTIME + ".read";
+    public static final String DOWNTIME_CREATE = DOWNTIME + ".create";
+    public static final String DOWNTIME_EDIT = DOWNTIME + ".edit";
+    public static final String DOWNTIME_DELETE = DOWNTIME + ".delete";
+    public static final String DOWNTIME_CLASSIFY = DOWNTIME + ".classify";
+
+    public static final String REASON = "equipment.downtimeReason";
+    public static final String REASON_READ = REASON + ".read";
+    public static final String REASON_CREATE = REASON + ".create";
+    public static final String REASON_EDIT = REASON + ".edit";
+
+    /** 设备状态看板 */
+    public static final String RUN_STATE_READ = "equipment.runState.read";
+
     public static final String CARE_TASK_NO = "equipment.careTaskNo";
     public static final String REPAIR_NO = "equipment.repairNo";
     public static final String MAINTENANCE_LEVEL = "equipment.maintenanceLevel";
@@ -68,6 +84,11 @@ public class EquipmentDeclarations {
     public static final String CONFIG_GROUP = "equipment.care";
     /** 合并窗口（天）：同一台设备到期日相差不超过这么多天的计划合成一个任务；也是提前生成任务的天数 */
     public static final String MERGE_WINDOW_DAYS = "equipment.care.mergeWindowDays";
+    public static final String DOWNTIME_CONFIG_GROUP = "equipment.downtime";
+    /** 短停阈值（秒）：比它短的停机自动归为"短停" */
+    public static final String SHORT_STOP_SECONDS = "equipment.downtime.shortStopSeconds";
+    /** 心跳超时（秒）：这么久没收到设备状态就改为"通讯中断" */
+    public static final String HEARTBEAT_TIMEOUT_SECONDS = "equipment.downtime.heartbeatTimeoutSeconds";
 
     @Bean
     PermissionGroup equipmentToolingPermissions() {
@@ -100,6 +121,22 @@ public class EquipmentDeclarations {
     @Bean
     PermissionGroup equipmentAssetEventPermissions() {
         return new PermissionGroup("equipment.assetEvent", List.of(PermissionGroup.READ));
+    }
+
+    @Bean
+    PermissionGroup equipmentDowntimePermissions() {
+        return new PermissionGroup(DOWNTIME, List.of(PermissionGroup.READ, PermissionGroup.CREATE, PermissionGroup.EDIT,
+                PermissionGroup.DELETE, "classify"));
+    }
+
+    @Bean
+    PermissionGroup equipmentDowntimeReasonPermissions() {
+        return new PermissionGroup(REASON, List.of(PermissionGroup.READ, PermissionGroup.CREATE, PermissionGroup.EDIT));
+    }
+
+    @Bean
+    PermissionGroup equipmentRunStatePermissions() {
+        return new PermissionGroup("equipment.runState", List.of(PermissionGroup.READ));
     }
 
     @Bean
@@ -148,5 +185,12 @@ public class EquipmentDeclarations {
     ConfigGroup equipmentCareConfig() {
         return new ConfigGroup(CONFIG_GROUP, CONFIG, false, List.of(
                 ConfigItem.integer(MERGE_WINDOW_DAYS, "task", 7, 0, 30)), ConfigGroup.NO_RULES);
+    }
+
+    @Bean
+    ConfigGroup equipmentDowntimeConfig() {
+        return new ConfigGroup(DOWNTIME_CONFIG_GROUP, CONFIG, false, List.of(
+                ConfigItem.integer(SHORT_STOP_SECONDS, "downtime", 300, 0, 3600),
+                ConfigItem.integer(HEARTBEAT_TIMEOUT_SECONDS, "downtime", 120, 30, 3600)), ConfigGroup.NO_RULES);
     }
 }

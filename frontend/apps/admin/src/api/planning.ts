@@ -195,3 +195,38 @@ export function qty(value: number | string | null | undefined): string {
   const n = Number(value)
   return Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: 3 }) : String(value)
 }
+
+// ---------- 工单工艺快照（2026-11-29）：下达时复制工艺标准和配方成 v1；变更就升版，新版立即生效，旧版失效 ----------
+type NullableSpec<T, K extends keyof T> = Omit<T, K> & { [P in K]: T[P] | null }
+export type SpecRevision = NullableSpec<Schemas['RevisionView'], 'standardRevision' | 'reason'>
+export type SpecItem = NullableSpec<
+  Schemas['SpecItem'],
+  | 'unit'
+  | 'lower'
+  | 'target'
+  | 'upper'
+  | 'targetText'
+  | 'recipeType'
+  | 'recipeRevision'
+  | 'equipmentModelCode'
+  | 'equipmentRecipeCode'
+>
+export type OperationSpec = Omit<Schemas['OperationSpec'], 'limits' | 'settings'> & {
+  limits: SpecItem[]
+  settings: SpecItem[]
+}
+export interface SpecItemChange {
+  itemId: string
+  lower: number | null
+  target: number | null
+  upper: number | null
+  targetText: string | null
+}
+
+export const workOrderSpecApi = {
+  revisions: (id: string) => request<SpecRevision[]>('GET', `${WORK_ORDERS}/${id}/spec-revisions`),
+  items: (id: string, revision: number) =>
+    request<OperationSpec[]>('GET', `${WORK_ORDERS}/${id}/spec-revisions/${revision}`),
+  upgrade: (id: string, reason: string, changes: SpecItemChange[]) =>
+    request<SpecRevision>('POST', `${WORK_ORDERS}/${id}/spec-revisions`, { body: { reason, changes } }),
+}

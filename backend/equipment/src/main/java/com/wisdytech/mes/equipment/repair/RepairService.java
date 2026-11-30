@@ -221,6 +221,21 @@ public class RepairService {
                 stopped, Urgency.NORMAL, RepairSource.CARE_TASK, taskId);
     }
 
+    /**
+     * 停机记录转维修（2026-11-29）：设备停着，所以"是否停机"为是。
+     *
+     * @return 新工单的 ID
+     */
+    public long reportForDowntime(long equipmentId, long downtimeId, String title, String description) {
+        Asset a = asset(AssetType.EQUIPMENT, equipmentId);
+        long id = insert(a, title.length() > 200 ? title.substring(0, 200) : title,
+                description == null || description.length() <= 1000 ? description : description.substring(0, 1000),
+                true, Urgency.HIGH, RepairSource.DOWNTIME, null);
+        jdbc.sql("update equipment.repair_order set source_downtime_id = :d where id = :id")
+                .param("d", downtimeId).param("id", id).update();
+        return id;
+    }
+
     private record Asset(AssetType type, long id, String code, String name) {
     }
 

@@ -84,6 +84,8 @@ export const MENU: MenuGroup[] = [
     item('production.activation', 'nav.equipmentActivation', '/production/activations', 'production.activation.read'),
     // 菜单里是入口页，工位终端本身在新标签页全屏打开（/terminal）
     item('production.terminal', 'nav.stationTerminal', '/production/terminal', 'execution.terminal.use'),
+    // 产品全流程追溯（2026-11-29，验证版）：谱系边 + 上料时间窗
+    item('production.trace', 'nav.productTrace', '/production/trace', 'execution.trace.read'),
     // 物料与线边（2026-11-26）：线边库存归生产管理（WMS 只管原材料库和成品库），库存记在库存核心（一套账）
     group('production.material', 'nav.lineSideMaterial', [
       item('production.lineWarehouse', 'nav.lineWarehouse', '/production/line-warehouses', 'production.lineWarehouse.read'),
@@ -110,6 +112,13 @@ export const MENU: MenuGroup[] = [
       item('equipment.inspectionPlan', 'nav.inspectionPlan', '/equipment/inspection-plans', 'equipment.carePlan.read'),
       item('equipment.maintenancePlan', 'nav.maintenancePlan', '/equipment/maintenance-plans', 'equipment.carePlan.read'),
       item('equipment.calibrationPlan', 'nav.calibrationPlan', '/equipment/calibration-plans', 'equipment.carePlan.read'),
+    ]),
+    // 运行状态与停机（2026-11-29）
+    group('equipment.downtimeGroup', 'nav.downtimeMgmt', [
+      item('equipment.runState', 'nav.runState', '/equipment/run-states', 'equipment.runState.read'),
+      item('equipment.downtime', 'nav.downtime', '/equipment/downtimes', 'equipment.downtime.read'),
+      item('equipment.downtimeStats', 'nav.downtimeStats', '/equipment/downtime-stats', 'equipment.downtime.read'),
+      item('equipment.downtimeReason', 'nav.downtimeReason', '/equipment/downtime-reasons', 'equipment.downtimeReason.read'),
     ]),
     item('equipment.repair', 'nav.repairOrder', '/equipment/repairs', 'equipment.repair.read'),
     item('equipment.assetEvent', 'nav.assetHistory', '/equipment/asset-events', 'equipment.assetEvent.read'),

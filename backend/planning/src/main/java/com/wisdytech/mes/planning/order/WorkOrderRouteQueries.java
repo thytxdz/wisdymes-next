@@ -30,9 +30,11 @@ class WorkOrderRouteQueries implements WorkOrderRoutes {
     @Transactional(readOnly = true)
     public Optional<WorkOrderRoute> route(long workOrderId) {
         Optional<WorkOrderRoute> head = q.jdbc().sql("""
-                        select id, code, material_id from planning.work_order where id = :wo and not deleted""")
+                        select id, code, material_id, route_revision, bom_revision
+                          from planning.work_order where id = :wo and not deleted""")
                 .param("wo", workOrderId)
-                .query((rs, i) -> new WorkOrderRoute(rs.getLong(1), rs.getString(2), rs.getLong(3), List.of()))
+                .query((rs, i) -> new WorkOrderRoute(rs.getLong(1), rs.getString(2), rs.getLong(3), rs.getString(4),
+                        rs.getString(5), List.of()))
                 .optional();
         if (head.isEmpty()) {
             return head;
@@ -49,6 +51,7 @@ class WorkOrderRouteQueries implements WorkOrderRoutes {
                         (Integer) rs.getObject(11)))
                 .list();
         WorkOrderRoute h = head.get();
-        return Optional.of(new WorkOrderRoute(h.workOrderId(), h.code(), h.materialId(), steps));
+        return Optional.of(new WorkOrderRoute(h.workOrderId(), h.code(), h.materialId(), h.routeRevision(),
+                h.bomRevision(), steps));
     }
 }

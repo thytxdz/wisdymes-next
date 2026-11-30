@@ -22,8 +22,8 @@ public final class RepairDtos {
 
     public enum Urgency { LOW, NORMAL, HIGH }
 
-    /** MANUAL 手工报修、CARE_TASK 点检 / 保养 / 校验不合格转来、TOOLING_REMOVAL 工装拆下待修 */
-    public enum RepairSource { MANUAL, CARE_TASK, TOOLING_REMOVAL }
+    /** MANUAL 手工报修、CARE_TASK 点检 / 保养 / 校验不合格转来、TOOLING_REMOVAL 工装拆下待修、DOWNTIME 停机记录转来 */
+    public enum RepairSource { MANUAL, CARE_TASK, TOOLING_REMOVAL, DOWNTIME }
 
     public enum RepairAction { REPORT, ACCEPT, OUTSOURCE, RETURN, FINISH, CONFIRM, REJECT, CANCEL }
 

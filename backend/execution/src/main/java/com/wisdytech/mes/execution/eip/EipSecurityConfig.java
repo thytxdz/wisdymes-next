@@ -48,8 +48,8 @@ class EipSecurityConfig {
                     "wisdymes.eip.token（环境变量 WISDYMES_EIP_TOKEN）必须配置，至少 16 个字符");
         }
         byte[] expected = token.getBytes(StandardCharsets.UTF_8);
-        // 只管设备事件接口
-        http.securityMatcher("/eip/v1/events")
+        // 只管设备接口：进出站事件、设备状态（2026-11-29，设备运维模块）
+        http.securityMatcher("/eip/v1/events", "/eip/v1/equipment-states")
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .formLogin(AbstractHttpConfigurer::disable)

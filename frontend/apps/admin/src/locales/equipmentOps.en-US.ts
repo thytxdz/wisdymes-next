@@ -185,7 +185,7 @@ export default {
       urgency: 'Urgency',
       urgencyName: { LOW: 'Low', NORMAL: 'Normal', HIGH: 'Urgent' },
       source: 'Source',
-      sourceName: { MANUAL: 'Reported', CARE_TASK: 'Failed check', TOOLING_REMOVAL: 'Tooling removed for repair' },
+      sourceName: { MANUAL: 'Reported', CARE_TASK: 'Failed check', TOOLING_REMOVAL: 'Tooling removed for repair', DOWNTIME: 'From downtime' },
       reportedBy: 'Reported by',
       reportedAt: 'Reported at',
       acceptedBy: 'Accepted by',

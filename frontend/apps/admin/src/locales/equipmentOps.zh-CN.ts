@@ -180,7 +180,7 @@ export default {
       urgency: '紧急程度',
       urgencyName: { LOW: '低', NORMAL: '一般', HIGH: '紧急' },
       source: '来源',
-      sourceName: { MANUAL: '手工报修', CARE_TASK: '检查不合格', TOOLING_REMOVAL: '工装拆下待修' },
+      sourceName: { MANUAL: '手工报修', CARE_TASK: '检查不合格', TOOLING_REMOVAL: '工装拆下待修', DOWNTIME: '停机转维修' },
       reportedBy: '报修人',
       reportedAt: '报修时间',
       acceptedBy: '接单人',

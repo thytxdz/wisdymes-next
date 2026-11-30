@@ -14,6 +14,7 @@ import CompleteDialog from '../common/CompleteDialog.vue'
 import ProductionStatusTag from '../common/ProductionStatusTag.vue'
 import ReleaseDialog from '../common/ReleaseDialog.vue'
 import WorkOrderFormDialog from './WorkOrderFormDialog.vue'
+import WorkOrderSpecCard from './WorkOrderSpecCard.vue'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -186,6 +187,14 @@ onMounted(load)
         <el-table-column :label="t('planning.workOrder.wipUnit')" prop="wipUnit" width="120" />
       </el-table>
     </el-card>
+
+    <!-- 工艺快照（2026-11-29）：下达后才有；生产中可以升版 -->
+    <WorkOrderSpecCard
+      v-if="detail && wo && wo.status !== 'DRAFT'"
+      :key="wo.id"
+      :work-order-id="wo.id"
+      :editable="session.can('planning.workOrder.edit') && open"
+    />
 
     <el-card v-if="detail && wo && wo.status !== 'DRAFT'">
       <template #header>

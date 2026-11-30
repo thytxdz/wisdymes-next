@@ -143,6 +143,9 @@ class EipApiTests {
                         from execution.pass_record where unit_code = :c order by in_time""")
                 .param("c", c).query(String.class).list();
         assertThat(passes).containsExactly("OK:true:true", "OK:true:true", "OK:true:true");
+        // 过站时自动记下工单工艺快照的版本号（2026-11-29）：工单还没有快照时第一次过站复制出 v1
+        assertThat(jdbc.sql("select distinct spec_revision from execution.pass_record where unit_code = :c")
+                .param("c", c).query(Integer.class).list()).containsExactly(1);
 
         // 合格产出 = 本工单流程做完的在制品
         long wo = jdbc.sql("select work_order_id from execution.unit where code = :c").param("c", c)

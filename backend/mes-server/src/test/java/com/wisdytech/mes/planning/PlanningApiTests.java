@@ -287,6 +287,75 @@ class PlanningApiTests {
 
     // ---------- 准备数据 ----------
 
+    @Test
+    void 工单工艺快照_下达复制v1_升版立即生效_和主数据互不影响() throws Exception {
+        // 涂布的产品特性"面密度"，正极卷的工艺标准 A：15.7～16.4
+        long param = jdbc.sql("""
+                        insert into masterdata.operation_param (operation_id, param_type, code, names, data_type, unit,
+                            collect_mode, source, created_by, created_at, updated_by, updated_at)
+                        values (:op, 'PRODUCT', 'PC009', '{"zh-CN":"面密度"}', 'NUMBER', 'mg/cm2', 'PER_UNIT',
+                            'EQUIPMENT', 'test', now(), 'test', now()) returning id""")
+                .param("op", coating).query(Long.class).single();
+        long standard = jdbc.sql("""
+                        insert into masterdata.process_standard (material_id, revision, effective_date, status,
+                            created_by, created_at, updated_by, updated_at)
+                        values (:m, 'A', current_date - 1, 'ACTIVE', 'test', now(), 'test', now()) returning id""")
+                .param("m", Long.parseLong(roll)).query(Long.class).single();
+        jdbc.sql("""
+                        insert into masterdata.process_standard_item (standard_id, param_id, lower_limit, upper_limit)
+                        values (:s, :p, 15.7, 16.4)""")
+                .param("s", standard).param("p", param).update();
+
+        JsonNode wo = body(call(post(WORK_ORDERS).contentType(MediaType.APPLICATION_JSON).content("""
+                {"code":"%s","materialId":"%s","quantity":100}"""
+                .formatted(code("ERP"), roll))), 201);
+        String id = wo.get("id").asString();
+        body(call(post(WORK_ORDERS + "/" + id + "/release").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"version\":%d}".formatted(wo.get("version").asInt()))), 200);
+        String specs = WORK_ORDERS + "/" + id + "/spec-revisions";
+
+        // 下达时复制成 v1
+        JsonNode revs = body(call(get(specs)), 200);
+        assertThat(revs).hasSize(1);
+        assertThat(revs.get(0).get("revision").asInt()).isEqualTo(1);
+        assertThat(revs.get(0).get("status").asString()).isEqualTo("ACTIVE");
+        assertThat(revs.get(0).get("standardRevision").asString()).isEqualTo("A");
+        JsonNode item = body(call(get(specs + "/1")), 200).get(0).get("limits").get(0);
+        assertThat(item.get("paramCode").asString()).isEqualTo("PC009");
+        assertThat(item.get("lower").decimalValue()).isEqualByComparingTo("15.7");
+
+        // 升版：原因必填、要有改动、下限不能大于上限
+        String change = "{\"itemId\":\"%s\",\"lower\":15.8,\"target\":null,\"upper\":16.3,\"targetText\":null}"
+                .formatted(item.get("id").asString());
+        assertThat(error(call(post(specs).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"reason\":\"\",\"changes\":[" + change + "]}"))))
+                .isEqualTo("planning.workOrderSpec.reasonRequired");
+        assertThat(error(call(post(specs).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"reason\":\"收紧\",\"changes\":[]}"))))
+                .isEqualTo("planning.workOrderSpec.noChange");
+        assertThat(error(call(post(specs).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"reason\":\"收紧\",\"changes\":[" + change.replace("15.8", "17") + "]}"))))
+                .isEqualTo("planning.workOrderSpec.badRange");
+
+        JsonNode v2 = body(call(post(specs).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"reason\":\"客户要求收紧面密度\",\"changes\":[" + change + "]}")), 200);
+        assertThat(v2.get("revision").asInt()).isEqualTo(2);
+        revs = body(call(get(specs)), 200);
+        assertThat(revs.get(0).get("status").asString()).isEqualTo("ACTIVE");
+        assertThat(revs.get(1).get("status").asString()).isEqualTo("SUPERSEDED");
+        assertThat(body(call(get(specs + "/2")), 200).get(0).get("limits").get(0).get("lower").decimalValue())
+                .isEqualByComparingTo("15.8");
+        // 旧版本原样保留
+        assertThat(body(call(get(specs + "/1")), 200).get(0).get("limits").get(0).get("lower").decimalValue())
+                .isEqualByComparingTo("15.7");
+
+        // 主数据改了不影响工单的快照（分支和主线互不影响）
+        jdbc.sql("update masterdata.process_standard_item set lower_limit = 10 where standard_id = :s")
+                .param("s", standard).update();
+        assertThat(body(call(get(specs + "/2")), 200).get(0).get("limits").get(0).get("lower").decimalValue())
+                .isEqualByComparingTo("15.8");
+    }
+
     private String material(String name, String unit, String group) throws Exception {
         String groupId = jdbc.sql("""
                         select id from masterdata.material_group where code = :code and parent_id is null and not deleted""")

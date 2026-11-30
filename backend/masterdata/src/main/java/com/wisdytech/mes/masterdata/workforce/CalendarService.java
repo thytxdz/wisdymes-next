@@ -507,4 +507,42 @@ class CalendarService {
     private static String blank(String s) {
         return StringUtils.hasText(s) ? s.strip() : null;
     }
+
+    // ---------- 给设备停机用（2026-11-29） ----------
+
+    /**
+     * 某个当地时刻是不是计划生产时间：落在某个班次里，这个班次那天生产，不在休息时间，也不在停线时段里。
+     */
+    @Transactional(readOnly = true)
+    boolean plannedProductionAt(Long lineId, LocalDateTime local) {
+        LocalDate date = local.toLocalDate();
+        CalendarView v = view(date.minusDays(1), date, lineId);
+        int now = local.getHour() * 60 + local.getMinute();
+        List<ShiftDef> defs = shiftDefs();
+        if (defs.isEmpty()) {
+            // 还没设置班次：分不清，当作生产时间（不自动归为计划停机）
+            return true;
+        }
+        for (ShiftDef s : defs) {
+            int offset = Math.floorMod(now - s.start(), 1440);
+            if (offset >= s.minutes()) {
+                continue;
+            }
+            LocalDate day = now >= s.start() ? date : date.minusDays(1);
+            long shiftId = s.view().id();
+            boolean working = v.days().stream().filter(d -> d.date().equals(day))
+                    .flatMap(d -> d.shifts().stream())
+                    .anyMatch(x -> x.shiftId() == shiftId && x.working());
+            if (!working) {
+                return false;
+            }
+            for (int[] b : s.breaks()) {
+                if (offset >= b[0] && offset < b[0] + b[1]) {
+                    return false;
+                }
+            }
+            return v.downtimes().stream().noneMatch(d -> !local.isBefore(d.startAt()) && local.isBefore(d.endAt()));
+        }
+        return false;
+    }
 }

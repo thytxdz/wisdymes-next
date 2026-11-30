@@ -2,7 +2,9 @@ import planningZh from './planning.zh-CN'
 import productionZh from './production.zh-CN'
 import lineSideZh from './lineSide.zh-CN'
 import equipmentOpsZh from './equipmentOps.zh-CN'
+import downtimeZh from './downtime.zh-CN'
 import qualityZh from './quality.zh-CN'
+import traceZh from './trace.zh-CN'
 
 // 界面文字一律用翻译键，禁止在页面里直接写中文（见 docs/architecture 第 7.8 节）
 export default {
@@ -112,6 +114,7 @@ export default {
     production: '生产管理',
     equipmentActivation: '设备激活',
     stationTerminal: '工位终端',
+    productTrace: '产品追溯',
     lineSideMaterial: '物料与线边',
     lineWarehouse: '线边库',
     materialPick: '领料申请',
@@ -152,6 +155,11 @@ export default {
     calibrationTask: '校验任务',
     repairOrder: '维修工单',
     assetHistory: '资产履历',
+    downtimeMgmt: '运行与停机',
+    runState: '设备状态',
+    downtime: '停机记录',
+    downtimeStats: '停机统计',
+    downtimeReason: '停机原因',
     quality: '质量管理',
     qualityHold: '冻结单',
     qualityDisposition: '不良品处置',
@@ -1543,5 +1551,7 @@ export default {
   ...productionZh,
   ...lineSideZh,
   ...equipmentOpsZh,
+  ...downtimeZh,
   ...qualityZh,
+  ...traceZh,
 }

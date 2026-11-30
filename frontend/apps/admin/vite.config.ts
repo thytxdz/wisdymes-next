@@ -10,7 +10,8 @@ export default defineConfig({
   server: {
     port: 5173,
     // 开发时把接口请求转给本机的 mes-server（工位终端也在 mes-server，2026-11-26）
-    proxy: { '/api': 'http://localhost:8080' },
+    // 本机 8080 被别的程序占用时，用 MES_API 指定 mes-server 地址，例如 MES_API=http://localhost:8090 pnpm dev
+    proxy: { '/api': process.env.MES_API ?? 'http://localhost:8080' },
   },
   test: {
     environment: 'happy-dom',

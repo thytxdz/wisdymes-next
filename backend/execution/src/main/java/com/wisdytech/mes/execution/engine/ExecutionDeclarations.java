@@ -20,4 +20,12 @@ public class ExecutionDeclarations {
     PermissionGroup executionTerminalPermissions() {
         return new PermissionGroup(TERMINAL, List.of("use"));
     }
+
+    /** 产品全流程追溯（2026-11-29）：只读 */
+    public static final String TRACE = "execution.trace";
+
+    @Bean
+    PermissionGroup executionTracePermissions() {
+        return new PermissionGroup(TRACE, List.of(PermissionGroup.READ));
+    }
 }

@@ -3,7 +3,9 @@ import planningEn from './planning.en-US'
 import productionEn from './production.en-US'
 import lineSideEn from './lineSide.en-US'
 import equipmentOpsEn from './equipmentOps.en-US'
+import downtimeEn from './downtime.en-US'
 import qualityEn from './quality.en-US'
+import traceEn from './trace.en-US'
 
 // 英文语言包必须和中文语言包的结构完全一致，少一个键类型检查就会报错
 const enUS: typeof zhCN = {
@@ -115,6 +117,7 @@ const enUS: typeof zhCN = {
     production: 'Production',
     equipmentActivation: 'Equipment activation',
     stationTerminal: 'Station terminal',
+    productTrace: 'Product traceability',
     lineSideMaterial: 'Materials & line side',
     lineWarehouse: 'Line-side warehouses',
     materialPick: 'Material picks',
@@ -155,6 +158,11 @@ const enUS: typeof zhCN = {
     calibrationTask: 'Calib Tasks',
     repairOrder: 'Repair Orders',
     assetHistory: 'Asset History',
+    downtimeMgmt: 'Run & Downtime',
+    runState: 'Equipment state',
+    downtime: 'Downtime records',
+    downtimeStats: 'Downtime stats',
+    downtimeReason: 'Downtime reasons',
     quality: 'Quality',
     qualityHold: 'Holds',
     qualityDisposition: 'Nonconforming disposition',
@@ -1553,6 +1561,8 @@ const enUS: typeof zhCN = {
   ...productionEn,
   ...lineSideEn,
   ...equipmentOpsEn,
+  ...downtimeEn,
   ...qualityEn,
+  ...traceEn,
 }
 export default enUS

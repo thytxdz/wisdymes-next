@@ -60,7 +60,7 @@ route('CV13-A-ROLL','CV13 负极卷工艺流程','CV13 Anode Roll Route',[
   {'kind':'SEGMENT','lineIds':[U['M1-A']],'steps':[s('A-GLUE','kg',48*60),s('A-MIX','kg',48*60),s('A-COAT','m',168*60),s('A-RS','m',48*60),s('A-DIE','m')]}],
   '安全流转时间来自指导书的存放时间')
 route('CV13-ASSY-CELL','CV13 装配电芯工艺流程','CV13 Cell Assembly Route',[
-  {'kind':'SEGMENT','lineIds':[U['M1-ASSY']],'steps':[s(o,'EA') for o in ['WIND','XRAY','HPRESS','PAIR','USW','SOFT','MYLAR','CODE','INSERT','TOPW','HIPOT','HE1','BAKE','INJ1']]}],
+  {'kind':'SEGMENT','lineIds':[U['M1-ASSY']],'steps':[s(o,'EA') for o in ['WIND','XRAY','HPRESS','PAIR','USW','SOFT','MYLAR','INSERT','TOPW','HIPOT','HE1','BAKE','INJ1']]}],
   '卷绕到一次注液（一次注液是装配段最后一道工序）')
 route('2101700XCV13A','CV13 成品电芯工艺流程','CV13 Finished Cell Route',[
   {'kind':'SEGMENT','lineIds':[U['M1-FORM']],'steps':[s(o,'EA') for o in ['SOAK','PRECH','OCV1','INJ2','PIN','HE2','AGING','OCV2','GRADE','OCV3','DCIR','FILM','SORT']]}],

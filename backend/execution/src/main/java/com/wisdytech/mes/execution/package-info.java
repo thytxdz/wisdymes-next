@@ -7,6 +7,8 @@
  * 质量处置等，通过公开接口调用），并实现计划管理的 {@code ProductionActivity} 端口。
  * 依赖：platform、masterdata（设备、工位、工序、班次只通过公开接口读取）、planning（批次、工单流程快照、
  * 批次开工端口）、production（设备当前激活的批次）。
+ * 追溯（2026-11-29，验证版）：谱系边 {@code genealogy_edge}、缺陷标记 {@code defect_mark}，查询在 {@code trace} 包；
+ * 原材料的时间线索通过生产管理的 {@code MaterialLoadHistory} 读取上料时间窗。
  * 数据库：只写 {@code execution} schema。
  */
 @org.springframework.modulith.ApplicationModule(displayName = "生产执行",

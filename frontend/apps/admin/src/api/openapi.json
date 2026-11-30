@@ -113,7 +113,7 @@
     },
     "/api/equipment/asset-events" : {
       "get" : {
-        "operationId" : "search_15",
+        "operationId" : "search_16",
         "parameters" : [ {
           "in" : "query",
           "name" : "assetType",
@@ -295,7 +295,7 @@
     },
     "/api/equipment/care-plans/activate" : {
       "post" : {
-        "operationId" : "activate_20",
+        "operationId" : "activate_21",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -354,7 +354,7 @@
     },
     "/api/equipment/care-plans/deactivate" : {
       "post" : {
-        "operationId" : "deactivate_19",
+        "operationId" : "deactivate_20",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -772,6 +772,513 @@
         "tags" : [ "care-controller" ]
       }
     },
+    "/api/equipment/downtime-reasons" : {
+      "get" : {
+        "operationId" : "list_20",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "activeOnly",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DowntimeReason"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-reason-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_30",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DowntimeReasonSave"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DowntimeReason"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "downtime-reason-controller" ]
+      }
+    },
+    "/api/equipment/downtime-reasons/{id}" : {
+      "put" : {
+        "operationId" : "update_30",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DowntimeReasonSave"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DowntimeReason"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-reason-controller" ]
+      }
+    },
+    "/api/equipment/downtime-reasons/{id}/activate" : {
+      "post" : {
+        "operationId" : "activate_20",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DowntimeReason"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-reason-controller" ]
+      }
+    },
+    "/api/equipment/downtime-reasons/{id}/deactivate" : {
+      "post" : {
+        "operationId" : "deactivate_19",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DowntimeReason"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-reason-controller" ]
+      }
+    },
+    "/api/equipment/downtimes" : {
+      "get" : {
+        "operationId" : "search_13",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "equipmentId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "lineId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "category",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "FAULT", "CHANGEOVER", "MATERIAL", "PLANNED", "MINOR_STOP", "OTHER" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "reasonId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "pending",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "open",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "source",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "AUTO", "MANUAL" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResultDowntime"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_29",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DowntimeManual"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Downtime"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      }
+    },
+    "/api/equipment/downtimes/classify" : {
+      "post" : {
+        "operationId" : "classify",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DowntimeClassify"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Downtime"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      }
+    },
+    "/api/equipment/downtimes/equipment-options" : {
+      "get" : {
+        "operationId" : "equipmentOptions_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DowntimeEquipmentOption"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      }
+    },
+    "/api/equipment/downtimes/stats" : {
+      "get" : {
+        "operationId" : "stats",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "lineId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DowntimeStatsRow"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      }
+    },
+    "/api/equipment/downtimes/{id}" : {
+      "delete" : {
+        "operationId" : "delete_27",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_29",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Downtime"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_29",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DowntimeManual"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Downtime"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      }
+    },
+    "/api/equipment/downtimes/{id}/repair" : {
+      "post" : {
+        "operationId" : "toRepair",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DowntimeToRepair"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Downtime"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "downtime-controller" ]
+      }
+    },
     "/api/equipment/repairs" : {
       "get" : {
         "operationId" : "search_12",
@@ -926,7 +1433,7 @@
     },
     "/api/equipment/repairs/{id}" : {
       "get" : {
-        "operationId" : "get_31",
+        "operationId" : "get_32",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -1171,6 +1678,81 @@
           }
         },
         "tags" : [ "repair-controller" ]
+      }
+    },
+    "/api/equipment/run-states" : {
+      "get" : {
+        "operationId" : "states",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "lineId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/EquipmentRunState"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "run-state-controller" ]
+      }
+    },
+    "/api/equipment/run-states/{equipmentId}/timeline" : {
+      "get" : {
+        "operationId" : "timeline",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "equipmentId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "day",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/EquipmentStateSegment"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "run-state-controller" ]
       }
     },
     "/api/equipment/tooling" : {
@@ -1919,6 +2501,67 @@
           }
         },
         "tags" : [ "terminal-controller" ]
+      }
+    },
+    "/api/execution/trace" : {
+      "get" : {
+        "operationId" : "trace",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TraceResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "trace-controller" ]
+      }
+    },
+    "/api/execution/trace/passes/{passId}" : {
+      "get" : {
+        "operationId" : "pass",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "passId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "inTime",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PassDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "trace-controller" ]
       }
     },
     "/api/masterdata/boms" : {
@@ -8096,6 +8739,109 @@
         "tags" : [ "work-order-controller" ]
       }
     },
+    "/api/planning/work-orders/{id}/spec-revisions" : {
+      "get" : {
+        "operationId" : "revisions",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RevisionView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "work-order-spec-controller" ]
+      },
+      "post" : {
+        "operationId" : "upgrade",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpgradeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RevisionView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "work-order-spec-controller" ]
+      }
+    },
+    "/api/planning/work-orders/{id}/spec-revisions/{revision}" : {
+      "get" : {
+        "operationId" : "items",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "path",
+          "name" : "revision",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OperationSpec"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "work-order-spec-controller" ]
+      }
+    },
     "/api/planning/work-orders/{id}/withdraw" : {
       "post" : {
         "operationId" : "withdraw",
@@ -8135,7 +8881,7 @@
     },
     "/api/platform/code-rules" : {
       "get" : {
-        "operationId" : "list_23",
+        "operationId" : "list_24",
         "responses" : {
           "200" : {
             "content" : {
@@ -8278,7 +9024,7 @@
     },
     "/api/platform/config" : {
       "get" : {
-        "operationId" : "list_22",
+        "operationId" : "list_23",
         "parameters" : [ {
           "in" : "query",
           "name" : "standalone",
@@ -8404,7 +9150,7 @@
     },
     "/api/platform/dicts" : {
       "get" : {
-        "operationId" : "list_21",
+        "operationId" : "list_22",
         "parameters" : [ {
           "in" : "query",
           "name" : "kind",
@@ -8743,7 +9489,7 @@
     },
     "/api/platform/login-logs" : {
       "get" : {
-        "operationId" : "search_14",
+        "operationId" : "search_15",
         "parameters" : [ {
           "in" : "query",
           "name" : "username",
@@ -9504,7 +10250,7 @@
     },
     "/api/platform/sessions" : {
       "get" : {
-        "operationId" : "list_20",
+        "operationId" : "list_21",
         "responses" : {
           "200" : {
             "content" : {
@@ -10049,7 +10795,7 @@
     },
     "/api/production/activations/history" : {
       "get" : {
-        "operationId" : "history",
+        "operationId" : "history_1",
         "parameters" : [ {
           "in" : "query",
           "name" : "equipmentId",
@@ -10421,7 +11167,7 @@
     },
     "/api/production/line-stock" : {
       "get" : {
-        "operationId" : "search_13",
+        "operationId" : "search_14",
         "parameters" : [ {
           "in" : "query",
           "name" : "warehouseId",
@@ -10723,6 +11469,33 @@
           }
         },
         "tags" : [ "line-warehouse-controller" ]
+      }
+    },
+    "/api/production/lot-history/{lotId}" : {
+      "get" : {
+        "operationId" : "history",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "lotId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LotHistory"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "lot-history-controller" ]
       }
     },
     "/api/production/material-requests" : {
@@ -11355,7 +12128,7 @@
     },
     "/api/quality/dispositions/{id}" : {
       "get" : {
-        "operationId" : "get_30",
+        "operationId" : "get_31",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -11566,7 +12339,7 @@
     },
     "/api/quality/holds/{id}" : {
       "get" : {
-        "operationId" : "get_29",
+        "operationId" : "get_30",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -15643,6 +16416,134 @@
           }
         }
       },
+      "Downtime" : {
+        "type" : "object",
+        "properties" : {
+          "alarmCode" : {
+            "type" : "string"
+          },
+          "autoClassified" : {
+            "type" : "boolean"
+          },
+          "category" : {
+            "type" : "string",
+            "enum" : [ "FAULT", "CHANGEOVER", "MATERIAL", "PLANNED", "MINOR_STOP", "OTHER" ]
+          },
+          "classifiedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "classifiedBy" : {
+            "type" : "string"
+          },
+          "deviceState" : {
+            "type" : "string",
+            "enum" : [ "RUN", "IDLE", "DOWN", "OFFLINE" ]
+          },
+          "durationSeconds" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "endAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "equipmentName" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lineId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "productionDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "reasonId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "reasonName" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "repairOrderCode" : {
+            "type" : "string"
+          },
+          "repairOrderId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "shiftId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "AUTO", "MANUAL" ]
+          },
+          "startAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "DowntimeClassify" : {
+        "type" : "object",
+        "properties" : {
+          "ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "format" : "int64"
+            },
+            "maxItems" : 200,
+            "minItems" : 0
+          },
+          "reasonId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "ids", "reasonId" ]
+      },
+      "DowntimeEquipmentOption" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
       "DowntimeInput" : {
         "type" : "object",
         "properties" : {
@@ -15680,6 +16581,177 @@
           }
         },
         "required" : [ "endAt", "reason", "startAt" ]
+      },
+      "DowntimeManual" : {
+        "type" : "object",
+        "properties" : {
+          "endAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "reasonId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "startAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "endAt", "equipmentId", "reasonId", "startAt" ]
+      },
+      "DowntimeReason" : {
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "enum" : [ "FAULT", "CHANGEOVER", "MATERIAL", "PLANNED", "MINOR_STOP", "OTHER" ]
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "ACTIVE", "INACTIVE" ]
+          },
+          "system" : {
+            "type" : "boolean"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "DowntimeReasonSave" : {
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "enum" : [ "FAULT", "CHANGEOVER", "MATERIAL", "PLANNED", "MINOR_STOP", "OTHER" ]
+          },
+          "code" : {
+            "type" : "string",
+            "maxLength" : 64,
+            "minLength" : 0
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "minProperties" : 1
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "category", "code", "names" ]
+      },
+      "DowntimeStatsRow" : {
+        "type" : "object",
+        "properties" : {
+          "availability" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "downtimeMinutes" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "equipmentName" : {
+            "type" : "string"
+          },
+          "faultCount" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "lossMinutes" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "minutesByCategory" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string",
+              "format" : "int64"
+            }
+          },
+          "mtbfMinutes" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "mttrMinutes" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "plannedMinutes" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "stopCount" : {
+            "type" : "string",
+            "format" : "int64"
+          }
+        }
+      },
+      "DowntimeToRepair" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 0
+          },
+          "title" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "title" ]
       },
       "DowntimeView" : {
         "type" : "object",
@@ -16189,6 +17261,66 @@
           "status" : {
             "type" : "string",
             "enum" : [ "DRAFT", "ACTIVE", "INACTIVE" ]
+          }
+        }
+      },
+      "EquipmentRunState" : {
+        "type" : "object",
+        "properties" : {
+          "alarmCode" : {
+            "type" : "string"
+          },
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "equipmentId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "equipmentName" : {
+            "type" : "string"
+          },
+          "lastSeenAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "lineCode" : {
+            "type" : "string"
+          },
+          "lineName" : {
+            "type" : "string"
+          },
+          "openDowntimeId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "since" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "RUN", "IDLE", "DOWN", "OFFLINE" ]
+          }
+        }
+      },
+      "EquipmentStateSegment" : {
+        "type" : "object",
+        "properties" : {
+          "alarmCode" : {
+            "type" : "string"
+          },
+          "endAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "startAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "RUN", "IDLE", "DOWN", "OFFLINE" ]
           }
         }
       },
@@ -17641,6 +18773,26 @@
         },
         "required" : [ "rows" ]
       },
+      "ItemChange" : {
+        "type" : "object",
+        "properties" : {
+          "itemId" : {
+            "type" : "string"
+          },
+          "lower" : {
+            "type" : "number"
+          },
+          "target" : {
+            "type" : "number"
+          },
+          "targetText" : {
+            "type" : "string"
+          },
+          "upper" : {
+            "type" : "number"
+          }
+        }
+      },
       "ItemInput" : {
         "type" : "object",
         "properties" : {
@@ -17942,6 +19094,151 @@
           }
         },
         "required" : [ "password", "username" ]
+      },
+      "LotHistory" : {
+        "type" : "object",
+        "properties" : {
+          "expiryDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "iqc" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LotInspection"
+            }
+          },
+          "loads" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LotLoad"
+            }
+          },
+          "lotId" : {
+            "type" : "string"
+          },
+          "lotNo" : {
+            "type" : "string"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "mfgDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "movements" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LotMovement"
+            }
+          },
+          "quality" : {
+            "type" : "string",
+            "enum" : [ "RELEASED", "QUARANTINE", "BLOCKED" ]
+          },
+          "supplierLot" : {
+            "type" : "string"
+          },
+          "unit" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LotInspection" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "inspectedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "inspectedBy" : {
+            "type" : "string"
+          },
+          "result" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LotLoad" : {
+        "type" : "object",
+        "properties" : {
+          "batchCode" : {
+            "type" : "string"
+          },
+          "consumedQty" : {
+            "type" : "number"
+          },
+          "equipmentCodes" : {
+            "type" : "string"
+          },
+          "loadedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "loadedBy" : {
+            "type" : "string"
+          },
+          "loadedQty" : {
+            "type" : "number"
+          },
+          "pointCode" : {
+            "type" : "string"
+          },
+          "remainingQty" : {
+            "type" : "number"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "unloadedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "unloadedBy" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LotMovement" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "qtyAfter" : {
+            "type" : "number"
+          },
+          "qtyDelta" : {
+            "type" : "number"
+          },
+          "reasonCode" : {
+            "type" : "string"
+          },
+          "refDocCode" : {
+            "type" : "string"
+          },
+          "refDocType" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string",
+            "enum" : [ "INIT", "RECEIPT_TO_LINE", "RETURN_FROM_LINE", "ADJUST", "LOAD_TO_POINT", "UNLOAD_FROM_POINT", "CONSUME_UNLOAD", "ADJUST_POINT", "QUALITY_SCRAP" ]
+          },
+          "warehouseCode" : {
+            "type" : "string"
+          }
+        }
       },
       "MaterialChangeInput" : {
         "type" : "object",
@@ -18852,6 +20149,29 @@
           }
         }
       },
+      "OperationSpec" : {
+        "type" : "object",
+        "properties" : {
+          "limits" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SpecItem"
+            }
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string"
+          },
+          "settings" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SpecItem"
+            }
+          }
+        }
+      },
       "OperationStationRef" : {
         "type" : "object",
         "properties" : {
@@ -19463,6 +20783,29 @@
           }
         }
       },
+      "PageResultDowntime" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Downtime"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
       "PageResultEquipmentActivationView" : {
         "type" : "object",
         "properties" : {
@@ -19942,6 +21285,74 @@
             "type" : "boolean"
           },
           "unit" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PassDetail" : {
+        "type" : "object",
+        "properties" : {
+          "batchCode" : {
+            "type" : "string"
+          },
+          "env" : {
+            "$ref" : "#/components/schemas/TraceEnv"
+          },
+          "inputs" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceInput"
+            }
+          },
+          "lineName" : {
+            "type" : "string"
+          },
+          "marks" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceMark"
+            }
+          },
+          "operatorName" : {
+            "type" : "string"
+          },
+          "outputs" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceChild"
+            }
+          },
+          "processChars" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceChar"
+            }
+          },
+          "productChars" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceChar"
+            }
+          },
+          "productionDay" : {
+            "type" : "string"
+          },
+          "sampled" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceChar"
+            }
+          },
+          "shiftCode" : {
+            "type" : "string"
+          },
+          "snapshot" : {
+            "$ref" : "#/components/schemas/TraceSnapshot"
+          },
+          "wip" : {
+            "$ref" : "#/components/schemas/TraceWip"
+          },
+          "workOrderCode" : {
             "type" : "string"
           }
         }
@@ -20530,6 +21941,42 @@
           }
         }
       },
+      "RecallSummary" : {
+        "type" : "object",
+        "properties" : {
+          "byOperation" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
+          },
+          "confirmed" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "finished" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "inProcess" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "possible" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "scrapped" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "transition" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
       "ReceiveEntry" : {
         "type" : "object",
         "properties" : {
@@ -21112,7 +22559,7 @@
           },
           "source" : {
             "type" : "string",
-            "enum" : [ "MANUAL", "CARE_TASK", "TOOLING_REMOVAL" ]
+            "enum" : [ "MANUAL", "CARE_TASK", "TOOLING_REMOVAL", "DOWNTIME" ]
           },
           "sourceTaskId" : {
             "type" : "string",
@@ -21255,6 +22702,35 @@
           }
         },
         "required" : [ "password" ]
+      },
+      "RevisionView" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "itemCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reason" : {
+            "type" : "string"
+          },
+          "revision" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "standardRevision" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        }
       },
       "RolePermissionsView" : {
         "type" : "object",
@@ -22297,6 +23773,54 @@
           "validTo" : {
             "type" : "string",
             "format" : "date"
+          }
+        }
+      },
+      "SpecItem" : {
+        "type" : "object",
+        "properties" : {
+          "equipmentModelCode" : {
+            "type" : "string"
+          },
+          "equipmentRecipeCode" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "lower" : {
+            "type" : "number"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "paramCode" : {
+            "type" : "string"
+          },
+          "paramId" : {
+            "type" : "string",
+            "format" : "int64"
+          },
+          "recipeRevision" : {
+            "type" : "string"
+          },
+          "recipeType" : {
+            "type" : "string"
+          },
+          "target" : {
+            "type" : "number"
+          },
+          "targetText" : {
+            "type" : "string"
+          },
+          "unit" : {
+            "type" : "string"
+          },
+          "upper" : {
+            "type" : "number"
           }
         }
       },
@@ -23983,6 +25507,488 @@
           }
         }
       },
+      "TraceChar" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "collectMode" : {
+            "type" : "string"
+          },
+          "defined" : {
+            "type" : "boolean"
+          },
+          "judge" : {
+            "type" : "string"
+          },
+          "lower" : {
+            "type" : "number"
+          },
+          "names" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "special" : {
+            "type" : "boolean"
+          },
+          "target" : {
+            "type" : "number"
+          },
+          "unit" : {
+            "type" : "string"
+          },
+          "upper" : {
+            "type" : "number"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TraceChild" : {
+        "type" : "object",
+        "properties" : {
+          "at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "certainty" : {
+            "type" : "string",
+            "enum" : [ "CONFIRMED", "POSSIBLE", "TRANSITION" ]
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "relation" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TraceEnv" : {
+        "type" : "object",
+        "properties" : {
+          "dewPointMax" : {
+            "type" : "number"
+          },
+          "dewPointMin" : {
+            "type" : "number"
+          },
+          "humidityMax" : {
+            "type" : "number"
+          },
+          "humidityMin" : {
+            "type" : "number"
+          },
+          "particleMax" : {
+            "type" : "number"
+          },
+          "temperatureMax" : {
+            "type" : "number"
+          },
+          "temperatureMin" : {
+            "type" : "number"
+          },
+          "zoneCode" : {
+            "type" : "string"
+          },
+          "zoneName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TraceInput" : {
+        "type" : "object",
+        "properties" : {
+          "certainty" : {
+            "type" : "string",
+            "enum" : [ "CONFIRMED", "POSSIBLE", "TRANSITION" ]
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "lotId" : {
+            "type" : "string"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "pointCode" : {
+            "type" : "string"
+          },
+          "qty" : {
+            "type" : "number"
+          },
+          "relation" : {
+            "type" : "string"
+          },
+          "sourceOperation" : {
+            "type" : "string"
+          },
+          "to" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "uom" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TraceLotUse" : {
+        "type" : "object",
+        "properties" : {
+          "consumedQty" : {
+            "type" : "number"
+          },
+          "equipmentCodes" : {
+            "type" : "string"
+          },
+          "loadedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "loadedQty" : {
+            "type" : "number"
+          },
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "pointCode" : {
+            "type" : "string"
+          },
+          "unit" : {
+            "type" : "string"
+          },
+          "unloadedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "TraceMark" : {
+        "type" : "object",
+        "properties" : {
+          "defectCode" : {
+            "type" : "string"
+          },
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "lengthMm" : {
+            "type" : "number"
+          },
+          "markedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "positionM" : {
+            "type" : "number"
+          },
+          "removedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "removedOperationCode" : {
+            "type" : "string"
+          },
+          "removedUnitCode" : {
+            "type" : "string"
+          },
+          "wasteQty" : {
+            "type" : "number"
+          },
+          "wasteUom" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TraceRecipe" : {
+        "type" : "object",
+        "properties" : {
+          "effectiveDate" : {
+            "type" : "string"
+          },
+          "equipmentModelCode" : {
+            "type" : "string"
+          },
+          "equipmentRecipeCode" : {
+            "type" : "string"
+          },
+          "recipeType" : {
+            "type" : "string"
+          },
+          "revision" : {
+            "type" : "string"
+          },
+          "settings" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceChar"
+            }
+          }
+        }
+      },
+      "TraceResult" : {
+        "type" : "object",
+        "properties" : {
+          "downCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "found" : {
+            "type" : "boolean"
+          },
+          "lotUses" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceLotUse"
+            }
+          },
+          "productCode" : {
+            "type" : "string"
+          },
+          "productName" : {
+            "type" : "string"
+          },
+          "queryCode" : {
+            "type" : "string"
+          },
+          "queryKind" : {
+            "type" : "string"
+          },
+          "recall" : {
+            "$ref" : "#/components/schemas/RecallSummary"
+          },
+          "routes" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceRoute"
+            }
+          },
+          "steps" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceStep"
+            }
+          },
+          "truncated" : {
+            "type" : "boolean"
+          },
+          "unitCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "upCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "wips" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceWip"
+            }
+          }
+        }
+      },
+      "TraceRoute" : {
+        "type" : "object",
+        "properties" : {
+          "materialCode" : {
+            "type" : "string"
+          },
+          "materialName" : {
+            "type" : "string"
+          },
+          "stepIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "workOrderCode" : {
+            "type" : "string"
+          },
+          "workOrderId" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TraceSnapshot" : {
+        "type" : "object",
+        "properties" : {
+          "bomRevision" : {
+            "type" : "string"
+          },
+          "recipes" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TraceRecipe"
+            }
+          },
+          "routeRevision" : {
+            "type" : "string"
+          },
+          "specActive" : {
+            "type" : "boolean"
+          },
+          "specAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "specBy" : {
+            "type" : "string"
+          },
+          "specReason" : {
+            "type" : "string"
+          },
+          "specRevision" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "standardEffective" : {
+            "type" : "string"
+          },
+          "standardRevision" : {
+            "type" : "string"
+          },
+          "versionAtPass" : {
+            "type" : "boolean"
+          },
+          "workOrderCode" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TraceStep" : {
+        "type" : "object",
+        "properties" : {
+          "lineNames" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "marking" : {
+            "type" : "boolean"
+          },
+          "ngCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "okCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "operationId" : {
+            "type" : "string"
+          },
+          "operationNames" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          },
+          "outQty" : {
+            "type" : "number"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "stepId" : {
+            "type" : "string"
+          },
+          "uom" : {
+            "type" : "string"
+          },
+          "wipCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "workOrderId" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TraceWip" : {
+        "type" : "object",
+        "properties" : {
+          "certainty" : {
+            "type" : "string",
+            "enum" : [ "CONFIRMED", "POSSIBLE", "TRANSITION" ]
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "equipmentCode" : {
+            "type" : "string"
+          },
+          "inTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "marking" : {
+            "type" : "boolean"
+          },
+          "ngCode" : {
+            "type" : "string"
+          },
+          "operationCode" : {
+            "type" : "string"
+          },
+          "outQty" : {
+            "type" : "number"
+          },
+          "outTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "passId" : {
+            "type" : "string"
+          },
+          "relation" : {
+            "type" : "string"
+          },
+          "result" : {
+            "type" : "string"
+          },
+          "stepId" : {
+            "type" : "string"
+          },
+          "unitId" : {
+            "type" : "string"
+          },
+          "unitState" : {
+            "type" : "string"
+          },
+          "uom" : {
+            "type" : "string"
+          }
+        }
+      },
       "TreeNode" : {
         "type" : "object",
         "properties" : {
@@ -25387,6 +27393,20 @@
           }
         },
         "required" : [ "displayName", "enabled", "roleIds", "version" ]
+      },
+      "UpgradeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "changes" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ItemChange"
+            }
+          },
+          "reason" : {
+            "type" : "string"
+          }
+        }
       },
       "UserView" : {
         "type" : "object",

@@ -9,6 +9,7 @@ import com.wisdytech.mes.execution.engine.ShopFloorSnapshot.Route;
 import com.wisdytech.mes.masterdata.OperationCatalog.OperationRule;
 import com.wisdytech.mes.planning.BatchDirectory.BatchState;
 import com.wisdytech.mes.planning.BatchLifecycle;
+import com.wisdytech.mes.planning.WorkOrderSpecs;
 import com.wisdytech.mes.planning.WorkOrderRoutes.RouteStep;
 import com.wisdytech.mes.production.EquipmentActivations;
 import com.wisdytech.mes.production.EquipmentActivations.ActiveBatch;
@@ -51,12 +52,14 @@ class StationEngine {
     private final EquipmentActivations activations;
     private final BatchLifecycle lifecycle;
     private final UnitHolds holds;
+    private final WorkOrderSpecs specs;
     /** 已经通知过开工的批次（本进程内），避免每颗电芯都去更新计划 */
     private final Set<Long> startedBatches = ConcurrentHashMap.newKeySet();
 
     StationEngine(JdbcClient jdbc, ShopFloorSnapshot snapshot, EquipmentActivations activations,
-                  BatchLifecycle lifecycle, UnitHolds holds) {
+                  BatchLifecycle lifecycle, UnitHolds holds, WorkOrderSpecs specs) {
         this.jdbc = jdbc;
+        this.specs = specs;
         this.holds = holds;
         this.snapshot = snapshot;
         this.activations = activations;
@@ -172,15 +175,17 @@ class StationEngine {
         return jdbc.sql("""
                         insert into execution.pass_record (in_time, unit_id, unit_code, work_order_id, batch_id, step_id,
                             operation_id, line_id, station_id, equipment_id, production_day, shift_id, in_event, offline,
-                            operator_id, team_id)
+                            operator_id, team_id, spec_revision)
                         values (:t, :unit, :code, :wo, :batch, :step, :op, :line, :station, :eq, :day, :shift, :event,
-                            :offline, :operator, :team)
+                            :offline, :operator, :team, :spec)
                         returning id""")
                 .param("t", st.time()).param("unit", unitId).param("code", code).param("wo", workOrderId)
                 .param("batch", batchId).param("step", step.id()).param("op", step.operationId())
                 .param("line", st.lineId()).param("station", st.stationId()).param("eq", st.equipmentId())
                 .param("day", st.productionDay()).param("shift", st.shiftId()).param("event", st.eventId())
                 .param("offline", st.offline()).param("operator", st.operatorId()).param("team", st.teamId())
+                // 进站时工单工艺快照的版本号（2026-11-29）：快照升版后，追溯仍能还原当时的工艺
+                .param("spec", specs.currentRevision(workOrderId))
                 .query(Long.class).single();
     }
 

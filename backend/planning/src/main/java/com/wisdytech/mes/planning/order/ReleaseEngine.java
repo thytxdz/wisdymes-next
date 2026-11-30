@@ -46,8 +46,10 @@ class ReleaseEngine {
 
     private final PlanningQueries q;
     private final MessageSource messages;
+    private final WorkOrderSpecService specs;
 
-    ReleaseEngine(PlanningQueries q, MessageSource messages) {
+    ReleaseEngine(PlanningQueries q, MessageSource messages, WorkOrderSpecService specs) {
+        this.specs = specs;
         this.q = q;
         this.messages = messages;
     }
@@ -234,6 +236,10 @@ class ReleaseEngine {
 
     /** 不属于订单的工单下达：工单已经存在，只写快照 */
     void writeSnapshot(long workOrderId, Node n, Map<String, Long> ids) {
+        // 工艺快照 v1：工艺标准（产品特性上下限）和配方（设备设定）从主数据复制（2026-11-29）
+        java.util.Set<Long> ops = new java.util.LinkedHashSet<>();
+        n.route.segments().forEach(seg -> seg.steps().forEach(st -> ops.add(st.operationId())));
+        specs.createInitial(workOrderId, n.material.id(), ops, com.wisdytech.mes.platform.CurrentUser.username());
         if (n.bom != null) {
             for (int i = 0; i < n.bom.lines().size(); i++) {
                 BomLine line = n.bom.lines().get(i);
@@ -294,6 +300,9 @@ class ReleaseEngine {
                 .update();
         q.jdbc().sql("delete from planning.work_order_step where work_order_id in (:ids)").param("ids", workOrderIds)
                 .update();
+        // 工艺快照的版本（内容随版本级联删除）
+        q.jdbc().sql("delete from planning.work_order_spec_revision where work_order_id in (:ids)")
+                .param("ids", workOrderIds).update();
         if (!keepWorkOrders) {
             q.jdbc().sql("update planning.work_order set parent_id = null where id in (:ids)")
                     .param("ids", workOrderIds).update();

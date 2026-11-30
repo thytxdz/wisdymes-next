@@ -329,6 +329,30 @@ export const router = createRouter({
           meta: { title: 'nav.repairOrder', permission: 'equipment.repair.read', key: 'equipment.repair' },
         },
         {
+          path: 'equipment/run-states',
+          name: 'equipment-run-state',
+          component: () => import('@/views/equipment/downtime/RunStateBoardView.vue'),
+          meta: { title: 'nav.runState', permission: 'equipment.runState.read', key: 'equipment.runState' },
+        },
+        {
+          path: 'equipment/downtimes',
+          name: 'equipment-downtime',
+          component: () => import('@/views/equipment/downtime/DowntimeListView.vue'),
+          meta: { title: 'nav.downtime', permission: 'equipment.downtime.read', key: 'equipment.downtime' },
+        },
+        {
+          path: 'equipment/downtime-stats',
+          name: 'equipment-downtime-stats',
+          component: () => import('@/views/equipment/downtime/DowntimeStatsView.vue'),
+          meta: { title: 'nav.downtimeStats', permission: 'equipment.downtime.read', key: 'equipment.downtimeStats' },
+        },
+        {
+          path: 'equipment/downtime-reasons',
+          name: 'equipment-downtime-reason',
+          component: () => import('@/views/equipment/downtime/DowntimeReasonView.vue'),
+          meta: { title: 'nav.downtimeReason', permission: 'equipment.downtimeReason.read', key: 'equipment.downtimeReason' },
+        },
+        {
           path: 'quality/holds',
           name: 'quality-hold',
           component: () => import('@/views/quality/HoldListView.vue'),
@@ -345,6 +369,12 @@ export const router = createRouter({
           name: 'equipment-asset-event',
           component: () => import('@/views/equipment/AssetEventView.vue'),
           meta: { title: 'nav.assetHistory', permission: 'equipment.assetEvent.read', key: 'equipment.assetEvent' },
+        },
+        {
+          path: 'production/trace',
+          name: 'production-trace',
+          component: () => import('@/views/production/trace/TraceView.vue'),
+          meta: { title: 'nav.productTrace', permission: 'execution.trace.read', key: 'production.trace' },
         },
         {
           path: 'production/terminal',

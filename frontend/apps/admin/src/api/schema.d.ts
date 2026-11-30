@@ -91,7 +91,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_15"];
+        get: operations["search_16"];
         put?: never;
         post?: never;
         delete?: never;
@@ -125,7 +125,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["activate_20"];
+        post: operations["activate_21"];
         delete?: never;
         options?: never;
         head?: never;
@@ -157,7 +157,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["deactivate_19"];
+        post: operations["deactivate_20"];
         delete?: never;
         options?: never;
         head?: never;
@@ -308,6 +308,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/equipment/downtime-reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_20"];
+        put?: never;
+        post: operations["create_30"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtime-reasons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["update_30"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtime-reasons/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["activate_20"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtime-reasons/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["deactivate_19"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtimes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search_13"];
+        put?: never;
+        post: operations["create_29"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtimes/classify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["classify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtimes/equipment-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["equipmentOptions_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtimes/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtimes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_29"];
+        put: operations["update_29"];
+        post?: never;
+        delete: operations["delete_27"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/downtimes/{id}/repair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["toRepair"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/equipment/repairs": {
         parameters: {
             query?: never;
@@ -347,7 +507,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_31"];
+        get: operations["get_32"];
         put?: never;
         post?: never;
         delete?: never;
@@ -446,6 +606,38 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["returnBack"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/run-states": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["states"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/run-states/{equipmentId}/timeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["timeline"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -748,6 +940,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["wip"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/execution/trace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["trace"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/execution/trace/passes/{passId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["pass"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3220,6 +3444,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/planning/work-orders/{id}/spec-revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["revisions"];
+        put?: never;
+        post: operations["upgrade"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/planning/work-orders/{id}/spec-revisions/{revision}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["items"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/planning/work-orders/{id}/withdraw": {
         parameters: {
             query?: never;
@@ -3243,7 +3499,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_23"];
+        get: operations["list_24"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3307,7 +3563,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_22"];
+        get: operations["list_23"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3355,7 +3611,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_21"];
+        get: operations["list_22"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3483,7 +3739,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_14"];
+        get: operations["search_15"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3771,7 +4027,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_20"];
+        get: operations["list_21"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3947,7 +4203,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["history"];
+        get: operations["history_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4139,7 +4395,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["search_13"];
+        get: operations["search_14"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4271,6 +4527,22 @@ export interface paths {
         put: operations["update_1"];
         post?: never;
         delete: operations["delete_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/production/lot-history/{lotId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["history"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -4507,7 +4779,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_30"];
+        get: operations["get_31"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4603,7 +4875,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_29"];
+        get: operations["get_30"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6027,6 +6299,58 @@ export interface components {
             /** @enum {string} */
             targetType: "UNIT" | "MATERIAL_LOT";
         };
+        Downtime: {
+            alarmCode: string;
+            autoClassified: boolean;
+            /** @enum {string} */
+            category: "FAULT" | "CHANGEOVER" | "MATERIAL" | "PLANNED" | "MINOR_STOP" | "OTHER";
+            /** Format: date-time */
+            classifiedAt: string;
+            classifiedBy: string;
+            /** @enum {string} */
+            deviceState: "RUN" | "IDLE" | "DOWN" | "OFFLINE";
+            /** Format: int64 */
+            durationSeconds: string;
+            /** Format: date-time */
+            endAt: string;
+            equipmentCode: string;
+            /** Format: int64 */
+            equipmentId: string;
+            equipmentName: string;
+            /** Format: int64 */
+            id: string;
+            /** Format: int64 */
+            lineId: string;
+            /** Format: date */
+            productionDate: string;
+            /** Format: int64 */
+            reasonId: string;
+            reasonName: string;
+            remark: string;
+            repairOrderCode: string;
+            /** Format: int64 */
+            repairOrderId: string;
+            /** Format: int64 */
+            shiftId: string;
+            /** @enum {string} */
+            source: "AUTO" | "MANUAL";
+            /** Format: date-time */
+            startAt: string;
+            /** Format: int32 */
+            version: number;
+        };
+        DowntimeClassify: {
+            ids: string[];
+            /** Format: int64 */
+            reasonId: string;
+            remark?: string;
+        };
+        DowntimeEquipmentOption: {
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+        };
         DowntimeInput: {
             allLines?: boolean;
             /** Format: date-time */
@@ -6038,6 +6362,78 @@ export interface components {
             startAt: string;
             /** Format: int32 */
             version?: number;
+        };
+        DowntimeManual: {
+            /** Format: date-time */
+            endAt: string;
+            /** Format: int64 */
+            equipmentId: string;
+            /** Format: int64 */
+            reasonId: string;
+            remark?: string;
+            /** Format: date-time */
+            startAt: string;
+            /** Format: int32 */
+            version?: number;
+        };
+        DowntimeReason: {
+            /** @enum {string} */
+            category: "FAULT" | "CHANGEOVER" | "MATERIAL" | "PLANNED" | "MINOR_STOP" | "OTHER";
+            code: string;
+            /** Format: int64 */
+            id: string;
+            name: string;
+            names: {
+                [key: string]: string;
+            };
+            /** Format: int32 */
+            sortOrder: number;
+            /** @enum {string} */
+            status: "ACTIVE" | "INACTIVE";
+            system: boolean;
+            /** Format: int32 */
+            version: number;
+        };
+        DowntimeReasonSave: {
+            /** @enum {string} */
+            category: "FAULT" | "CHANGEOVER" | "MATERIAL" | "PLANNED" | "MINOR_STOP" | "OTHER";
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+            /** Format: int32 */
+            sortOrder?: number;
+            /** Format: int32 */
+            version?: number;
+        };
+        DowntimeStatsRow: {
+            /** Format: double */
+            availability: number;
+            /** Format: int64 */
+            downtimeMinutes: string;
+            equipmentCode: string;
+            /** Format: int64 */
+            equipmentId: string;
+            equipmentName: string;
+            /** Format: int64 */
+            faultCount: string;
+            /** Format: int64 */
+            lossMinutes: string;
+            minutesByCategory: {
+                [key: string]: string;
+            };
+            /** Format: double */
+            mtbfMinutes: number;
+            /** Format: double */
+            mttrMinutes: number;
+            /** Format: int64 */
+            plannedMinutes: string;
+            /** Format: int64 */
+            stopCount: string;
+        };
+        DowntimeToRepair: {
+            description?: string;
+            title: string;
         };
         DowntimeView: {
             allLines: boolean;
@@ -6222,6 +6618,32 @@ export interface components {
             operationIds: string[];
             /** @enum {string} */
             status: "DRAFT" | "ACTIVE" | "INACTIVE";
+        };
+        EquipmentRunState: {
+            alarmCode: string;
+            equipmentCode: string;
+            /** Format: int64 */
+            equipmentId: string;
+            equipmentName: string;
+            /** Format: date-time */
+            lastSeenAt: string;
+            lineCode: string;
+            lineName: string;
+            /** Format: int64 */
+            openDowntimeId: string;
+            /** Format: date-time */
+            since: string;
+            /** @enum {string} */
+            state: "RUN" | "IDLE" | "DOWN" | "OFFLINE";
+        };
+        EquipmentStateSegment: {
+            alarmCode: string;
+            /** Format: date-time */
+            endAt: string;
+            /** Format: date-time */
+            startAt: string;
+            /** @enum {string} */
+            state: "RUN" | "IDLE" | "DOWN" | "OFFLINE";
         };
         EquipmentStationRef: {
             code: string;
@@ -6739,6 +7161,13 @@ export interface components {
         ImportEmployees: {
             rows: components["schemas"]["ImportEmployeeRow"][];
         };
+        ItemChange: {
+            itemId: string;
+            lower: number;
+            target: number;
+            targetText: string;
+            upper: number;
+        };
         ItemInput: {
             allowMix?: boolean;
             alternates?: components["schemas"]["AlternateInput"][];
@@ -6838,6 +7267,58 @@ export interface components {
         LoginRequest: {
             password: string;
             username: string;
+        };
+        LotHistory: {
+            /** Format: date */
+            expiryDate: string;
+            iqc: components["schemas"]["LotInspection"][];
+            loads: components["schemas"]["LotLoad"][];
+            lotId: string;
+            lotNo: string;
+            materialCode: string;
+            materialName: string;
+            /** Format: date */
+            mfgDate: string;
+            movements: components["schemas"]["LotMovement"][];
+            /** @enum {string} */
+            quality: "RELEASED" | "QUARANTINE" | "BLOCKED";
+            supplierLot: string;
+            unit: string;
+        };
+        LotInspection: {
+            code: string;
+            /** Format: date-time */
+            inspectedAt: string;
+            inspectedBy: string;
+            result: string;
+        };
+        LotLoad: {
+            batchCode: string;
+            consumedQty: number;
+            equipmentCodes: string;
+            /** Format: date-time */
+            loadedAt: string;
+            loadedBy: string;
+            loadedQty: number;
+            pointCode: string;
+            remainingQty: number;
+            status: string;
+            /** Format: date-time */
+            unloadedAt: string;
+            unloadedBy: string;
+        };
+        LotMovement: {
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            qtyAfter: number;
+            qtyDelta: number;
+            reasonCode: string;
+            refDocCode: string;
+            refDocType: string;
+            /** @enum {string} */
+            type: "INIT" | "RECEIPT_TO_LINE" | "RETURN_FROM_LINE" | "ADJUST" | "LOAD_TO_POINT" | "UNLOAD_FROM_POINT" | "CONSUME_UNLOAD" | "ADJUST_POINT" | "QUALITY_SCRAP";
+            warehouseCode: string;
         };
         MaterialChangeInput: {
             /** Format: int64 */
@@ -7178,6 +7659,12 @@ export interface components {
             /** @enum {string} */
             polarity: "CATHODE" | "ANODE" | "NONE";
         };
+        OperationSpec: {
+            limits: components["schemas"]["SpecItem"][];
+            operationCode: string;
+            operationId: string;
+            settings: components["schemas"]["SpecItem"][];
+        };
         OperationStationRef: {
             code: string;
             /** Format: int64 */
@@ -7419,6 +7906,15 @@ export interface components {
             /** Format: int32 */
             total: number;
         };
+        PageResultDowntime: {
+            items: components["schemas"]["Downtime"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int32 */
+            total: number;
+        };
         PageResultEquipmentActivationView: {
             items: components["schemas"]["EquipmentActivationView"][];
             /** Format: int32 */
@@ -7606,6 +8102,23 @@ export interface components {
             spc: boolean;
             special: boolean;
             unit: string;
+        };
+        PassDetail: {
+            batchCode: string;
+            env: components["schemas"]["TraceEnv"];
+            inputs: components["schemas"]["TraceInput"][];
+            lineName: string;
+            marks: components["schemas"]["TraceMark"][];
+            operatorName: string;
+            outputs: components["schemas"]["TraceChild"][];
+            processChars: components["schemas"]["TraceChar"][];
+            productChars: components["schemas"]["TraceChar"][];
+            productionDay: string;
+            sampled: components["schemas"]["TraceChar"][];
+            shiftCode: string;
+            snapshot: components["schemas"]["TraceSnapshot"];
+            wip: components["schemas"]["TraceWip"];
+            workOrderCode: string;
         };
         PasswordRules: {
             /** Format: int32 */
@@ -7830,6 +8343,23 @@ export interface components {
                 [key: string]: string;
             };
         };
+        RecallSummary: {
+            byOperation: {
+                [key: string]: number;
+            };
+            /** Format: int32 */
+            confirmed: number;
+            /** Format: int32 */
+            finished: number;
+            /** Format: int32 */
+            inProcess: number;
+            /** Format: int32 */
+            possible: number;
+            /** Format: int32 */
+            scrapped: number;
+            /** Format: int32 */
+            transition: number;
+        };
         ReceiveEntry: {
             /** Format: date */
             expiryDate?: string;
@@ -8043,7 +8573,7 @@ export interface components {
             returnedAt: string;
             solution: string;
             /** @enum {string} */
-            source: "MANUAL" | "CARE_TASK" | "TOOLING_REMOVAL";
+            source: "MANUAL" | "CARE_TASK" | "TOOLING_REMOVAL" | "DOWNTIME";
             /** Format: int64 */
             sourceTaskId: string;
             /** @enum {string} */
@@ -8095,6 +8625,18 @@ export interface components {
         };
         ResetPassword: {
             password: string;
+        };
+        RevisionView: {
+            /** Format: date-time */
+            createdAt: string;
+            createdBy: string;
+            /** Format: int32 */
+            itemCount: number;
+            reason: string;
+            /** Format: int32 */
+            revision: number;
+            standardRevision: string;
+            status: string;
         };
         RolePermissionsView: {
             all: boolean;
@@ -8460,6 +9002,24 @@ export interface components {
             validFrom: string;
             /** Format: date */
             validTo: string;
+        };
+        SpecItem: {
+            equipmentModelCode: string;
+            equipmentRecipeCode: string;
+            id: string;
+            lower: number;
+            names: {
+                [key: string]: string;
+            };
+            paramCode: string;
+            /** Format: int64 */
+            paramId: string;
+            recipeRevision: string;
+            recipeType: string;
+            target: number;
+            targetText: string;
+            unit: string;
+            upper: number;
         };
         SplitInput: {
             code?: string;
@@ -9085,6 +9645,178 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        TraceChar: {
+            code: string;
+            collectMode: string;
+            defined: boolean;
+            judge: string;
+            lower: number;
+            names: {
+                [key: string]: string;
+            };
+            special: boolean;
+            target: number;
+            unit: string;
+            upper: number;
+            value: string;
+        };
+        TraceChild: {
+            /** Format: date-time */
+            at: string;
+            /** @enum {string} */
+            certainty: "CONFIRMED" | "POSSIBLE" | "TRANSITION";
+            code: string;
+            operationCode: string;
+            relation: string;
+        };
+        TraceEnv: {
+            dewPointMax: number;
+            dewPointMin: number;
+            humidityMax: number;
+            humidityMin: number;
+            particleMax: number;
+            temperatureMax: number;
+            temperatureMin: number;
+            zoneCode: string;
+            zoneName: string;
+        };
+        TraceInput: {
+            /** @enum {string} */
+            certainty: "CONFIRMED" | "POSSIBLE" | "TRANSITION";
+            code: string;
+            /** Format: date-time */
+            from: string;
+            kind: string;
+            lotId: string;
+            materialCode: string;
+            materialName: string;
+            pointCode: string;
+            qty: number;
+            relation: string;
+            sourceOperation: string;
+            /** Format: date-time */
+            to: string;
+            uom: string;
+        };
+        TraceLotUse: {
+            consumedQty: number;
+            equipmentCodes: string;
+            /** Format: date-time */
+            loadedAt: string;
+            loadedQty: number;
+            materialCode: string;
+            materialName: string;
+            pointCode: string;
+            unit: string;
+            /** Format: date-time */
+            unloadedAt: string;
+        };
+        TraceMark: {
+            defectCode: string;
+            equipmentCode: string;
+            lengthMm: number;
+            /** Format: date-time */
+            markedAt: string;
+            operationCode: string;
+            positionM: number;
+            /** Format: date-time */
+            removedAt: string;
+            removedOperationCode: string;
+            removedUnitCode: string;
+            wasteQty: number;
+            wasteUom: string;
+        };
+        TraceRecipe: {
+            effectiveDate: string;
+            equipmentModelCode: string;
+            equipmentRecipeCode: string;
+            recipeType: string;
+            revision: string;
+            settings: components["schemas"]["TraceChar"][];
+        };
+        TraceResult: {
+            /** Format: int32 */
+            downCount: number;
+            found: boolean;
+            lotUses: components["schemas"]["TraceLotUse"][];
+            productCode: string;
+            productName: string;
+            queryCode: string;
+            queryKind: string;
+            recall: components["schemas"]["RecallSummary"];
+            routes: components["schemas"]["TraceRoute"][];
+            steps: components["schemas"]["TraceStep"][];
+            truncated: boolean;
+            /** Format: int32 */
+            unitCount: number;
+            /** Format: int32 */
+            upCount: number;
+            wips: components["schemas"]["TraceWip"][];
+        };
+        TraceRoute: {
+            materialCode: string;
+            materialName: string;
+            stepIds: string[];
+            workOrderCode: string;
+            workOrderId: string;
+        };
+        TraceSnapshot: {
+            bomRevision: string;
+            recipes: components["schemas"]["TraceRecipe"][];
+            routeRevision: string;
+            specActive: boolean;
+            /** Format: date-time */
+            specAt: string;
+            specBy: string;
+            specReason: string;
+            /** Format: int32 */
+            specRevision: number;
+            standardEffective: string;
+            standardRevision: string;
+            versionAtPass: boolean;
+            workOrderCode: string;
+        };
+        TraceStep: {
+            lineNames: string[];
+            marking: boolean;
+            /** Format: int32 */
+            ngCount: number;
+            /** Format: int32 */
+            okCount: number;
+            operationCode: string;
+            operationId: string;
+            operationNames: {
+                [key: string]: string;
+            };
+            outQty: number;
+            status: string;
+            stepId: string;
+            uom: string;
+            /** Format: int32 */
+            wipCount: number;
+            workOrderId: string;
+        };
+        TraceWip: {
+            /** @enum {string} */
+            certainty: "CONFIRMED" | "POSSIBLE" | "TRANSITION";
+            code: string;
+            equipmentCode: string;
+            /** Format: date-time */
+            inTime: string;
+            marking: boolean;
+            ngCode: string;
+            operationCode: string;
+            outQty: number;
+            /** Format: date-time */
+            outTime: string;
+            passId: string;
+            relation: string;
+            result: string;
+            stepId: string;
+            unitId: string;
+            unitState: string;
+            uom: string;
+        };
         TreeNode: {
             /** Format: int64 */
             bomId: string;
@@ -9528,6 +10260,10 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        UpgradeRequest: {
+            changes: components["schemas"]["ItemChange"][];
+            reason: string;
+        };
         UserView: {
             displayName: string;
             email: string;
@@ -9803,7 +10539,7 @@ export interface operations {
             };
         };
     };
-    search_15: {
+    search_16: {
         parameters: {
             query?: {
                 assetType?: "EQUIPMENT" | "TOOLING";
@@ -9884,7 +10620,7 @@ export interface operations {
             };
         };
     };
-    activate_20: {
+    activate_21: {
         parameters: {
             query?: never;
             header?: never;
@@ -9929,7 +10665,7 @@ export interface operations {
             };
         };
     };
-    deactivate_19: {
+    deactivate_20: {
         parameters: {
             query?: never;
             header?: never;
@@ -10218,6 +10954,343 @@ export interface operations {
             };
         };
     };
+    list_20: {
+        parameters: {
+            query?: {
+                activeOnly?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeReason"][];
+                };
+            };
+        };
+    };
+    create_30: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DowntimeReasonSave"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeReason"];
+                };
+            };
+        };
+    };
+    update_30: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DowntimeReasonSave"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeReason"];
+                };
+            };
+        };
+    };
+    activate_20: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeReason"];
+                };
+            };
+        };
+    };
+    deactivate_19: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeReason"];
+                };
+            };
+        };
+    };
+    search_13: {
+        parameters: {
+            query?: {
+                equipmentId?: string;
+                lineId?: string;
+                category?: "FAULT" | "CHANGEOVER" | "MATERIAL" | "PLANNED" | "MINOR_STOP" | "OTHER";
+                reasonId?: string;
+                pending?: boolean;
+                open?: boolean;
+                source?: "AUTO" | "MANUAL";
+                from?: string;
+                to?: string;
+                keyword?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResultDowntime"];
+                };
+            };
+        };
+    };
+    create_29: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DowntimeManual"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Downtime"];
+                };
+            };
+        };
+    };
+    classify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DowntimeClassify"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Downtime"][];
+                };
+            };
+        };
+    };
+    equipmentOptions_1: {
+        parameters: {
+            query?: {
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeEquipmentOption"][];
+                };
+            };
+        };
+    };
+    stats: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                lineId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DowntimeStatsRow"][];
+                };
+            };
+        };
+    };
+    get_29: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Downtime"];
+                };
+            };
+        };
+    };
+    update_29: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DowntimeManual"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Downtime"];
+                };
+            };
+        };
+    };
+    delete_27: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    toRepair: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DowntimeToRepair"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Downtime"];
+                };
+            };
+        };
+    };
     search_12: {
         parameters: {
             query?: {
@@ -10295,7 +11368,7 @@ export interface operations {
             };
         };
     };
-    get_31: {
+    get_32: {
         parameters: {
             query?: never;
             header?: never;
@@ -10469,6 +11542,53 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["RepairDetail"];
+                };
+            };
+        };
+    };
+    states: {
+        parameters: {
+            query?: {
+                lineId?: string;
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EquipmentRunState"][];
+                };
+            };
+        };
+    };
+    timeline: {
+        parameters: {
+            query: {
+                day: string;
+            };
+            header?: never;
+            path: {
+                equipmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EquipmentStateSegment"][];
                 };
             };
         };
@@ -11011,6 +12131,52 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["TerminalWip"][];
+                };
+            };
+        };
+    };
+    trace: {
+        parameters: {
+            query: {
+                code: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TraceResult"];
+                };
+            };
+        };
+    };
+    pass: {
+        parameters: {
+            query: {
+                inTime: string;
+            };
+            header?: never;
+            path: {
+                passId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PassDetail"];
                 };
             };
         };
@@ -16129,6 +17295,77 @@ export interface operations {
             };
         };
     };
+    revisions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RevisionView"][];
+                };
+            };
+        };
+    };
+    upgrade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpgradeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RevisionView"];
+                };
+            };
+        };
+    };
+    items: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                revision: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OperationSpec"][];
+                };
+            };
+        };
+    };
     withdraw: {
         parameters: {
             query?: never;
@@ -16155,7 +17392,7 @@ export interface operations {
             };
         };
     };
-    list_23: {
+    list_24: {
         parameters: {
             query?: never;
             header?: never;
@@ -16271,7 +17508,7 @@ export interface operations {
             };
         };
     };
-    list_22: {
+    list_23: {
         parameters: {
             query?: {
                 standalone?: boolean;
@@ -16367,7 +17604,7 @@ export interface operations {
             };
         };
     };
-    list_21: {
+    list_22: {
         parameters: {
             query: {
                 kind: "SYSTEM" | "BUSINESS";
@@ -16627,7 +17864,7 @@ export interface operations {
             };
         };
     };
-    search_14: {
+    search_15: {
         parameters: {
             query?: {
                 username?: string;
@@ -17240,7 +18477,7 @@ export interface operations {
             };
         };
     };
-    list_20: {
+    list_21: {
         parameters: {
             query?: never;
             header?: never;
@@ -17654,7 +18891,7 @@ export interface operations {
             };
         };
     };
-    history: {
+    history_1: {
         parameters: {
             query?: {
                 equipmentId?: string;
@@ -17930,7 +19167,7 @@ export interface operations {
             };
         };
     };
-    search_13: {
+    search_14: {
         parameters: {
             query?: {
                 warehouseId?: string;
@@ -18174,6 +19411,28 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    history: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lotId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LotHistory"];
+                };
             };
         };
     };
@@ -18603,7 +19862,7 @@ export interface operations {
             };
         };
     };
-    get_30: {
+    get_31: {
         parameters: {
             query?: never;
             header?: never;
@@ -18760,7 +20019,7 @@ export interface operations {
             };
         };
     };
-    get_29: {
+    get_30: {
         parameters: {
             query?: never;
             header?: never;

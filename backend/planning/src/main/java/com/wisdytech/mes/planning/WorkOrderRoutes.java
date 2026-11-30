@@ -13,10 +13,13 @@ public interface WorkOrderRoutes {
     Optional<WorkOrderRoute> route(long workOrderId);
 
     /**
-     * @param materialId 工单生产的物料（在制品的物料）
-     * @param steps      全部步骤，按段号、步骤顺序排好
+     * @param materialId    工单生产的物料（在制品的物料）
+     * @param routeRevision 下达时冻结的工艺流程版本（2026-11-29 加，追溯的工艺快照用）
+     * @param bomRevision   下达时冻结的 BOM 版本（同上）
+     * @param steps         全部步骤，按段号、步骤顺序排好
      */
-    record WorkOrderRoute(long workOrderId, String code, long materialId, List<RouteStep> steps) {
+    record WorkOrderRoute(long workOrderId, String code, long materialId, String routeRevision, String bomRevision,
+                          List<RouteStep> steps) {
     }
 
     /**
